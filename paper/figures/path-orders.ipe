@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218">
+<info/>
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="path-orders">
+<layout paper="380 104" origin="0 0" frame="380 104"/>
+<pen name="axis" value="0.45"/>
+<pen name="window" value="0.65"/>
+</ipestyle>
+<page>
+<layer name="paths"/>
+<view layers="paths" active="paths"/>
+<group layer="paths" matrix="1 0 0 1 15 14">
+<path stroke="black" pen="axis" cap="0" join="0">
+0 64 m
+350 64 l
+</path>
+<path stroke="black" pen="axis" cap="0" join="0">
+0 61 m
+0 67 l
+100 59 m
+100 69 l
+180 61 m
+180 67 l
+280 61 m
+280 67 l
+350 61 m
+350 67 l
+</path>
+<text transformations="translations" pos="50 74" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">x</text>
+<text transformations="translations" pos="140 74" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">b_1</text>
+<text transformations="translations" pos="230 74" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">b_3</text>
+<text transformations="translations" pos="315 74" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">b_5</text>
+<path stroke="black" pen="window" cap="0" join="0">
+250 60 m
+250 56 l
+350 56 l
+350 60 l
+</path>
+<text transformations="translations" pos="300 47" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">x'</text>
+</group>
+<group layer="paths" matrix="1 0 0 1 15 14">
+<path stroke="black" pen="axis" cap="0" join="0">
+0 18 m
+320 18 l
+</path>
+<path stroke="black" pen="axis" cap="0" join="0">
+0 15 m
+0 21 l
+100 13 m
+100 23 l
+170 15 m
+170 21 l
+240 15 m
+240 21 l
+320 15 m
+320 21 l
+</path>
+<text transformations="translations" pos="50 28" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">hy</text>
+<text transformations="translations" pos="135 28" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">b_6</text>
+<text transformations="translations" pos="205 28" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">b_4</text>
+<text transformations="translations" pos="280 28" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">b_2</text>
+<path stroke="black" pen="window" cap="0" join="0">
+220 14 m
+220 10 l
+320 10 l
+320 14 l
+</path>
+<text transformations="translations" pos="270 1" stroke="black" type="label" halign="center" valign="center" size="normal" style="math">y'</text>
+</group>
+</page>
+</ipe>
