@@ -1,0 +1,16 @@
+{
+  "challenge_module": "NovikovChallenge",
+  "solution_module": "Novikov",
+  "theorem_names": [
+    "Novikov.novikov",
+    "Novikov.assembly",
+    "Novikov.vanishing",
+    "Novikov.hermitianTransfer"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

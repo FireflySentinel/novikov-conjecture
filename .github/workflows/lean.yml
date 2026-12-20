@@ -1,0 +1,38 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: [self-hosted, novikov]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          clean: false
+      - name: Check proofs for sorry
+        run: |
+          if git grep -n -w -e sorry -e admit -- '*.lean' ':!NovikovChallenge.lean' ':!NovikovChallenge/**'; then
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+      - name: Set up the toolchain path
+        run: |
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          bwrap --ro-bind / / true
+      - name: Fetch the Mathlib cache
+        run: lake exe mathlib/cache get
+      - name: Build the proof library
+        run: lake build Novikov
+      - name: Build the challenge
+        run: lake build NovikovChallenge
+      - name: Compare all four theorems
+        run: |
+          ulimit -s unlimited
+          lake comparator --config comparator.json

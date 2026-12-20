@@ -1,0 +1,13 @@
+The Lean modules in this directory are adapted from OpenAI's math repository
+(https://github.com/openai/math/tree/main/lean/OAI) under the Apache License,
+Version 2.0. The files were modified to use the Lean module system and to
+integrate their definitions and proofs into this project.
+
+Analysis/FunctionSimplex.lean
+Copyright (c) 2019 Alexander Bentkamp. All rights reserved.
+Authors: Alexander Bentkamp, Yury Kudryashov, Yaël Dillies, Joël Riou
+
+Topology/SingularHomology/Chains.lean
+Parts adapted from Mathlib.AlgebraicTopology.AlternatingFaceMapComplex.
+Copyright (c) 2021 Joël Riou. All rights reserved.
+Authors: Joël Riou, Adam Topaz, Johan Commelin

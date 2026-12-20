@@ -1,0 +1,143 @@
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Topology.Homotopy.Equiv
+
+@[expose] public section
+
+namespace OAI.AlgebraicGeometry.CycleClass.Geometric.NormalSphere.Cycles
+
+noncomputable section
+
+open unitInterval
+
+variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+abbrev PuncturedNormal := ({0}ᶜ : Set E)
+
+abbrev NormalUnitSphere := Metric.sphere (0 : E) 1
+
+def radiusOne : Set.Ioi (0 : ℝ) := ⟨1, by change (0 : ℝ) < 1; exact zero_lt_one⟩
+
+def normalSphereProjection : C(PuncturedNormal E, NormalUnitSphere E) where
+  toFun x := (homeomorphUnitSphereProd E x).1
+  continuous_toFun := (homeomorphUnitSphereProd E).continuous.fst
+
+def normalSphereInclusion : C(NormalUnitSphere E, PuncturedNormal E) where
+  toFun x := (homeomorphUnitSphereProd E).symm (x, radiusOne)
+  continuous_toFun := (homeomorphUnitSphereProd E).symm.continuous.comp
+    (continuous_id.prodMk continuous_const)
+
+@[simp]
+theorem normalSphereProjection_coe (x : PuncturedNormal E) :
+    ((normalSphereProjection E x : NormalUnitSphere E) : E) = ‖(x : E)‖⁻¹ • (x : E) := by
+  simp [normalSphereProjection, homeomorphUnitSphereProd_apply_fst_coe]
+
+@[simp]
+theorem normalSphereInclusion_coe (x : NormalUnitSphere E) :
+    ((normalSphereInclusion E x : PuncturedNormal E) : E) = (x : E) := by
+  simp [normalSphereInclusion, homeomorphUnitSphereProd_symm_apply_coe, radiusOne]
+
+@[simp]
+theorem normalSphereProjection_inclusion (x : NormalUnitSphere E) :
+    normalSphereProjection E (normalSphereInclusion E x) = x := by
+  change ((homeomorphUnitSphereProd E)
+    ((homeomorphUnitSphereProd E).symm (x, radiusOne))).1 = x
+  rw [(homeomorphUnitSphereProd E).apply_symm_apply]
+
+def interpolateRadius (t : I) (r : Set.Ioi (0 : ℝ)) : Set.Ioi (0 : ℝ) :=
+  ⟨(1 - (t : ℝ)) * (r : ℝ) + (t : ℝ), by
+    have ht0 : 0 ≤ (t : ℝ) := t.property.1
+    have ht1 : (t : ℝ) ≤ 1 := t.property.2
+    have hr : 0 < (r : ℝ) := r.property
+    rcases lt_or_eq_of_le ht0 with ht | ht
+    · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr ht1) hr.le) ht
+    · simp [← ht]⟩
+
+theorem continuous_interpolateRadius :
+    Continuous (fun z : I × Set.Ioi (0 : ℝ) => interpolateRadius z.1 z.2) := by
+  unfold interpolateRadius
+  fun_prop
+
+@[simp]
+theorem interpolateRadius_zero (r : Set.Ioi (0 : ℝ)) :
+    interpolateRadius 0 r = r := by
+  apply Subtype.ext
+  simp [interpolateRadius]
+
+@[simp]
+theorem interpolateRadius_one (r : Set.Ioi (0 : ℝ)) :
+    interpolateRadius 1 r = radiusOne := by
+  apply Subtype.ext
+  simp [interpolateRadius, radiusOne]
+
+@[simp]
+theorem interpolateRadius_radiusOne (t : I) :
+    interpolateRadius t radiusOne = radiusOne := by
+  apply Subtype.ext
+  simp [interpolateRadius, radiusOne]
+
+def normalSphereDeformation :
+    ContinuousMap.HomotopyRel (ContinuousMap.id (PuncturedNormal E))
+      ((normalSphereInclusion E).comp (normalSphereProjection E))
+      (Set.range (normalSphereInclusion E)) where
+  toFun z := (homeomorphUnitSphereProd E).symm
+    ((homeomorphUnitSphereProd E z.2).1,
+      interpolateRadius z.1 (homeomorphUnitSphereProd E z.2).2)
+  continuous_toFun := (homeomorphUnitSphereProd E).symm.continuous.comp
+    (((homeomorphUnitSphereProd E).continuous.fst.comp continuous_snd).prodMk
+      (continuous_interpolateRadius.comp
+        (continuous_fst.prodMk ((homeomorphUnitSphereProd E).continuous.snd.comp continuous_snd))))
+  map_zero_left x := by
+    change (homeomorphUnitSphereProd E).symm
+      ((homeomorphUnitSphereProd E x).1,
+        interpolateRadius 0 (homeomorphUnitSphereProd E x).2) = x
+    rw [interpolateRadius_zero]
+    exact (homeomorphUnitSphereProd E).symm_apply_apply x
+  map_one_left x := by
+    change (homeomorphUnitSphereProd E).symm
+      ((homeomorphUnitSphereProd E x).1,
+        interpolateRadius 1 (homeomorphUnitSphereProd E x).2) =
+      (homeomorphUnitSphereProd E).symm ((homeomorphUnitSphereProd E x).1, radiusOne)
+    rw [interpolateRadius_one]
+  prop' t x hx := by
+    rcases hx with ⟨y, rfl⟩
+    change (homeomorphUnitSphereProd E).symm
+      (((homeomorphUnitSphereProd E) ((homeomorphUnitSphereProd E).symm (y, radiusOne))).1,
+        interpolateRadius t
+          (((homeomorphUnitSphereProd E) ((homeomorphUnitSphereProd E).symm (y, radiusOne))).2)) =
+      (homeomorphUnitSphereProd E).symm (y, radiusOne)
+    rw [(homeomorphUnitSphereProd E).apply_symm_apply]
+    simp only [interpolateRadius_radiusOne]
+
+theorem normalSphereDeformation_coe (t : I) (x : PuncturedNormal E) :
+    (((normalSphereDeformation E) (t, x) : PuncturedNormal E) : E) =
+      (((1 - (t : ℝ)) * ‖(x : E)‖ + (t : ℝ)) / ‖(x : E)‖) • (x : E) := by
+  change (((homeomorphUnitSphereProd E).symm
+    ((homeomorphUnitSphereProd E x).1,
+      interpolateRadius t (homeomorphUnitSphereProd E x).2) : PuncturedNormal E) : E) = _
+  rw [homeomorphUnitSphereProd_symm_apply_coe]
+  simp only [interpolateRadius, homeomorphUnitSphereProd_apply_fst_coe,
+    homeomorphUnitSphereProd_apply_snd_coe, smul_smul, div_eq_mul_inv]
+
+@[simp]
+theorem normalSphereDeformation_fixed (t : I) (x : NormalUnitSphere E) :
+    (normalSphereDeformation E) (t, normalSphereInclusion E x) = normalSphereInclusion E x := by
+  exact (normalSphereDeformation E).eq_fst t (Set.mem_range_self x)
+
+def normalSphereHomotopyEquiv :
+    ContinuousMap.HomotopyEquiv (PuncturedNormal E) (NormalUnitSphere E) where
+  toFun := normalSphereProjection E
+  invFun := normalSphereInclusion E
+  left_inv := ⟨(normalSphereDeformation E).toHomotopy.symm⟩
+  right_inv := by
+    have h : (normalSphereProjection E).comp (normalSphereInclusion E) =
+        ContinuousMap.id (NormalUnitSphere E) := by
+      apply ContinuousMap.ext
+      intro x
+      exact normalSphereProjection_inclusion E x
+    rw [h]
+
+end
+
+end OAI.AlgebraicGeometry.CycleClass.Geometric.NormalSphere.Cycles

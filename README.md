@@ -9,6 +9,8 @@ $$
 =\langle f^*x\smile L_i(M),[M]\rangle.
 $$
 
+Theorem 1.1 is formalized here for closed oriented smooth manifolds, which is the original form of the Novikov conjecture. The extension to topological manifolds will be added shortly, once the supporting theory of topological manifolds has been formalized.
+
 For countable $G$, assembly over the family of finite subgroups followed by extension of scalars computes the rational projective $L$-theory of $\ell^1 G$. For torsion-free countable groups this gives
 
 $$
