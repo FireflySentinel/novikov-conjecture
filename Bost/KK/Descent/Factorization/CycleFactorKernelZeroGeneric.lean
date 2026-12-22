@@ -47,6 +47,7 @@ theorem zeroCompactCycle_class : cls d=cls (zeroCompactCycle d hd) :=
     (fun a => d.E.hilbert.mul_adjointable_mem_compact (-d.operator) (hd a))
     (fun a => d.E.hilbert.adjointable_mul_mem_compact (-d.operator) (hd a))
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem zeroCompactCycle_op : (zeroCompactCycle d hd).operator=0 := by
   change d.operator+(-d.operator)=_
   exact add_neg_cancel _

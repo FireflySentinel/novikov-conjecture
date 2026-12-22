@@ -68,7 +68,7 @@ theorem shiftedScaledCurvatureKernel_L2 {δ : ℕ → ℝ} (hδ : ∀ j, 0 < δ 
       have hh' := abs_le.mp hh
       exact ht ⟨by linarith [hh'.1],by linarith [hh'.2]⟩
     simp [K,shiftedScaledCurvatureKernel,curvatureTimeKernel_window_support hδ J j (hwindow.trans_lt h)]
-  refine ⟨cutWeightedKernel_memLp K M w hw hM hKm hwm (hδ _).le hC hW hWm hKb hKs hKt,?_⟩
+  refine ⟨cutWeightedKernel_memLp K M w hw hM hKm hwm hC hW hWm hKb hKs hKt,?_⟩
   have h := cutWeightedKernel_square_integral K M w hw hM hKm hwm (hδ _).le hC hW
     (show s - 1 ≤ s by linarith) hWm hKb hKs hKt
   refine h.trans_eq ?_

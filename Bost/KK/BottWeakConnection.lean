@@ -85,7 +85,7 @@ theorem weak_pairing_finite (w : EuclideanSpace 𝕜 Spin) (f : Euc →ᵇ 𝕜)
   rw [map_smul,inner_smul_right,h1,h2,h3,hB,hsplit,add_sub_cancel_right]
 
 theorem weak_pairing (w : EuclideanSpace 𝕜 Spin) (f : Euc →ᵇ 𝕜)
-    (hf : HasCompactSupport f) (hs : ContDiff ℝ ∞ f) (ε : 𝕜) (_hε : ε=1 ∨ ε=-1)
+    (hf : HasCompactSupport f) (hs : ContDiff ℝ ∞ f) (ε : 𝕜)
     (hw : betaGamma 𝕜 w=ε•w) :
     ∃ K : HS 𝕜 →L[𝕜] ActualSpace 𝕜,
       ∀ u∈signedSpinGraph 𝕜 (-ε),∀ p∈(coreGraph 𝕜 : Set (ActualSpace 𝕜 × ActualSpace 𝕜)),
@@ -109,6 +109,6 @@ theorem weak_pairing (w : EuclideanSpace 𝕜 Spin) (f : Euc →ᵇ 𝕜)
 
 theorem inject_connection_compact (w : EuclideanSpace 𝕜 Spin) (f : Euc →ᵇ 𝕜)
     (hf : Vanishes f) : IsCompactOperator (connectionDifference 𝕜 w f) :=
-  compact_from_weak_pairing 𝕜 (weak_pairing 𝕜) w f hf
+  compact_from_weak_pairing 𝕜 (fun w f hf hs ε _ hw => weak_pairing 𝕜 w f hf hs ε hw) w f hf
 
 end Bost.KK.BottConnection

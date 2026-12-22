@@ -194,7 +194,7 @@ theorem entry_mul (T U : K) (i j : Fin 2) : entry X (T*U) i j=∑ k : Fin 2, ent
   intro b
   change vectorOut X i (T.val.val (U.val.val (vectorIn X j b))) = _
   rw [entry_action]
-  simp only [ContinuousLinearMap.sum_apply,selfLeft_apply,mul_assoc]
+  simp only [sum_apply,selfLeft_apply,mul_assoc]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [entry_action]
   simp only [out_in]
@@ -283,7 +283,7 @@ theorem entry_leftProjection (T : K) (i j : Fin 2) :
   · change vectorOut X 0 (T.val.val (vectorIn X j b)) = selfLeft (entry X T 0 j) b
     rw [selfLeft_entry,entryOp_apply]
   · change 0 = selfLeft 0 b
-    rw [map_zero,ContinuousLinearMap.zero_apply]
+    rw [map_zero,zero_apply]
 
 theorem entry_rightProjection (T : K) (i j : Fin 2) :
     entry X (rightProjection X T) i j = if j=0 then entry X T i j else 0 := by
@@ -297,7 +297,7 @@ theorem entry_rightProjection (T : K) (i j : Fin 2) :
   · change vectorOut X i (T.val.val (vectorIn X 0 b)) = selfLeft (entry X T i 0) b
     rw [selfLeft_entry,entryOp_apply]
   · change vectorOut X i (T.val.val 0) = selfLeft 0 b
-    rw [map_zero,map_zero,map_zero,ContinuousLinearMap.zero_apply]
+    rw [map_zero,map_zero,map_zero,zero_apply]
 
 def cornerData (i : Fin 2) : CornerData X where
   E := E X

@@ -131,6 +131,7 @@ theorem Joined.trans (hxy : Joined x y) (hyz : Joined y z) : Joined x z := by
 
 variable [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G]
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem Joined.of_eq (hx : star x.operator = x.operator) (hy : star y.operator = y.operator)
     (h : Uniqueness.cl x = Uniqueness.cl y) : Joined x y := by
   let : Fact (IsCStar 𝕜 A.alg.carrier) := ⟨A.admissible.2.1⟩

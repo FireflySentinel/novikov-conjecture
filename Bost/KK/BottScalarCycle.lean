@@ -99,7 +99,7 @@ def matrixAmp (T : H →L[𝕜] H) : (L).adjointable := ampHom X H T
 def repBase : A →⋆ₙₐ[𝕜] (L).adjointable :=
   ((coeffAmp H A M).toNonUnitalStarAlgHom).comp (fullLeftHom X)
 
-omit [SeparableSpace H] in
+omit [SeparableSpace H] [CompleteSpace H] in
 theorem repBase_norm_le (a : A) : ‖repBase X H a‖ ≤ ‖a‖ :=
   (coeffAmp_norm_le H A M (fullLeftHom X a)).trans (fullLeft_norm (X := X) a)
 
@@ -114,7 +114,7 @@ theorem matrixAmp_tmul (T : H →L[𝕜] H) (v : H) (a : A) :
     (matrixAmp X H T).val (HilbertTensor.tmul M H v a) =
       HilbertTensor.tmul M H (T v) a := scalarAmpCLM'_tmul H A M T v a
 
-omit [SeparableSpace H] in
+omit [SeparableSpace H] [CompleteSpace H] in
 theorem repBase_tmul (a n : A) (v : H) :
     (repBase X H a).val (HilbertTensor.tmul M H v n) = HilbertTensor.tmul M H v (a*n) := by
   rw [repBase]
@@ -247,7 +247,7 @@ theorem operator_commutes (a : A) :
     representation X H a * (matrixAmp X H D.operator).val :=
   congrArg Subtype.val (matrixAmp_commute_repBase X H D.operator a).eq
 
-omit [SeparableSpace H] in
+omit [SeparableSpace H] [CompleteSpace H] in
 theorem representation_star (a : A) : (L).IsAdjoint (representation X H a) (representation X H (star a)) := by
   change (L).IsAdjoint (repBase X H a).val (repBase X H (star a)).val
   rw [map_star]

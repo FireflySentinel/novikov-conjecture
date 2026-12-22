@@ -120,11 +120,11 @@ theorem polarSampling_map (F : Finset LoopCircle) (c : ↥F → ℤ →₀ ℂ) 
   rw [fixedSamplingLaurent_ringMap,ringLaurentMap_polar f hf hlin hs J _ (polarSamplingGood_summable F c J u r hu)]
 
 theorem polarSampling_monomial (F : Finset LoopCircle) (c : ↥F → ℤ →₀ ℂ) (J p : A)
-    (hJ : star J=J) (hJJ : J*J=1) (hp : p*p=p) (hpJ : star p*J=J*p) (k : ℤ) (hk : k.natAbs≤1) :
+    (hJJ : J*J=1) (hp : p*p=p) (hpJ : star p*J=J*p) (k : ℤ) (hk : k.natAbs≤1) :
     polarSampling F c J (evalLaurent (monomial p k))=monomial p k := by
   rw [polarSampling,fixedSamplingLaurent_exact F c _ (radius_monomial_one p k hk)]
   apply polarLaurent_of_unitary
-  rw [sharpLaurent_monomial J p hJ hJJ hpJ]
+  rw [sharpLaurent_monomial J p hJJ hpJ]
   simpa using monomial_mul_inverse p hp (-k)
 
 end Polar

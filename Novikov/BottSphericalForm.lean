@@ -77,7 +77,7 @@ theorem base_orthogonal (a : SphericalForm R d) : a.baseᴴ*a.pairing=a.pairing*
   rwa [he] at h
 
 def clutch (a : SphericalForm R d) : RelativePair (ContinuousMap.const LoopCircle a.pairing) :=
-  a.transport.clutch a.base_sq a.base_orthogonal a.selfAdjoint a.involution
+  a.transport.clutch a.base_sq a.base_orthogonal
     (sphereCylinder_top (evaluateMatrixFamily a.projection))
 
 omit [NormedAlgebra ℂ R] [NormedAlgebra ℝ R] [CompleteSpace R] [StarModule ℂ R] [StarModule ℝ R] in

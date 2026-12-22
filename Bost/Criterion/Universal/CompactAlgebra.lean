@@ -27,8 +27,8 @@ def compact : NonUnitalStarSubalgebra 𝕜 ↥(E.hilbert.adjointable) where
   carrier := {T | T.val ∈ E.hilbert.compactOperators}
   add_mem' hT hS := E.hilbert.compactOperators.add_mem hT hS
   zero_mem' := E.hilbert.compactOperators.zero_mem
-  mul_mem' {T S} hT hS := E.hilbert.adjointable_mul_mem_compact T hS
-  smul_mem' r T hT := E.hilbert.compactOperators.smul_mem r hT
+  mul_mem' {T _} _ hS := E.hilbert.adjointable_mul_mem_compact T hS
+  smul_mem' r _ hT := E.hilbert.compactOperators.smul_mem r hT
   star_mem' hT := KK.Uniqueness.star_val_mem_compact E.hilbert hT
 
 instance : CompleteSpace (compact E) :=
@@ -59,6 +59,7 @@ variable {D : Type*} [NonUnitalNormedRing D] [StarRing D] [CStarRing D] [NormedS
   [StarModule 𝕜 D] [IsScalarTower 𝕜 D D] [SMulCommClass 𝕜 D D] [CompleteSpace D]
   (S : NonUnitalStarSubalgebra 𝕜 D) [CompleteSpace S]
 
+omit [CStarRing D] [StarModule 𝕜 D] [CompleteSpace D] [CompleteSpace ↥S] in
 theorem ideal_isCStar (hS : ∀ x ∈ S, ∀ y : D, x*y ∈ S) (hD : IsCStar 𝕜 D) : IsCStar 𝕜 S := by
   rw [isCStar_iff_quasi]
   intro a
@@ -76,7 +77,7 @@ theorem ideal_isCStar (hS : ∀ x ∈ S, ∀ y : D, x*y ∈ S) (hD : IsCStar �
 end Ideal
 
 theorem compact_isCStar : IsCStar 𝕜 (compact E) := by
-  letI : Fact (IsCStar 𝕜 X.alg.carrier) := ⟨X.admissible.2.1⟩
+  let : Fact (IsCStar 𝕜 X.alg.carrier) := ⟨X.admissible.2.1⟩
   apply ideal_isCStar (compact E)
   · intro x hx y
     exact E.hilbert.mul_adjointable_mem_compact y hx

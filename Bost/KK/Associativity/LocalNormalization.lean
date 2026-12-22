@@ -143,7 +143,7 @@ theorem normalizeCutoff_anticommutator_nonneg {h p x : D} (hh : IsSelfAdjoint h)
   rwa [hH]
 
 theorem continuous_positiveCutoff {X : Type*} [TopologicalSpace X] (H : X → D)
-    (hH : Continuous H) (hSA : ∀ x, IsSelfAdjoint (H x)) (d : ℝ) (_hd : 0<d) :
+    (hH : Continuous H) (hSA : ∀ x, IsSelfAdjoint (H x)) (d : ℝ) :
     Continuous fun x => positiveCutoff (H x) d := by
   let V (x : X) := H x*H x-d • (1:D)
   have hV : Continuous V := (hH.mul hH).sub continuous_const
@@ -166,7 +166,7 @@ theorem continuous_normalizeCutoff {X : Type*} [TopologicalSpace X] (H : X → D
     (hH : Continuous H) (hSA : ∀ x, IsSelfAdjoint (H x)) (d : ℝ) (hd : 0<d) :
     Continuous fun x => normalizeCutoff (H x) d := by
   let A (x : X) := positiveCutoff (H x) d
-  have hA : Continuous A := continuous_positiveCutoff H hH hSA d hd
+  have hA : Continuous A := continuous_positiveCutoff H hH hSA d
   have hAI : Continuous fun x => (A x)⁻¹ʳ := by
     apply continuous_iff_continuousAt.mpr
     intro x

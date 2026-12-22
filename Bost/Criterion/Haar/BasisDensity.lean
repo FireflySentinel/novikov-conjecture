@@ -66,7 +66,7 @@ theorem basisFamily_spans : (basisFamily V X b).Spans := by
   let S := Submodule.span 𝕜 (basisFamily V X b).coordinates
   let U := compactInclusion V X
   let W := S.topologicalClosure.map U
-  letI : CompleteSpace (K) := (@Universal.compactObj 𝕜 _ G _ _ X (stabilizationModule V X)
+  let : CompleteSpace (K) := (@Universal.compactObj 𝕜 _ G _ _ X (stabilizationModule V X)
     (moduleContinuous V X) (moduleSeparable V X)).alg.complete
   have hU : Topology.IsClosedEmbedding U := (compactInclusion_isometry V X).isClosedEmbedding
   have hw : IsClosed (W : Set ((M).V →L[𝕜] (M).V)) :=

@@ -320,7 +320,7 @@ theorem slant_supported (n : ℕ) (A : Set B) (c : Chains ℚ (B × UnitDisk (r+
     (Chains.mem_supportedIn_univ _)
 
 theorem eval_push_radial (h : EuclideanSpace ℝ (Fin (r+2)) →L[ℝ] EuclideanSpace ℝ (Fin (r+2)))
-    (hd : 0 < h.det) (ψ : C(UnitDisk (r+2), UnitDisk (r+2))) (hψ : ∀ c, (ψ c).1 = radial h c.1) :
+    (hd : 0 < h.det) (ψ : C(UnitDisk (r+2), UnitDisk (r+2))) (hψ : ∀ c, (ψ c).1 = frameRadial h c.1) :
     F.eval (Chains.push ℚ ψ (r+2) F.cycle) = 1 := by
   let H : Matrix (Fin (r+2)) (Fin (r+2)) ℝ := Matrix.toEuclideanLin.symm h.toLinearMap
   have hH : frameMap H = h := ContinuousLinearMap.ext fun c => by
@@ -345,35 +345,35 @@ theorem eval_push_radial (h : EuclideanSpace ℝ (Fin (r+2)) →L[ℝ] Euclidean
     have h := congrArg (frameMap (↑u⁻¹ : Matrix (Fin (r+2)) (Fin (r+2)) ℝ)) hxy
     rwa [← ContinuousLinearMap.comp_apply,← ContinuousLinearMap.comp_apply,← frameMap_mul,e,
       frameMap_one] at h
-  have hn (a : I) (c : UnitDisk (r+2)) : ‖radial (frameMap (g a)) c.1‖ < 1 :=
-    (norm_radial (hinj a) _).trans_lt c.2
-  have hne (a : I) (c : UnitDisk.punctured (r+2)) : radial (frameMap (g a)) c.1.1 ≠ 0 := by
-    rw [ne_eq,← norm_eq_zero,norm_radial (hinj a),norm_eq_zero]
+  have hn (a : I) (c : UnitDisk (r+2)) : ‖frameRadial (frameMap (g a)) c.1‖ < 1 :=
+    (norm_frameRadial (hinj a) _).trans_lt c.2
+  have hne (a : I) (c : UnitDisk.punctured (r+2)) : frameRadial (frameMap (g a)) c.1.1 ≠ 0 := by
+    rw [ne_eq,← norm_eq_zero,norm_frameRadial (hinj a),norm_eq_zero]
     exact c.2
   have hcont {X : Type} [TopologicalSpace X] (a : X → I) (ha : Continuous a)
       (v : X → EuclideanSpace ℝ (Fin (r+2))) (hv : Continuous v) :
-      Continuous fun x => radial (frameMap (g (a x))) (v x) :=
-    continuous_radial _ (continuous_frameMap.comp (g.continuous.comp ha)) (fun x => hinj _) v hv
+      Continuous fun x => frameRadial (frameMap (g (a x))) (v x) :=
+    continuous_frameRadial _ (continuous_frameMap.comp (g.continuous.comp ha)) (fun x => hinj _) v hv
   let incl := Chains.inclusion (UnitDisk.punctured (r+2))
   let ψ' : C(UnitDisk.punctured (r+2), UnitDisk.punctured (r+2)) :=
-    ⟨fun c => ⟨⟨radial (frameMap (g 1)) c.1.1,hn 1 c.1⟩,hne 1 c⟩,
+    ⟨fun c => ⟨⟨frameRadial (frameMap (g 1)) c.1.1,hn 1 c.1⟩,hne 1 c⟩,
       ((hcont (fun _ => 1) continuous_const _ (continuous_subtype_val.comp
         continuous_subtype_val)).subtype_mk _).subtype_mk _⟩
   have hψψ : ψ.comp incl = incl.comp ψ' := ContinuousMap.ext fun c => Subtype.ext (by
-    change (ψ c.1).1 = radial (frameMap (g 1)) c.1.1
+    change (ψ c.1).1 = frameRadial (frameMap (g 1)) c.1.1
     rw [hψ,g.target,hH])
   have hhom : ψ'.Homotopic (.id _) := by
     refine ContinuousMap.Homotopic.symm ⟨{
-      toFun := fun p => ⟨⟨radial (frameMap (g p.1)) p.2.1.1,hn p.1 p.2.1⟩,hne p.1 p.2⟩
+      toFun := fun p => ⟨⟨frameRadial (frameMap (g p.1)) p.2.1.1,hn p.1 p.2.1⟩,hne p.1 p.2⟩
       continuous_toFun := ((hcont (fun p : I × UnitDisk.punctured (r+2) => p.1) continuous_fst _
         (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))).subtype_mk
           _).subtype_mk _
       map_zero_left := fun c => Subtype.ext (Subtype.ext ?_)
       map_one_left := fun _ => rfl }⟩
-    change radial (frameMap (g 0)) c.1.1 = c.1.1
+    change frameRadial (frameMap (g 0)) c.1.1 = c.1.1
     rw [g.source,frameMap_one]
     by_cases h0 : c.1.1 = 0
-    · simp [radial,h0]
+    · simp [frameRadial,h0]
     change (‖c.1.1‖ / ‖c.1.1‖) • c.1.1 = c.1.1
     rw [div_self (norm_ne_zero_iff.mpr h0),one_smul]
   obtain ⟨β,hβ⟩ := exists_punctured_lift _ _ F.cycle_boundary_mem
@@ -481,25 +481,25 @@ theorem retraction_vertex (b : B) :
     (N.map.comp (ContinuousMap.prodMk (.const _ (vertex 0)) (.id _)))
   let ψ : C(UnitDisk (r+2), UnitDisk (r+2)) := ContinuousMap.snd.comp (T.retract.comp V)
   have hfst : ContinuousMap.fst.comp (T.retract.comp V) = ContinuousMap.const _ b := rfl
-  have hψ (c : UnitDisk (r+2)) : (ψ c).1 = radial h c.1 := by
-    change radial (T.inverse b) (radial (N.frame (vertex 0)) c.1) = radial h c.1
-    have e : radial (N.frame (vertex 0)) c.1 =
+  have hψ (c : UnitDisk (r+2)) : (ψ c).1 = frameRadial h c.1 := by
+    change frameRadial (T.inverse b) (frameRadial (N.frame (vertex 0)) c.1) = frameRadial h c.1
+    have e : frameRadial (N.frame (vertex 0)) c.1 =
         (‖c.1‖ / ‖N.frame (vertex 0) c.1‖) • T.frame b (h c.1) := by
-      rw [radial,← hM]
+      rw [frameRadial,← hM]
       rfl
     by_cases h0 : c.1 = 0
-    · simp [radial,h0]
+    · simp [frameRadial,h0]
     have hc : ‖c.1‖ ≠ 0 := norm_ne_zero_iff.mpr h0
     have hN : ‖N.frame (vertex 0) c.1‖ ≠ 0 := norm_ne_zero_iff.mpr fun e =>
       h0 (N.injective _ (e.trans (map_zero _).symm))
     have ha : 0 < ‖c.1‖ / ‖N.frame (vertex 0) c.1‖ := by positivity
-    have hinv : T.inverse b (radial (N.frame (vertex 0)) c.1) =
+    have hinv : T.inverse b (frameRadial (N.frame (vertex 0)) c.1) =
         (‖c.1‖ / ‖N.frame (vertex 0) c.1‖) • h c.1 := by
       rw [e,map_smul,T.inverse_frame]
-    change (‖radial (N.frame (vertex 0)) c.1‖ /
-      ‖T.inverse b (radial (N.frame (vertex 0)) c.1)‖) •
-      T.inverse b (radial (N.frame (vertex 0)) c.1) = (‖c.1‖ / ‖h c.1‖) • h c.1
-    rw [norm_radial (N.injective _),hinv,norm_smul,Real.norm_of_nonneg ha.le,smul_smul]
+    change (‖frameRadial (N.frame (vertex 0)) c.1‖ /
+      ‖T.inverse b (frameRadial (N.frame (vertex 0)) c.1)‖) •
+      T.inverse b (frameRadial (N.frame (vertex 0)) c.1) = (‖c.1‖ / ‖h c.1‖) • h c.1
+    rw [norm_frameRadial (N.injective _),hinv,norm_smul,Real.norm_of_nonneg ha.le,smul_smul]
     refine congrArg (· • h c.1) ?_
     have hh : ‖h c.1‖ ≠ 0 := norm_ne_zero_iff.mpr fun e => hN (by
       rw [← hM,ContinuousLinearMap.comp_apply,e,map_zero,norm_zero])

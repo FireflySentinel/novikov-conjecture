@@ -228,7 +228,7 @@ theorem chartScoreColumn_memLp {d : ℕ} (F : ℝ → ℝ) (hF : ContDiff ℝ 2 
     have h' := pow_le_pow_left₀ (Real.sqrt_nonneg _) h 2
     rw [Real.sq_sqrt hnon] at h'
     simpa only [A,w,mul_pow,Real.sq_sqrt hC,sq_abs,mul_assoc,mul_comm,mul_left_comm] using h'
-  exact cutNormalizedColumn_memLp w X hw0 hw hX A (hφ.const_mul _) (fun _ => by dsimp [A]; positivity) hbound
+  exact cutNormalizedColumn_memLp w X hw0 hw hX A (hφ.const_mul _) hbound
 
 end
 end Novikov

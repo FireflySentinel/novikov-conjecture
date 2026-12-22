@@ -98,7 +98,7 @@ def stepErrorFactor (L M : ℝ) : ℝ := 108*(L+L^2)*M^2*(stepBound L M+36*M^6+1
 
 omit [α.PreservesStar] in
 theorem semi_cutoff_argument (hcomplex : ∀ (r : ℂ) (a : Mtx), q (r•a) ≤ ‖r‖*q a) (v : Mtx) (D : ι → ℝ) (ξ : ℝ)
-    {L C : ℝ} (hL : 1 ≤ L) (_hC : 0 ≤ C)
+    {L : ℝ} (hL : 1 ≤ L)
     (hdiag : ∀ D : ι → ℝ, (∀ i, |D i| ≤ 1) → q (realDiagonal (R := B) D) ≤ L)
     (hD : ∀ i, |D i| ≤ 1) :
     q (clutchArgument v D ξ) ≤ L*(1+2*q v) := by
@@ -182,7 +182,7 @@ theorem semi_cutProjection_bound (hreal : ∀ (r : ℝ) (a : Mtx), q (r•a) ≤
   have h1 : q 1 ≤ M := (semi_diag_one q hdiag).trans (by
     unfold M argumentBound
     nlinarith [mul_nonneg (show 0 ≤ (1+L)*C by positivity) (show 0 ≤ q v by positivity)])
-  have ha := semi_cutoff_argument q hcomplex v D ξ hL hC hdiag hD
+  have ha := semi_cutoff_argument q hcomplex v D ξ hL hdiag hD
   have ha' : q (clutchArgument v D ξ) ≤ M := ha.trans (by
     unfold M argumentBound
     calc
@@ -238,7 +238,7 @@ theorem semi_uniformProjection_difference (hreal : ∀ (r : ℝ) (a : Mtx), q (r
   let d := sharp J a
   have hV := apply_nonneg q v
   have hM : 1 ≤ M := argumentBound_pos hL hC hV
-  have ha := semi_cutoff_argument q hcomplex v (fun _ => 1) ξ hL hC hdiag (by simp)
+  have ha := semi_cutoff_argument q hcomplex v (fun _ => 1) ξ hL hdiag (by simp)
   have ha' : q a ≤ M := ha.trans (by
     unfold M argumentBound
     calc

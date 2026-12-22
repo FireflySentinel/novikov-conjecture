@@ -430,7 +430,7 @@ def motionKernelIntegrand (φ f g : ℝ→ℝ) (p : (ℝ×ℝ)×(ℝ×ℝ)) : �
 theorem motionKernelIntegrand_integrable (P : Measure ℝ) [IsProbabilityMeasure P]
     (φ f g : ℝ→ℝ) (hφ : Continuous φ) (hφc : HasCompactSupport φ)
     (hf : ContDiff ℝ 1 f) (hg : Continuous g) {R ρ : ℝ}
-    (_hR : 0≤R) (_hρ : 0≤ρ) (hP : ∀ᵐ a ∂P,|a|≤R) (hφs : ∀ a,ρ< |a|→φ a=0) :
+    (hP : ∀ᵐ a ∂P,|a|≤R) (hφs : ∀ a,ρ< |a|→φ a=0) :
     Integrable (motionKernelIntegrand φ f g) ((volume.prod volume).prod (P.prod volume)) := by
   let B := R+ρ
   let I := Set.Icc (-B) B
@@ -526,13 +526,13 @@ theorem motionKernelIntegrand_integrable (P : Measure ℝ) [IsProbabilityMeasure
 theorem timeKernel_motion_pairing_data (P : Measure ℝ) [IsProbabilityMeasure P]
     (φ f g : ℝ→ℝ) (hφ : Continuous φ) (hφc : HasCompactSupport φ)
     (hf : ContDiff ℝ 1 f) (hg : Continuous g) {R ρ : ℝ}
-    (hR : 0≤R) (hρ : 0≤ρ) (hP : ∀ᵐ a ∂P,|a|≤R) (hφs : ∀ a,ρ< |a|→φ a=0) :
+    (hP : ∀ᵐ a ∂P,|a|≤R) (hφs : ∀ a,ρ< |a|→φ a=0) :
     Integrable (fun p : ℝ×ℝ=>timeKernel P φ p.1 p.2*deriv f p.1*g p.2) (volume.prod volume) ∧
     Integrable (fun a=>∫ v,(∫ u,(f u-f v)*g u*φ (a-u)*φ (a-v))) P ∧
     (∫ p : ℝ×ℝ,timeKernel P φ p.1 p.2*deriv f p.1*g p.2 ∂(volume.prod volume))=
       ∫ a,(∫ v,(∫ u,(f u-f v)*g u*φ (a-u)*φ (a-v))) ∂P := by
   let K := motionKernelIntegrand φ f g
-  have hK := motionKernelIntegrand_integrable P φ f g hφ hφc hf hg hR hρ hP hφs
+  have hK := motionKernelIntegrand_integrable P φ f g hφ hφc hf hg hP hφs
   have hL : (fun p : ℝ×ℝ=>timeKernel P φ p.1 p.2*deriv f p.1*g p.2)=ᵐ[volume.prod volume]
       (fun p : ℝ×ℝ=>∫ q : ℝ×ℝ,K (p,q) ∂(P.prod volume)) := by
     filter_upwards [hK.prod_right_ae] with p hp
@@ -566,10 +566,10 @@ theorem timeKernel_motion_pairing_data (P : Measure ℝ) [IsProbabilityMeasure P
 theorem timeKernel_motion_pairing (P : Measure ℝ) [IsProbabilityMeasure P]
     (φ f g : ℝ→ℝ) (hφ : Continuous φ) (hφc : HasCompactSupport φ)
     (hf : ContDiff ℝ 1 f) (hg : Continuous g) {R ρ : ℝ}
-    (hR : 0≤R) (hρ : 0≤ρ) (hP : ∀ᵐ a ∂P,|a|≤R) (hφs : ∀ a,ρ< |a|→φ a=0) :
+    (hP : ∀ᵐ a ∂P,|a|≤R) (hφs : ∀ a,ρ< |a|→φ a=0) :
     (∫ p : ℝ×ℝ,timeKernel P φ p.1 p.2*deriv f p.1*g p.2 ∂(volume.prod volume))=
       ∫ a,(∫ v,(∫ u,(f u-f v)*g u*φ (a-u)*φ (a-v))) ∂P :=
-  (timeKernel_motion_pairing_data P φ f g hφ hφc hf hg hR hρ hP hφs).2.2
+  (timeKernel_motion_pairing_data P φ f g hφ hφc hf hg hP hφs).2.2
 
 theorem scalarScoreConditional_integrable (Q : Measure ℝ) [IsProbabilityMeasure Q]
     (f g : ℝ→ℝ) (hf : Continuous f) (hg : Continuous g) {B : ℝ}
@@ -612,7 +612,7 @@ theorem scalarScoreConditional_density (ψ f g : ℝ→ℝ)
 theorem timeKernel_motion_pairing_square (P : Measure ℝ) [IsProbabilityMeasure P]
     (ψ f g : ℝ→ℝ) (hψ : Continuous ψ) (hψc : HasCompactSupport ψ) (hmψ : ∫ t,(ψ t)^2=1)
     (hf : ContDiff ℝ 1 f) (hg : Continuous g) {R ρ B : ℝ}
-    (hR : 0≤R) (hρ : 0≤ρ) (hP : ∀ᵐ a ∂P,|a|≤R) (hψs : ∀ a,ρ< |a|→ψ a=0)
+    (hP : ∀ᵐ a ∂P,|a|≤R) (hψs : ∀ a,ρ< |a|→ψ a=0)
     (hB : 0≤B) (hfb : ∀ t,|f t|≤B) (hgb : ∀ t,|g t|≤B) :
     let φ := fun t=>(ψ t)^2
     Integrable (fun p : ℝ×ℝ=>timeKernel P φ p.1 p.2*deriv f p.1*g p.2) (volume.prod volume) ∧
@@ -628,7 +628,7 @@ theorem timeKernel_motion_pairing_square (P : Measure ℝ) [IsProbabilityMeasure
     rfl
   have hφs (a : ℝ) (ha : ρ< |a|) : φ a=0 := by simp [φ,hψs a ha]
   obtain ⟨hL,hR,hEq⟩ := timeKernel_motion_pairing_data P φ f g (hψ.pow 2) hφc
-    hf hg hR hρ hP hφs
+    hf hg hP hφs
   have h := fun a=>scalarScoreConditional_density ψ f g hψ hψc hmψ hf.continuous hg hB hfb hgb a
   refine ⟨hL,hR.congr (Eventually.of_forall h),?_⟩
   rw [hEq]
@@ -687,7 +687,7 @@ theorem timeKernel_motion_scoreConditional {G : Type*} [Fintype G]
     (P : Measure ℝ) [IsProbabilityMeasure P] (M : Matrix G G ℝ)
     (ψ : ℝ→ℝ) (hψ : Continuous ψ) (hψc : HasCompactSupport ψ) (hmψ : ∫ t,(ψ t)^2=1)
     (y : ℝ→G→ℝ) (hy : ContDiff ℝ 1 y) {R ρ B : ℝ}
-    (hR : 0≤R) (hρ : 0≤ρ) (hP : ∀ᵐ a ∂P,|a|≤R) (hψs : ∀ a,ρ< |a|→ψ a=0)
+    (hP : ∀ᵐ a ∂P,|a|≤R) (hψs : ∀ a,ρ< |a|→ψ a=0)
     (hB : 0≤B) (hby : ∀ t i,|y t i|≤B) :
     let φ := fun t=>(ψ t)^2
     (∫ p : ℝ×ℝ,timeKernel P φ p.1 p.2*
@@ -699,7 +699,7 @@ theorem timeKernel_motion_scoreConditional {G : Type*} [Fintype G]
   let R' := fun (i j : G) (a : ℝ)=>∫ u,(∫ v,(y u i-y v i)*y u j ∂scoreSquareDensity ψ a)
     ∂scoreSquareDensity ψ a
   have hd (i j : G) := timeKernel_motion_pairing_square P ψ (fun t=>y t i) (fun t=>y t j)
-    hψ hψc hmψ (hcy i) (hcy j).continuous hR hρ hP hψs hB (fun t=>hby t i) (fun t=>hby t j)
+    hψ hψc hmψ (hcy i) (hcy j).continuous hP hψs hB (fun t=>hby t i) (fun t=>hby t j)
   have he (p : ℝ×ℝ) : timeKernel P φ p.1 p.2*
       ((fun i=>deriv (fun t=>y t i) p.1) ⬝ᵥ (M *ᵥ y p.2))=∑ i,∑ j,M i j*L i j p := by
     unfold dotProduct Matrix.mulVec
@@ -980,7 +980,6 @@ theorem chartCurvatureKernel_motion_conditional {G : Type*} [Fintype G] [Decidab
   let R0 : ℝ := ∑ i∈range (J+1-(j.val+1)),Δ (J+1-i)
   let R := |s|+R0+1/2
   have hR0 : 0≤R0 := sum_nonneg fun i _=>(hΔ _).le
-  have hR : 0≤R := by dsimp [R]; positivity
   have hP0supp : ∀ᵐ a ∂curvatureWindows Δ (J+1) (j.val+1),|a-(-1/2:ℝ)|≤R0 :=
     curvatureWindowAux_support hΔ _ _
   have hPsupp : ∀ᵐ a ∂P,|a|≤R := by
@@ -1024,7 +1023,7 @@ theorem chartCurvatureKernel_motion_conditional {G : Type*} [Fintype G] [Decidab
     funext p
     ring
   rw [he,integral_const_mul,timeKernel_motion_scoreConditional P M ψ hψ.continuous hψc hmψ
-    Y hY hR (hΔ _).le hPsupp hψs (by norm_num : (0:ℝ)≤4) hYb]
+    Y hY hPsupp hψs (by norm_num : (0:ℝ)≤4) hYb]
 
 theorem chartThetaCoefficient_motion_conditional {G : Type*} [Fintype G] [DecidableEq G] [PseudoMetricSpace G]
     {d : ℕ} (b : Fin (d+1)→G) (v : Fin d→ℝ) (hv : Monotone v)
@@ -1060,15 +1059,15 @@ theorem scoreTimeTranslate_add (P : Measure ℝ) (a b : ℝ) :
 theorem scoreConditional_shift_field {G : Type*} [Fintype G] (M : Matrix G G ℝ)
     (hM : M.IsSymm) (ψ : ℝ→ℝ) (hψ : Continuous ψ) (hψc : HasCompactSupport ψ)
     (hmψ : ∫ t,(ψ t)^2=1) (Y : ℝ→G→ℝ) (hY : Continuous Y)
-    {B : ℝ} (hB : 0≤B) (hb : ∀ t i,|Y t i|≤B) (a c : ℝ) :
+    {B : ℝ} (hb : ∀ t i,|Y t i|≤B) (a c : ℝ) :
     scoreTransportConditional (scoreSquareDensity ψ a) M (fun t=>Y (t+c))=
       scoreTransportConditional (scoreSquareDensity ψ (a+c)) M Y := by
   let Q := scoreSquareDensity ψ 0
   let : IsProbabilityMeasure Q := scoreSquareDensity_probability ψ hψ hψc hmψ 0
   have hY' : Continuous (fun t=>Y (t+c)) := hY.comp (by fun_prop)
   rw [←scoreSquareDensity_translate ψ hψ a,←scoreSquareDensity_translate ψ hψ (a+c)]
-  rw [scoreTransportConditional_moving_eq Q hM _ hY' hB (fun t=>hb (t+c)),
-    scoreTransportConditional_moving_eq Q hM Y hY hB hb]
+  rw [scoreTransportConditional_moving_eq Q hM _ hY' (fun t=>hb (t+c)),
+    scoreTransportConditional_moving_eq Q hM Y hY hb]
   have hsc (F : ℝ→ℝ) : scoreScalarConvolve Q (fun t=>F (t+c)) a=scoreScalarConvolve Q F (a+c) := by
     unfold scoreScalarConvolve
     congr 1
@@ -1107,7 +1106,7 @@ theorem scoreConditional_window_translate {G : Type*} [Fintype G] (M : Matrix G 
   congr 1
   funext a
   rw [add_comm c a]
-  exact (scoreConditional_shift_field M hM ψ hψ hψc hmψ Y hY hB hb a c).symm
+  exact (scoreConditional_shift_field M hM ψ hψ hψc hmψ Y hY hb a c).symm
 
 theorem scorePathShift_sorted {G : Type*} (l : List (ℝ×G))
     (hl : l.Pairwise (fun a b=>a.1≤b.1)) (s : ℝ) :
@@ -1285,7 +1284,7 @@ theorem chartThetaCoefficient_motion_score {G : Type*} [Fintype G] [DecidableEq 
     have hc : HasCompactSupport ψstar := scoreScaleSquareRoot_compact _ transportBump_support hρ
     have hm : ∫ t,(ψstar t)^2=1 := scoreScaleSquareRoot_mass _ transportBump_mass hρ
     have hshift := scoreConditional_shift_field (1:Matrix G G ℝ) Matrix.isSymm_one ψstar hcont hc hm
-      (Y (Fin.last J)) (hY _) (by norm_num : (0:ℝ)≤4) (hYb _) s (-1/2)
+      (Y (Fin.last J)) (hY _) (hYb _) s (-1/2)
     rw [←hshift]
     have he : (fun t=>Y (Fin.last J) (t+(-1/2)))=ystar :=
       chartCurvatureFields_final_shift_eq b v hv hL hn J hη hlam
@@ -1434,7 +1433,7 @@ theorem chartTheta_transport_bound {G : Type*} [Fintype G] [DecidableEq G] [Pseu
   have hdamp := scoreTransport_dyadic_bound (ν:=1/8) (b 0) l
     (scorePathShift_sorted _ (scoreChartCuts_sorted b v hv) (-1/2))
     transportBump transportBump_smooth transportBump_support transportBump_mass J hJ hCG hL hn hη0 hη1
-    hJmin hJmax hT hTT hτ0 hV'
+    hJmax hT hTT hτ0 hV'
   change Real.log (scoreTransportRho P Q J M y ψstar ys τ n (1/8) T) ≤
     τ*(20*Tstar*η*n+2*Vstar/L-
       (ρ/5)*n*(if min (scoreConcentration M (μ' J 0)) (scoreConcentration M (μ' J T))≤72/100 then 1 else 0)-

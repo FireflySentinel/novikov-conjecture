@@ -31,7 +31,7 @@ set_option backward.isDefEq.respectTransparency false
 
 def endpointCycleEquiv : CycleEquiv (endpointCycle c).toKasparovCycle
     (comparisonOneCorrected c hc).toKasparovCycle :=
-  endpointLocalEquiv c hc (comparisonOneCorrection c) (comparisonOneCorrection_odd c hc)
+  endpointLocalEquiv c hc (comparisonOneCorrection c) (comparisonOneCorrection_odd c)
     (comparisonOneCorrection_left c hc) (comparisonOneCorrection_right c hc)
     (fun x => congrArg (fun T : (W).adjointable => T.val x) (comparisonOneCorrected_op c hc))
 
@@ -42,7 +42,7 @@ theorem comparisonOne_class :
       left_hom_class _ _ (comparisonOp_star c)
     _ = cls (comparisonOneCorrected c hc) :=
       localPerturbation_class (comparisonDiagCycle c hc 1) (comparisonOneCorrection c)
-        (comparisonOneCorrection_odd c hc) (comparisonOneCorrection_left c hc) (comparisonOneCorrection_right c hc)
+        (comparisonOneCorrection_odd c) (comparisonOneCorrection_left c hc) (comparisonOneCorrection_right c hc)
     _ = cls (endpointCycle c) := (endpointCycleEquiv c hc).mk_eq.symm
     _ = _ := endpointCycle_class c
 

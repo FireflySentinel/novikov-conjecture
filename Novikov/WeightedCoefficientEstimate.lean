@@ -73,11 +73,11 @@ theorem scoreConnection_traceDerivativeSharp_limit_of_polynomial {G A : Type*}
   intro η hη0 hη1 ζ ε hζ hε
   filter_upwards [scoreConnection_normalizedSublist_limit P c hrow η hη0 hη1 ζ hζ Tstar hT,eventually_ge_atTop 1] with L hL hL1
   have hL' : (1:ℝ) ≤ L := by exact_mod_cast hL1
-  obtain ⟨D,hD,hL⟩ := hL
+  obtain ⟨D,-,hL⟩ := hL
   obtain ⟨C,hC,hpoly'⟩ := hpoly η hη0 hη1 L hL'
   let Cpoly := (2:ℝ)^(2*s*s)*C^s
   have hCpoly : 0 ≤ Cpoly := by unfold Cpoly; positivity
-  filter_upwards [hL,derivativeFactor_absorption b Cpoly D ε hCpoly hD hε,eventually_ge_atTop 1,
+  filter_upwards [hL,derivativeFactor_absorption b Cpoly D ε hCpoly hε,eventually_ge_atTop 1,
     (tendsto_natCast_atTop_atTop (R:=ℝ)).eventually (eventually_ge_atTop (1/ζ))] with n hn hAbs hn1 hζn
   have hn' : (1:ℝ) ≤ n := by exact_mod_cast hn1
   have hζn' : 1 ≤ ζ*(n:ℝ) := by have := (div_le_iff₀ hζ).mp hζn; simpa [mul_comm] using this
@@ -197,7 +197,7 @@ theorem scoreConnection_traceDerivativeSharp_limit {G A : Type*}
 
 theorem scoreConnection_pairTraceDerivativeSharp_limit_of_single {G A : Type*}
     [Group G] [Fintype A] [DecidableEq G] [MeasurableSpace G] [MeasurableSingletonClass G]
-    (P : Group.Generators G A) (c Tstar : ℝ) (_hT : 0 ≤ Tstar) (s cSyntax : ℕ)
+    (P : Group.Generators G A) (c Tstar : ℝ) (s cSyntax : ℕ)
     (axes : ℕ→ℕ→Finset ℤ)
     (hSingle :
     ∃ C₀ : ℝ,1 ≤ C₀ ∧ ∀ η : ℝ, ∀ hη0 : 0 < η, ∀ hη1 : η ≤ 1/1000,
@@ -329,7 +329,7 @@ theorem scoreConnection_pairTraceDerivativeSharp_limit {G A : Type*}
       let U := fun t=>∏ i ∈ (I t).image (absoluteInsertReidx (q t).n),extendedJump (Q t) i
       F .x*F .y ≠ 0 → k ≤ m+cSyntax ∧
         |F .x*F .y| ≤ (ρ .x*ρ .y)*(C₀^(m+1)*Real.exp (ε*n)*coefficientPower ζ n k*(U .x*U .y)) := by
-  exact scoreConnection_pairTraceDerivativeSharp_limit_of_single P c Tstar hT s cSyntax
+  exact scoreConnection_pairTraceDerivativeSharp_limit_of_single P c Tstar s cSyntax
     (fun d _=>chartAxes d) (scoreConnection_traceDerivativeSharp_limit P c Tstar hT s hrow)
 
 
@@ -458,7 +458,7 @@ theorem scoreConnection_pairAugmentedTraceDerivativeSharp_limit {G A : Type*}
       let U := fun t=>∏ i ∈ (I t).image (absoluteInsertReidx (q t).n),extendedJump (Q t) i
       F .x*F .y ≠ 0 → k ≤ m+cSyntax ∧
         |F .x*F .y| ≤ (ρ .x*ρ .y)*(C₀^(m+1)*Real.exp (ε*n)*coefficientPower ζ n k*(U .x*U .y)) := by
-  exact scoreConnection_pairTraceDerivativeSharp_limit_of_single P c Tstar hT s cSyntax
+  exact scoreConnection_pairTraceDerivativeSharp_limit_of_single P c Tstar s cSyntax
     (fun d m=>chartAxes (d+m)) (scoreConnection_augmentedTraceDerivativeSharp_limit P c Tstar hT s hrow)
 
 

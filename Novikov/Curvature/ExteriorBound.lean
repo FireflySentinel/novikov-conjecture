@@ -155,7 +155,7 @@ theorem abs_prod_aux {σ : Type*} (X : ℤ → E) (I : Finset ℤ) (M : σ → �
       _ = _ := by rw [List.map_cons, List.prod_cons]; ring
 
 theorem abs_prod_twoForm_le_of_frame_bound {σ : Type*} (ss : List σ) (I : Finset ℤ) (hI : I.card = 2 * ss.length)
-    (X : ℤ → E) (B : σ → E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (q : σ → ℝ) (hq : ∀ s ∈ ss, 0 ≤ q s)
+    (X : ℤ → E) (B : σ → E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (q : σ → ℝ)
     (hB : ∀ s ∈ ss, ∀ (k : ℕ) (e : Fin k → E),
       (∀ p q, p ≠ q → ⟪e p, e q⟫ = 0) → (∀ p, ⟪e p, e p⟫ ≤ 1) →
       ∑ p, ∑ r, B s (e p) (e r) ^ 2 ≤ q s) (M : σ → ℤ → ℤ → ℝ)
@@ -165,7 +165,7 @@ theorem abs_prod_twoForm_le_of_frame_bound {σ : Type*} (ss : List σ) (I : Fins
   have h := abs_prod_aux X I M (fun s => √I.card * √(q s)) (k := I.card) ss (fun s hs => ?_) []
     (by simpa using hI)
   · simpa [mul_comm] using h
-  · obtain ⟨u, e, h1, h2⟩ := HSq.decomp_of_frame_bound (hq s hs) (hB s hs) fun a => X (I.orderEmbOfFin rfl a)
+  · obtain ⟨u, e, h1, h2⟩ := HSq.decomp_of_frame_bound (hB s hs) fun a => X (I.orderEmbOfFin rfl a)
     refine ⟨u, e, fun i hi j hj hij => ?_, h2⟩
     have hs : ∀ i ∈ I, ∃ a, I.orderEmbOfFin rfl a = i := fun i hi => by
       rw [← Finset.image_orderEmbOfFin_univ I rfl] at hi
@@ -181,7 +181,7 @@ theorem abs_prod_twoForm_le {σ : Type*} (ss : List σ) (I : Finset ℤ) (hI : I
     (hM : ∀ s ∈ ss, ∀ i ∈ I, ∀ j ∈ I, i < j → M s i j = B s (X i) (X j) - B s (X j) (X i)) :
     |(ss.map fun s => Gr.twoForm (M s)).prod I| ≤
       (∏ i ∈ I, ‖X i‖) * (ss.map fun s => √I.card * √(q s)).prod :=
-  abs_prod_twoForm_le_of_frame_bound ss I hI X B q hq
+  abs_prod_twoForm_le_of_frame_bound ss I hI X B q
     (fun s hs _ _ h0 h1 => (hB s hs).sum_sq_le (hq s hs) h0 h1) M hM
 
 end Novikov
@@ -217,7 +217,7 @@ theorem exterior_sqrt {d : ℕ} (I : Finset ℤ) (hI : I.card = 2 * d)
     norm_num at h ⊢
     linarith
   have h := abs_prod_twoForm_le_of_frame_bound (List.ofFn (id : Fin d → Fin d)) I
-    (by simpa using hI) X C (fun _ => 1) (fun _ _ => zero_le_one) (fun a _ => hC a)
+    (by simpa using hI) X C (fun _ => 1) (fun a _ => hC a)
     (fun a i j => B a (X i) (X j)) (by
       intro a _ i _ j _ _
       simp [C, anti a (X i) (X j)]

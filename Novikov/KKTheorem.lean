@@ -28,10 +28,10 @@ def projectiveOneLiftIso : toKK ⋙ oddLift (G := G) ≅ projectiveF 1 :=
 def projectiveLiftComparison (j : ℤ) :
     toKK ⋙ projectiveLift (G := G) j ≅ projectiveF j := by
   by_cases h : j % 2 = 0
-  · rw [projectiveLift, if_pos h]
+  · rw [projectiveLift, ite_eq_left h]
     exact projectiveEvenLiftComparison (j/2) ≪≫
       eqToIso (congrArg (projectiveF (G := G)) (by omega))
-  · rw [projectiveLift, if_neg h]
+  · rw [projectiveLift, ite_eq_right h]
     exact projectiveOneLiftIso ≪≫ projectiveFComplexPeriodicityIterate 1 (j/2) ≪≫
       eqToIso (congrArg (projectiveF (G := G)) (by omega))
 

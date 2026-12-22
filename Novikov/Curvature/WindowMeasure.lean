@@ -28,7 +28,7 @@ theorem windowDensity_support {ρ : ℝ} (hρ : 0 < ρ) : ∀ᵐ t ∂windowDens
     by_contra! ht
     exact h (by rw [Cdf.mo_zero hρ ht.le, ENNReal.ofReal_zero])
 
-theorem windowDensity_bound {ρ C : ℝ} (_hρ : 0 < ρ) (hC : ∀ t, Cdf.mo ρ t ≤ C) :
+theorem windowDensity_bound {ρ C : ℝ} (hC : ∀ t, Cdf.mo ρ t ≤ C) :
     windowDensity ρ ≤ ENNReal.ofReal C • volume := by
   unfold windowDensity
   rw [← withDensity_const]
@@ -96,7 +96,7 @@ theorem curvatureWindowAux_domination {δ : ℕ → ℝ} (hδ : ∀ j, 0 < δ j)
         simp only [curvatureWindowAux,Nat.sub_zero]
         let := windowDensity_probability (hδ J)
         rw [Measure.dirac_conv]
-        have hQ := windowDensity_bound (hδ J) (mollifier_sup (hδ J))
+        have hQ := windowDensity_bound (mollifier_sup (hδ J))
         refine (Measure.map_mono hQ (measurable_const.add measurable_id)).trans_eq ?_
         rw [Measure.map_smul _ (measurable_const.add measurable_id).aemeasurable]
         change ENNReal.ofReal ((δ J*Cdf.bumpSquareMass)⁻¹) •

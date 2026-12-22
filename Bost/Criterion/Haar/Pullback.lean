@@ -23,7 +23,7 @@ theorem pullback_class {A B D : Obj.{u} 𝕜 G} (f : EquivHom A B) (c : B.Cycle 
   have : Fact (IsCStar 𝕜 D.alg.carrier) := ⟨D.admissible.2.1⟩
   obtain ⟨d,hd,hs⟩ := Uniqueness.exists_isSA_rep c
   have h : cls d = cls c := hd
-  obtain ⟨e,hp,hq⟩ := exists_isKasparovProduct_homCycle B.admissible.2.1 A.admissible.2.1
+  obtain ⟨e,hp,hq⟩ := exists_isKasparovProduct_homCycle B.admissible.2.1
     D.admissible.2.1 f.toHom f.norm_le f.equivariant d hs
   rw [← h, ofHom_eq_of_isHomomorphismCycle f _ (isHomomorphismCycle_homCycle B.admissible.2.1 f.toHom f.norm_le f.equivariant),
     comp_eq_of_isKasparovProduct _ _ _ hp]

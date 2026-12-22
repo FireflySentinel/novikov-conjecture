@@ -43,10 +43,12 @@ def orbitTransportProjectiveMap (K : Orbit G) (j : ℤ) {X Y : Obj.{0} ℂ G} (f
       ReducedTransportRationalL (S:=G ⧸ K.subgroup) Y.alg.action j :=
   reducedTransportCoefficientLMap (S:=G ⧸ K.subgroup) X.alg.action Y.alg.action f.toHom f.equivariant j
 
+omit [Countable G] [DiscreteTopology G] in
 theorem orbitTransportProjectiveMap_id (K : Orbit G) (j : ℤ) (X : Obj.{0} ℂ G) :
     orbitTransportProjectiveMap K j (EquivHom.id X) = LinearMap.id :=
   reducedTransportCoefficientLMap_id (S:=G ⧸ K.subgroup) X.alg.action j
 
+omit [Countable G] [DiscreteTopology G] in
 theorem orbitTransportProjectiveMap_comp (K : Orbit G) (j : ℤ) {X Y Z : Obj.{0} ℂ G}
     (f : EquivHom X Y) (g : EquivHom Y Z) :
     (orbitTransportProjectiveMap K j g).comp (orbitTransportProjectiveMap K j f) =
@@ -74,6 +76,7 @@ def orbitTransportIsotropyIso (K : Orbit G) (s : G ⧸ K.subgroup) (j : ℤ) (X 
       orbitTransportProjectiveObj K j X :=
   (isotropyReducedProjectiveEquiv (S:=G ⧸ K.subgroup) X.alg.action s j).toAddEquiv.toAddCommGrpIso
 
+omit [Countable G] [DiscreteTopology G] in
 theorem orbitTransportIsotropyIso_natural (K : Orbit G) (s : G ⧸ K.subgroup) (j : ℤ)
     {X Y : Obj.{0} ℂ G} (f : EquivHom X Y) :
     (projectiveF (G:=MulAction.stabilizer G s) j).map
@@ -164,6 +167,7 @@ def AssemblyTransportHomologyIdentification.reducedDiagram {valid : StrictProjec
       transportUnitizationAugmentation (transportUnitizationAugmentation_equivariant α) K j x)
     (fun f x => e.orbit (cstarUnitizationAction α) f j x)
 
+omit [Countable G] [TopologicalSpace G] [DiscreteTopology G] in
 theorem AssemblyTransportHomologyIdentification.reduced_coefficient {valid : StrictProjectiveAdTransport}
     (e : AssemblyTransportHomologyIdentification (G:=G) valid) {A B : Type}
     [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]
@@ -197,6 +201,7 @@ def AssemblyTransportHomologyIdentification.reducedIso {valid : StrictProjective
       orbitTransportProjectiveObj K j X :=
   (e.reduced X.alg.action K j).toAddEquiv.toAddCommGrpIso
 
+omit [Countable G] [DiscreteTopology G] in
 theorem AssemblyTransportHomologyIdentification.reducedIso_natural {valid : StrictProjectiveAdTransport}
     (e : AssemblyTransportHomologyIdentification (G:=G) valid) (K : Orbit G) (j : ℤ)
     {X Y : Obj.{0} ℂ G} (f : EquivHom X Y) :
@@ -215,6 +220,7 @@ def AssemblyTransportHomologyIdentification.toOrbitKK {valid : StrictProjectiveA
     NatIso.ofComponents (fun X => e.reducedIso K j X)
       (fun f => e.reducedIso_natural K j f))
 
+omit [Countable G] [DiscreteTopology G] in
 theorem projectiveTopRestriction_crossedMap {X Y : Obj.{0} ℂ G} (f : EquivHom X Y) :
     (CrossedProduct.domainStarEquiv Y.alg.action (Subgroup.topEquiv (G:=G))).toNonUnitalStarAlgHom.comp
         (crossedMap (X := X.res (⊤ : Subgroup G)) (Y := Y.res (⊤ : Subgroup G))

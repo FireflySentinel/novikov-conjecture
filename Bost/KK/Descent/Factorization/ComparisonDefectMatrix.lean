@@ -34,6 +34,7 @@ def comparisonDefectMatrix (a : A) (g : G) : Matrix (Fin 3) (Fin 3) D :=
     star (comparisonOpDefect c g)*evenRep c (Matrix2.entry X a.val.1 1 1);
     0,0,0; comparisonOpDefect c g*a.val.2,0,0]
 
+omit [IsTopologicalGroup G] in
 theorem comparison_defect_formula (a : A) (g : G) :
     ((TripleModule.equiv c.E).translate g (comparisonOp c)-comparisonOp c)*comparisonAdjRep c hc a =
       matrix (M) (comparisonDefectMatrix c hc a g) := by
@@ -60,6 +61,7 @@ theorem comparison_defect_formula (a : A) (g : G) :
     _ = matrix (M) ((T.map f-T)*R) := (matrix_mul (M) _ _).symm
     _ = _ := congrArg (matrix (M)) hm
 
+omit [IsTopologicalGroup G] in
 theorem comparison_equivariance_compact (a : A) (g : G) :
     (((TripleModule.equiv c.E).translate g (comparisonOp c)-comparisonOp c)*comparisonAdjRep c hc a).val∈(W).compactOperators := by
   have he (b : X.alg.carrier) :
@@ -71,7 +73,7 @@ theorem comparison_equivariance_compact (a : A) (g : G) :
   apply matrix_compact
   intro i j
   fin_cases i <;> fin_cases j <;>
-    simp only [comparisonDefectMatrix,Matrix.cons_val,Matrix.cons_val_zero,Matrix.cons_val_succ] <;>
+    simp only [comparisonDefectMatrix] <;>
     first | exact (M).compactOperators.zero_mem
           | exact comparisonDefect_first c hc a g
           | exact he _
@@ -87,10 +89,10 @@ theorem comparison_equivariance_continuous (a : A) :
   apply Continuous.comp (blockCLM (M) i j).continuous
   apply Continuous.comp continuous_subtype_val
   fin_cases i <;> fin_cases j <;>
-    simp only [comparisonDefectMatrix,Matrix.cons_val,Matrix.cons_val_zero,Matrix.cons_val_succ] <;>
+    simp only [comparisonDefectMatrix] <;>
     first | exact continuous_const
           | exact comparisonDefect_first_continuous c hc a
-          | simp only [Matrix.cons_val,Matrix.cons_val_zero,Matrix.cons_val_succ,comparisonDefect_even c hc]
+          | simp only [comparisonDefect_even c hc]
             exact (continuous_const.mul (opDefect_rep_continuous c _)).mul continuous_const
 
 

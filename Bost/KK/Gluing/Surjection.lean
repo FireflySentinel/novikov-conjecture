@@ -86,7 +86,7 @@ theorem onto_at (F : CycleMap (B.ev t) x y) (hd : DenseRange F.map)
     (hS : ∀ (e : x.E.hilbert.V) (a : C(I,B.alg.carrier)), a s = 0 →
       x.E.hilbert.right a e ∈ S) (v : y.E.hilbert.V) :
     ∃ e ∈ S, F.map e = v := by
-  letI : CompleteSpace S := hc.completeSpace_coe
+  let : CompleteSpace S := hc.completeSpace_coe
   let T := F.map.comp S.subtypeL
   suffices Surjective T by
     obtain ⟨e,he⟩ := this v

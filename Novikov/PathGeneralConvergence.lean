@@ -475,12 +475,12 @@ theorem regular_general_series_integrable (R : RegularPathConnection G) (τ : Se
     (s : AdmissibleSeries) :
     SeriesIntegrable (R.connection τ) α p x y h s.1 := by
   obtain ⟨T,c,K,hT,hK,hcount,hword⟩ := s.2
-  obtain ⟨L,hL,hb⟩ := regular_general_fixedCoefficient_bound R x y T hT c
+  obtain ⟨L,-,hb⟩ := regular_general_fixedCoefficient_bound R x y T hT c
   intro m q hq
   simp_rw [wordKernel_eq (R.connection τ) α p x y h m q]
   obtain ⟨hsyntax,hcont,hsupp,_⟩ := hword m q hq
   exact evaluateIntegratedWord_integrable (R.connection τ) α p q x y h T _
-    (fixedCoefficientMajorant_nonneg _ hL _ _ _) (fun u hu g=>hb τ m q hsyntax u hu g) hcont.continuousOn hsupp
+    (fun u hu g=>hb τ m q hsyntax u hu g) hcont.continuousOn hsupp
 
 theorem regular_general_series_summable (R : RegularPathConnection G) (τ : Set.Icc (0:ℝ) 1)
     (α : Bost.IsometricAction ℂ G A) (p : Bost.CrossedProduct α) (x y : ChartTestValue G) (h : G)

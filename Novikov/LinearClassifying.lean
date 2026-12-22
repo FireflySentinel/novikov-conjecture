@@ -1,5 +1,6 @@
 module
 
+public import NovikovDefinitions.SmoothHirzebruchClass
 public import Novikov.PontryaginUnitary
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Analysis.Matrix.Order

@@ -17,12 +17,12 @@ namespace CurvatureParameters
 variable {G : Type*} [Group G] [PseudoMetricSpace G] [DecidableEq G]
 
 theorem rawPrefix_augmented_derivs_bound (s : ℕ) :
-    ∃ K : ℝ,1 ≤ K ∧ ∀ (p : CurvatureParameters G) (R : RegularPathConnection G)
-    (_hR : R.connection=p.connection) (_hdist : ∀ g x y : G,dist (g*x) (g*y)=dist x y)
-    (τ : Set.Icc (0:ℝ) 1) (q : TraceChart G) (n m : ℕ) (_hq : q.n=n+m)
-    (a : PrefixFactor) (_ha : a.futureOrigin (p.connection τ) n m q) (w : ℤ→ℝ)
-    (_hw : absoluteChronological n m w) (T M : ℝ) (_hT : 0 ≤ T) (_hM : 1 ≤ M)
-    (_ht : AbsoluteTimeLimit n m w T) (_hjet : p.AugmentedJetBound τ q s M),
+    ∃ K : ℝ,1 ≤ K ∧ ∀ (p : CurvatureParameters G) (R : RegularPathConnection G),
+    R.connection=p.connection → (∀ g x y : G,dist (g*x) (g*y)=dist x y) →
+    ∀ (τ : Set.Icc (0:ℝ) 1) (q : TraceChart G) (n m : ℕ), q.n=n+m →
+    ∀ (a : PrefixFactor), a.futureOrigin (p.connection τ) n m q → ∀ (w : ℤ→ℝ),
+    absoluteChronological n m w → ∀ (T M : ℝ), 0 ≤ T → 1 ≤ M →
+    AbsoluteTimeLimit n m w T → p.AugmentedJetBound τ q s M →
     ∀ l : List ℤ,l.length ≤ s → ∀ I : Finset ℤ,
       |localDerivs l (absoluteTimeForm n m (a.pullback n).2) w I| ≤ 
         p.prefixScalar q n w τ a*K*(M*max 1 T)^(s+1) := by
@@ -80,7 +80,7 @@ theorem rawPrefix_augmented_derivs_bound (s : ℕ) :
     apply hb.trans
     unfold B
     exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) (by omega)) (by positivity)
-  have hb := coordinateDerivatives_product_bound l ρ g hρcd hg w A B hA0 hB0 hbound
+  have hb := coordinateDerivatives_product_bound l ρ g hρcd hg w A B hA0 hbound
   rw [localDerivs_coeff]
   change |formCoordinateDerivs l f w| ≤ _
   rw [hder,coordinateDerivatives_const_mul,abs_mul,hε,one_mul]

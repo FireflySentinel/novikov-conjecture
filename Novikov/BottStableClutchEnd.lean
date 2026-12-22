@@ -265,7 +265,6 @@ theorem sphericalClutch_vanish
     (1:ℚ) ⊗ₜ[ℤ] Witt.ofData (projectionForm p freeHyperbolicPairing hp
       freeHyperbolicPairing_star freeHyperbolicPairing_sq hpJ)=0 := by
   let J : Matrix (d⊕d) (d⊕d) R := freeHyperbolicPairing
-  have hJ : Jᴴ=J := freeHyperbolicPairing_star
   have hJJ : J*J=1 := freeHyperbolicPairing_sq
   let Jline := flatLineLiftPairing J
   let K : Matrix ι₁ ι₁ R := freeHyperbolicPairing
@@ -315,7 +314,6 @@ theorem sphericalClutch_vanish
       bottom := flatLineCylinderTransport_bottom p hδ }
   have hP : P*P=P := flatLineBase_sq p hp
   have hPJ : star P*Jline=Jline*P := flatLineBase_orthogonal p J hpJ
-  have hJline : star Jline=Jline := flatLineLiftPairing_star J hJ
   have hJJline : Jline*Jline=1 := flatLineLiftPairing_sq J hJJ
   have hQ : Q*Q=Q := hyperbolicProjection_sq _ (hPH _)
   have hT : T*T=T := hyperbolicProjection_sq _ (hPL _)
@@ -325,10 +323,6 @@ theorem sphericalClutch_vanish
   have hTM : star T*M=M*T := by
     change (hyperbolicProjection (PL OnePoint.infty))ᴴ*freeHyperbolicPairing=freeHyperbolicPairing*hyperbolicProjection (PL OnePoint.infty)
     simp [hyperbolicProjection,freeHyperbolicPairing,fromBlocks_conjTranspose,fromBlocks_multiply]
-  have hK : star K=K := freeHyperbolicPairing_star
-  have hKK : K*K=1 := freeHyperbolicPairing_sq
-  have hM : star M=M := freeHyperbolicPairing_star
-  have hMM : M*M=1 := freeHyperbolicPairing_sq
   have htA (z : LoopCircle) : flatLineCylinderProjection p hδ (1,z)=P :=
     (flatLineCylinderProjection_boundary p hδ z).2
   have htB (z : LoopCircle) : g (1,z)=Q := by
@@ -337,12 +331,12 @@ theorem sphericalClutch_vanish
   have htC (z : LoopCircle) : h (1,z)=T := by
     change hyperbolicProjection (sphereCylinder PL (1,z))=T
     rw [sphereCylinder_top]
-  let x := aT.clutch hP hPJ hJline hJJline htA
-  let y := bT.clutch hQ hQK hK hKK htB
-  let z := cT.clutch hT hTM hM hMM htC
-  have hx := aT.clutch_u hP hPJ hJline hJJline htA
-  have hy := bT.clutch_u hQ hQK hK hKK htB
-  have hz := cT.clutch_u hT hTM hM hMM htC
+  let x := aT.clutch hP hPJ htA
+  let y := bT.clutch hQ hQK htB
+  let z := cT.clutch hT hTM htC
+  have hx := aT.clutch_u hP hPJ htA
+  have hy := bT.clutch_u hQ hQK htB
+  have hz := cT.clutch_u hT hTM htC
   have hxv := relativePair_inverse_phase P Jline hJJline hPJ x
     (fun t => flatLineCylinderTransport_clutch p hp hδ t)
   have hyu (t : LoopCircle) : Commute hyperbolicFlip (y.u t) := by
@@ -362,14 +356,6 @@ theorem sphericalClutch_vanish
     apply hyperbolicFlip_commute
     exact ((hVE' (1,t)).mul_right (hyperbolicProjection_commute _)).add_right (Commute.one_right _) |>.sub_right (hyperbolicProjection_commute _)
   let Jbig := stableClutchPairing Jline K M
-  have hJline' : Jlineᴴ=Jline := hJline
-  have hK' : Kᴴ=K := hK
-  have hM' : Mᴴ=M := hM
-  have hJbig : star Jbig=Jbig := by
-    change (stableClutchPairing Jline K M)ᴴ=_
-    simp [Jbig,stableClutchPairing,blockPair,fromBlocks_conjTranspose,hJline',hK',hM']
-  have hJJbig : Jbig*Jbig=1 := by
-    simp [Jbig,stableClutchPairing,blockPair,fromBlocks_multiply,hJJline,hKK,hMM]
 
   have hSunitary : star S*Jbig*S=Jbig := by
     change Sᴴ*blockPair J₁ J₂*S=blockPair J₁ J₂
@@ -422,7 +408,7 @@ theorem sphericalClutch_vanish
       S*leftBlock (blockPair (Matrix.comp ScalarIndex ScalarIndex (d⊕d) (d⊕d) R
       (sphereCylinder (sphereLineLift p hδ) (s,(t:ℝ)))) (hyperbolicProjection (sphereCylinder PH (s,(t:ℝ)))))*S
     rw [sphereCylinder_apply,sphereCylinder_apply]
-  obtain ⟨path⟩ := stableClutch_path S hS hSunitary aT bT cT x y z hx hy hz hBase hPbig hJbig hJJbig hPJbig
+  obtain ⟨path⟩ := stableClutch_path S hS hSunitary aT bT cT x y z hx hy hz hBase hPbig hPJbig
     Fcy hFc hFcJ hFcb hFct hFc0 hFc1
   exact clutchIndex_vanish p hp hpJ S hS hSJ hSunitary x y z hxv hyu hyv hzu hzv path
 

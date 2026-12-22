@@ -69,6 +69,7 @@ variable (d : EquivHom Y.susp Z)
     (hdH : ∀ y t, (h.H t).toHom (d.toHom y) = 0)
 
 include hdc hda hdH in
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem incl_map : d.comp h.map = ((firstMap Y).comp b.susp).comp (incl g) := by
   apply EquivHom.ext
   intro y

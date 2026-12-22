@@ -35,6 +35,7 @@ set_option backward.isDefEq.respectTransparency true
 private theorem square_sub_mul_zero {R : Type*} [Ring R] (a b : R) (h : a*a*b=b) :
     (a*a-1)*b=0 := by rw [sub_mul,one_mul,h,sub_self]
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonZero_square (a : X.alg.carrier) :
     (comparisonOp c*comparisonOp c-1)*comparisonAdjRep c hc ((cycleDiag c hc 0).toHom a)=0 := by
   have hp : P*evenRep c a=evenRep c a := (positive_projection c a).1

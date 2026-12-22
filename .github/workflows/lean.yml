@@ -3,6 +3,13 @@ name: Lean
 on:
   push:
     branches: [main]
+    paths:
+      - '**.lean'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'comparator.json'
+      - '.github/workflows/**'
 
 permissions:
   contents: read

@@ -103,7 +103,7 @@ theorem coordinateDerivatives_sum {ι : Type*} (s : Finset ι) (l : List ℤ) (f
 
 theorem linearCoordinates_derivs_bound (S T : Finset ℤ) (a : ℤ→ℤ→ℝ)
     (ha : ∀ i∈S, ∀ j∈T, |a i j|≤1) (f : (ℤ→ℝ)→ℝ) (hf : Gr.CD ∞ f)
-    (hdep : DependsOnAxes S f) (v : ℤ→ℝ) (l : List ℤ) (B : ℝ) (_hB : 0≤B)
+    (hdep : DependsOnAxes S f) (v : ℤ→ℝ) (l : List ℤ) (B : ℝ)
     (h : ∀ r : List ℤ, r.length=l.length → |formCoordinateDerivs r f (linearCoordinates T a v)|≤B) :
     |formCoordinateDerivs l (f ∘ linearCoordinates T a) v|≤(S.card:ℝ)^l.length*B := by
   induction l using List.reverseRecOn generalizing f with

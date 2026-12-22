@@ -20,7 +20,7 @@ local notation "N" => q
 include hq
 
 theorem semi_half_mul_le (a b : M) {m e : ℝ}
-    (hm : 0 ≤ m) (_he : 0 ≤ e) (ha : N a ≤ m) (hb : N b ≤ e) :
+    (hm : 0 ≤ m) (ha : N a ≤ m) (hb : N b ≤ e) :
     N ((1/2:ℝ) • (a*b)) ≤ (1/2)*m*e := by
   calc
     _ ≤ ‖(1/2:ℝ)‖ * N (a*b) := hq _ _
@@ -30,12 +30,12 @@ theorem semi_half_mul_le (a b : M) {m e : ℝ}
       exact (map_mul_le_mul q _ _).trans (mul_le_mul ha hb (apply_nonneg q _) hm)
 
 theorem semi_column_le (a d : M) {m e : ℝ}
-    (hm : 1 ≤ m) (he : 0 ≤ e) (he' : e ≤ 1)
-    (ha : N a ≤ m) (_hd : N d ≤ m) (hr : N (1-d*a) ≤ e)
+    (hm : 1 ≤ m) (he' : e ≤ 1)
+    (ha : N a ≤ m) (hr : N (1-d*a) ≤ e)
     (s : Fin 3) : N (Column.col a d s) ≤ 2*m := by
   let r : M := 1-d*a
   have hhalf : N ((1/2:ℝ) • (a*r)) ≤ (1/2)*m*e :=
-    semi_half_mul_le q hq _ _ (by linarith) he ha hr
+    semi_half_mul_le q hq _ _ (by linarith) ha hr
   have hhalf' : N ((1/2:ℝ) • (a*r)) ≤ m := by
     nlinarith [mul_le_mul_of_nonneg_left he' (show 0 ≤ m by linarith)]
   fin_cases s
@@ -45,11 +45,11 @@ theorem semi_column_le (a d : M) {m e : ℝ}
 
 theorem semi_row_le (a d : M) {m e : ℝ}
     (hm : 1 ≤ m) (he : 0 ≤ e) (he' : e ≤ 1)
-    (_ha : N a ≤ m) (hd : N d ≤ m) (hr : N (1-d*a) ≤ e)
+    (hd : N d ≤ m) (hr : N (1-d*a) ≤ e)
     (s : Fin 3) : N (Column.row a d s) ≤ 2*m := by
   let r : M := 1-d*a
   have hhalf : N ((1/2:ℝ) • (r*d)) ≤ (1/2)*e*m :=
-    semi_half_mul_le q hq _ _ he (by linarith) hr hd
+    semi_half_mul_le q hq _ _ he hr hd
   have hhalf' : N ((1/2:ℝ) • (r*d)) ≤ m := by
     nlinarith [mul_le_mul_of_nonneg_right he' (show 0 ≤ m by linarith)]
   fin_cases s
@@ -64,7 +64,7 @@ theorem semi_column_defect (a d : M) {m e : ℝ}
     (ha : N a ≤ m) (hr : N (1-d*a) ≤ e)
     (s : Fin 3) (hs : s ≠ 2) : N (Column.col a d s) ≤ m*e := by
   let r : M := 1-d*a
-  have hhalf := semi_half_mul_le q hq a r (show 0 ≤ m by linarith) he ha hr
+  have hhalf := semi_half_mul_le q hq a r (show 0 ≤ m by linarith) ha hr
   have hp : 0 ≤ m*e := mul_nonneg (by linarith) he
   fin_cases s
   · exact hr.trans (by nlinarith)
@@ -76,7 +76,7 @@ theorem semi_row_defect (a d : M) {m e : ℝ}
     (hd : N d ≤ m) (hr : N (1-d*a) ≤ e)
     (s : Fin 3) (hs : s ≠ 2) : N (Column.row a d s) ≤ m*e := by
   let r : M := 1-d*a
-  have hhalf := semi_half_mul_le q hq r d he (show 0 ≤ m by linarith) hr hd
+  have hhalf := semi_half_mul_le q hq r d he hr hd
   have hp : 0 ≤ m*e := mul_nonneg (by linarith) he
   fin_cases s
   · exact hr.trans (by nlinarith)
@@ -132,9 +132,9 @@ theorem semi_columnProj_difference (a d : M) {m e : ℝ}
     change N (Column.col a d i * Column.row a d j) ≤ _
     rcases not_and_or.mp hij with hi | hj
     · have hcol := semi_column_defect q hq a d hm he ha hr i hi
-      have hrow := semi_row_le q hq a d hm he he' ha hd hr j
+      have hrow := semi_row_le q hq a d hm he he' hd hr j
       exact (map_mul_le_mul q _ _).trans ((mul_le_mul hcol hrow (apply_nonneg q _) (by positivity)).trans (by nlinarith [show 0 ≤ m*m*e by positivity]))
-    · have hcol := semi_column_le q hq a d hm he he' ha hd hr i
+    · have hcol := semi_column_le q hq a d hm he' ha hr i
       have hrow := semi_row_defect q hq a d hm he hd hr j hj
       exact (map_mul_le_mul q _ _).trans ((mul_le_mul hcol hrow (apply_nonneg q _) (by positivity)).trans (by nlinarith [show 0 ≤ m*m*e by positivity]))
 

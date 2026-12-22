@@ -14,7 +14,7 @@ noncomputable section
 
 theorem integrable_bounded_support {A : Type*} [MeasurableSpace A] (μ : Measure A) (f : A → ℝ)
     (hf : AEStronglyMeasurable f μ) {S : Set A} (hS : MeasurableSet S) (hSμ : μ S ≠ ∞)
-    (C : ℝ) (_hC : 0 ≤ C) (hb : ∀ x, |f x| ≤ C) (hs : ∀ x ∉ S, f x = 0) : Integrable f μ := by
+    (C : ℝ) (hb : ∀ x, |f x| ≤ C) (hs : ∀ x ∉ S, f x = 0) : Integrable f μ := by
   have hi : Integrable (S.indicator (fun _ => C)) μ :=
     (integrable_indicator_iff hS).2 (integrableOn_const hSμ)
   refine hi.mono' hf (Eventually.of_forall fun x => ?_)
@@ -65,7 +65,7 @@ theorem cutWeightedKernel_sq_bound (K : ℝ → ℝ → ℝ) (M : G → G → �
 theorem cutWeightedKernel_memLp (K : ℝ → ℝ → ℝ) (M : G → G → ℝ) (w : ℝ → G → ℝ)
     (hw : ∀ t g, 0 ≤ w t g) (hM : ∀ g h, |M g h| ≤ 1)
     (hKm : Measurable (Function.uncurry K)) (hwm' : ∀ g, Measurable (fun t => w t g))
-    {r C W a b : ℝ} (_hr : 0 ≤ r) (hC : 0 ≤ C) (hW : 0 ≤ W)
+    {r C W a b : ℝ} (hC : 0 ≤ C) (hW : 0 ≤ W)
     (hwm : ∀ t, ∑ g, w t g ≤ W) (hKb : ∀ t u, |K t u| ≤ C)
     (hKs : ∀ t u, 2*r < |u-t| → K t u = 0) (hKt : ∀ t u, t ∉ Icc a b → K t u = 0) :
     MemLp (cutWeightedKernel K M w) 2 ((cutKernelMeasure (G:=G)).prod cutKernelMeasure) := by
@@ -78,7 +78,7 @@ theorem cutWeightedKernel_memLp (K : ℝ → ℝ → ℝ) (M : G → G → ℝ) 
     dsimp [S,cutKernelMeasure]
     rw [Measure.prod_prod, Measure.prod_prod, Measure.prod_prod]
     simp [Real.volume_Icc, ENNReal.mul_ne_top]
-  refine integrable_bounded_support _ _ ((hm.pow_const _).aestronglyMeasurable) hS hSμ (C^2*W^2) (by positivity)
+  refine integrable_bounded_support _ _ ((hm.pow_const _).aestronglyMeasurable) hS hSμ (C^2*W^2)
     (fun z => by rw [abs_of_nonneg (sq_nonneg _)]; exact cutWeightedKernel_sq_bound K M w hw hM hC hW hwm hKb z) ?_
   rintro ⟨⟨t,g⟩,⟨u,h⟩⟩ hz
   by_cases ht : t ∈ Icc a b
@@ -102,7 +102,7 @@ theorem cutWeightedKernel_square_integral (K : ℝ → ℝ → ℝ) (M : G → G
   let f (z : (ℝ×G)×(ℝ×G)) := (cutWeightedKernel K M w z)^2
   have hmeas : Measurable f := (cutWeightedKernel_measurable K M w hKm hwm').pow_const _
   have hf : Integrable f (cutKernelMeasure.prod cutKernelMeasure) :=
-    (cutWeightedKernel_memLp K M w hw hM hKm hwm' hr hC hW hwm hKb hKs hKt).integrable_sq
+    (cutWeightedKernel_memLp K M w hw hM hKm hwm' hC hW hwm hKb hKs hKt).integrable_sq
   have hzero (t u : ℝ) (g h : G) (hu : u ∉ Icc (a-2*r) (b+2*r)) : f ((t,g),(u,h)) = 0 := by
     by_cases ht : t ∈ Icc a b
     · have hu' : 2*r < |u-t| := by
@@ -122,11 +122,11 @@ theorem cutWeightedKernel_square_integral (K : ℝ → ℝ → ℝ) (M : G → G
       rw [Measure.prod_prod]
       simp [Real.volume_Icc, ENNReal.mul_ne_top]
     exact integrable_bounded_support _ _ (hmeas.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable
-      hS hSμ _ (by positivity) (fun y => hbound x.1 y.1 x.2 y.2) (fun y hy => hzero x.1 y.1 x.2 y.2 (by simpa [S] using hy))
+      hS hSμ _ (fun y => hbound x.1 y.1 x.2 y.2) (fun y hy => hzero x.1 y.1 x.2 y.2 (by simpa [S] using hy))
   have hterm (t : ℝ) (g h : G) : Integrable (fun u => f ((t,g),(u,h))) :=
     integrable_bounded_support volume _
       (hmeas.comp (measurable_const.prodMk (measurable_id.prodMk measurable_const))).aestronglyMeasurable
-      measurableSet_Icc (by simp [Real.volume_Icc]) _ (by positivity)
+      measurableSet_Icc (by simp [Real.volume_Icc]) _
       (fun u => hbound t u g h) (fun u hu => hzero t u g h hu)
   calc ∫ z, f z ∂(cutKernelMeasure.prod cutKernelMeasure) =
       ∫ x, ∫ y, f (x,y) ∂cutKernelMeasure ∂cutKernelMeasure := integral_prod f hf
@@ -152,7 +152,7 @@ theorem cutWeightedKernel_square_integral (K : ℝ → ℝ → ℝ) (M : G → G
 
 
 theorem cutIntegralFubini (f : (ℝ×G)×(ℝ×G) → ℝ) (hf : Measurable f)
-    (a b c d C : ℝ) (hC : 0 ≤ C)
+    (a b c d C : ℝ)
     (hb : ∀ z, |f z| ≤ C)
     (hs : ∀ t u g h, t∉Icc a b ∨ u∉Icc c d → f ((t,g),(u,h))=0) :
     ∫ z, f z ∂(cutKernelMeasure.prod cutKernelMeasure) =
@@ -170,7 +170,7 @@ theorem cutIntegralFubini (f : (ℝ×G)×(ℝ×G) → ℝ) (hf : Measurable f)
     rw [Measure.prod_prod]
     simp [Real.volume_Icc,ENNReal.mul_ne_top]
   have hi : Integrable f (cutKernelMeasure.prod cutKernelMeasure) := by
-    refine integrable_bounded_support _ _ hf.aestronglyMeasurable (hA.prod hB) ?_ C hC hb ?_
+    refine integrable_bounded_support _ _ hf.aestronglyMeasurable (hA.prod hB) ?_ C hb ?_
     · rw [Measure.prod_prod]
       exact ENNReal.mul_ne_top hAμ hBμ
     · intro z hz
@@ -179,11 +179,11 @@ theorem cutIntegralFubini (f : (ℝ×G)×(ℝ×G) → ℝ) (hf : Measurable f)
       · exact Or.inr fun hu => hz ⟨⟨ht,mem_univ _⟩,⟨hu,mem_univ _⟩⟩
       · exact Or.inl ht
   have hsec (x : ℝ×G) : Integrable (fun y => f (x,y)) cutKernelMeasure :=
-    integrable_bounded_support _ _ (hf.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable hB hBμ C hC
+    integrable_bounded_support _ _ (hf.comp (measurable_const.prodMk measurable_id)).aestronglyMeasurable hB hBμ C
       (fun y => hb (x,y)) (fun y hy => hs x.1 y.1 x.2 y.2 (Or.inr (by simpa [B] using hy)))
   have hterm (t : ℝ) (g h : G) : Integrable (fun u => f ((t,g),(u,h))) :=
     integrable_bounded_support volume _ (hf.comp (measurable_const.prodMk (measurable_id.prodMk measurable_const))).aestronglyMeasurable
-      measurableSet_Icc (by simp [Real.volume_Icc]) C hC (fun u => hb ((t,g),(u,h))) (fun u hu => hs t u g h (Or.inr hu))
+      measurableSet_Icc (by simp [Real.volume_Icc]) C (fun u => hb ((t,g),(u,h))) (fun u hu => hs t u g h (Or.inr hu))
   calc ∫ z, f z ∂(cutKernelMeasure.prod cutKernelMeasure) =
       ∫ x, ∫ y, f (x,y) ∂cutKernelMeasure ∂cutKernelMeasure := integral_prod f hi
     _ = ∫ t, ∑ g, ∫ y, f ((t,g),y) ∂cutKernelMeasure := by
@@ -215,7 +215,7 @@ theorem cutNormalizedColumn_measurable (w X : ℝ → G → ℝ)
 
 theorem cutNormalizedColumn_memLp (w X : ℝ → G → ℝ) (hw0 : ∀ t g, 0 ≤ w t g)
     (hw : ∀ g, Measurable (fun t => w t g)) (hX : ∀ g, Measurable (fun t => X t g))
-    (A : ℝ → ℝ) (hAi : Integrable A) (_hA0 : ∀ t, 0 ≤ A t)
+    (A : ℝ → ℝ) (hAi : Integrable A)
     (hbound : ∀ t, ∑ g, (X t g)^2 / w t g ≤ A t) :
     MemLp (cutNormalizedColumn w X) 2 cutKernelMeasure := by
   have hm := cutNormalizedColumn_measurable w X hw hX
@@ -277,7 +277,7 @@ theorem cutPairIntegral_iterated (K : ℝ → ℝ → ℝ) (hKm : Measurable (Fu
     · rw [show f z=0 from hs _ _ _ _ (Or.inl ht),abs_zero]; positivity
   unfold cutPairIntegral curvatureKernelIntegral
   rw [show (fun z : (ℝ×G)×(ℝ×G) => K z.1.1 z.2.1 * M z.1.2 z.2.2 * (X z.1.1 z.1.2 * Y z.2.1 z.2.2)) = f from rfl,
-    cutIntegralFubini f hf a b c d _ (by positivity) hb hs]
+    cutIntegralFubini f hf a b c d _ hb hs]
   congr 1
   funext t
   congr 1

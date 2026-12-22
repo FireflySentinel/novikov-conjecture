@@ -24,7 +24,7 @@ variable {X Y : Obj.{u} ℂ G} {η}
 theorem AssemblyEquivalenceAt.iso (h : AssemblyEquivalenceAt η X) (e : X ≅ Y) :
     AssemblyEquivalenceAt η Y := by
   intro j
-  letI := h j
+  let := h j
   have he : (η j).app Y = (F j).map e.inv ≫ (η j).app X ≫ (T j).map e.hom := by
     rw [← (η j).naturality e.hom, ← Category.assoc, ← Functor.map_comp,
       e.inv_hom_id, (F j).map_id, Category.id_comp]
@@ -47,10 +47,10 @@ private theorem fiveLemma {j : ℤ} {A B C D E : Obj.{u} ℂ G}
     (ha : IsIso ((η j).app A)) (hb : IsIso ((η j).app B))
     (hd : IsIso ((η j).app D)) (he : IsIso ((η j).app E)) :
     IsIso ((η j).app C) := by
-  letI := ha
-  letI := hb
-  letI := hd
-  letI := he
+  let := ha
+  let := hb
+  let := hd
+  let := he
   apply (ConcreteCategory.isIso_iff_bijective _).mpr
   exact AddMonoidHom.bijective_of_surjective_of_bijective_of_bijective_of_injective
     ((F j).map f).hom ((F j).map g).hom ((F j).map h).hom ((F j).map k).hom
@@ -70,12 +70,12 @@ theorem AssemblyEquivalenceAt.sum {ι : Type} [Countable ι]
     (ht : ∀ j, PreservesColimit (Discrete.functor A) (T j)) :
     AssemblyEquivalenceAt η (∐ A) := by
   intro j
-  letI := hf j
-  letI := ht j
+  let := hf j
+  let := ht j
   let p : Discrete.functor A ⋙ F j ⟶ Discrete.functor A ⋙ T j :=
     Functor.whiskerLeft (Discrete.functor A) (η j)
-  haveI : ∀ a, IsIso (p.app a) := fun a => hA a.as j
-  haveI : IsIso p := NatIso.isIso_of_isIso_app p
+  have : ∀ a, IsIso (p.app a) := fun a => hA a.as j
+  have : IsIso p := NatIso.isIso_of_isIso_app p
   have he : colimit.post (Discrete.functor A) (F j) ≫ (η j).app (∐ A) =
       colimMap p ≫ colimit.post (Discrete.functor A) (T j) := by
     apply colimit.hom_ext
@@ -138,12 +138,12 @@ theorem ConeExactFamily.iso_of_zero_cone (hF : ConeExactFamily F)
   · apply (injective_iff_map_eq_zero ((F j).map (ofHom f)).hom).mpr
     intro x hx
     obtain ⟨y,hy⟩ := ((hF j f).2.2 x).mp hx
-    haveI := hzero j
+    have := hzero j
     rw [Subsingleton.elim y 0,map_zero] at hy
     exact hy.symm
   · have hS (m : ℤ) : Function.Surjective ((F m).map (suspension.map (ofHom f))) := by
       intro y
-      haveI := hzero m
+      have := hzero m
       exact ((hF m f).1 y).mp (Subsingleton.elim _ _)
     have he (m : ℤ) : Function.Surjective ((F (m+1)).map (ofHom f)) := by
       let e := eF m
@@ -170,21 +170,21 @@ theorem assemblyEquivalence_of_finite_restriction
   obtain ⟨P,N,f,hP,_,⟨e⟩,hN⟩ := exists_localizing_triangle A
   have hP' := hP.assemblyEquivalenceAt hf ht hs hpF hpT hi
   have hC_F (j : ℤ) : Subsingleton ((F j).obj (KKCone.obj f)) := by
-    haveI := hnF N hN (j+1)
+    have := hnF N hN (j+1)
     let i := (eF j).app N
-    haveI : Subsingleton ((F j).obj N.susp) :=
+    have : Subsingleton ((F j).obj N.susp) :=
       (ConcreteCategory.bijective_of_isIso i.hom).injective.subsingleton
     exact (ConcreteCategory.bijective_of_isIso ((F j).mapIso e).inv).injective.subsingleton
   have hC_T (j : ℤ) : Subsingleton ((T j).obj (KKCone.obj f)) := by
-    haveI := hnT N hN (j+1)
+    have := hnT N hN (j+1)
     let i := (eT j).app N
-    haveI : Subsingleton ((T j).obj N.susp) :=
+    have : Subsingleton ((T j).obj N.susp) :=
       (ConcreteCategory.bijective_of_isIso i.hom).injective.subsingleton
     exact (ConcreteCategory.bijective_of_isIso ((T j).mapIso e).inv).injective.subsingleton
   intro j
-  haveI := hP' j
-  haveI := hf.iso_of_zero_cone eF f hC_F j
-  haveI := ht.iso_of_zero_cone eT f hC_T j
+  have := hP' j
+  have := hf.iso_of_zero_cone eF f hC_F j
+  have := ht.iso_of_zero_cone eT f hC_T j
   have he : (η j).app A =
       inv ((F j).map (ofHom f)) ≫ (η j).app P ≫ (T j).map (ofHom f) := by
     rw [← (η j).naturality (ofHom f),← Category.assoc,IsIso.inv_hom_id,Category.id_comp]

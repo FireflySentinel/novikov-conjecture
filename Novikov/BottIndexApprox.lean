@@ -621,7 +621,7 @@ def compressedColumn (m : ℕ) (a b : Laurent A) :
 
 theorem compressedColumn_defect {m r : ℕ} {a b : Laurent A} {M ε : ℝ}
     (hm : 4*r ≤ m) (ha : radius a r) (hb : radius b r)
-    (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M) (_hε : 0 ≤ ε) (hna : ‖a‖ ≤ M) (hnb : ‖b‖ ≤ M)
+    (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M) (hna : ‖a‖ ≤ M) (hnb : ‖b‖ ≤ M)
     (hab : ‖a*b-1‖ ≤ ε) (hba : ‖b*a-1‖ ≤ ε) :
     ‖compressedColumn m a b-compressedColumn m a b*compressedColumn m a b‖ ≤
       (ε*indexErrorConstant M)^2 := by
@@ -769,12 +769,12 @@ def correctedColumn (m : ℕ) (a b : Laurent A) :
 omit [StarRing A] [StarModule ℝ A] [ContinuousStar A] in
 theorem correctedColumn_idem {m r : ℕ} {a b : Laurent A} {M ε : ℝ}
     (hm : 4*r ≤ m) (ha : radius a r) (hb : radius b r)
-    (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M) (hε : 0 ≤ ε) (hna : ‖a‖ ≤ M) (hnb : ‖b‖ ≤ M)
+    (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M) (hna : ‖a‖ ≤ M) (hnb : ‖b‖ ≤ M)
     (hab : ‖a*b-1‖ ≤ ε) (hba : ‖b*a-1‖ ≤ ε)
     (hsmall : 4*(ε*indexErrorConstant M)^2<1) :
     correctedColumn m a b*correctedColumn m a b=correctedColumn m a b := by
   apply idemFix_mul_self
-  exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (compressedColumn_defect hm ha hb hM hOne hε hna hnb hab hba) (by norm_num)) hsmall
+  exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left (compressedColumn_defect hm ha hb hM hOne hna hnb hab hba) (by norm_num)) hsmall
 
 omit [CompleteSpace A] in
 theorem correctedColumn_orthogonal (m : ℕ) (a b : Laurent A) (J : A) (hJ : star J=J)
@@ -791,7 +791,7 @@ omit [StarRing A] [StarModule ℝ A] [ContinuousStar A] in
 theorem correctedColumn_continuous {Z : Type*} [TopologicalSpace Z] {m r : ℕ}
     (a b : Z → Laurent A) (ha : Continuous a) (hb : Continuous b)
     (hm : 4*r ≤ m) (hra : ∀ z, radius (a z) r) (hrb : ∀ z, radius (b z) r)
-    {M ε : ℝ} (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M) (hε : 0 ≤ ε)
+    {M ε : ℝ} (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M)
     (hna : ∀ z, ‖a z‖ ≤ M) (hnb : ∀ z, ‖b z‖ ≤ M)
     (hab : ∀ z, ‖a z*b z-1‖ ≤ ε) (hba : ∀ z, ‖b z*a z-1‖ ≤ ε)
     (hsmall : 4*(ε*indexErrorConstant M)^2<1) :
@@ -799,12 +799,12 @@ theorem correctedColumn_continuous {Z : Type*} [TopologicalSpace Z] {m r : ℕ}
   apply continuous_idemFix_comp (continuous_compressedColumn ha hb m)
   intro z
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left
-    (compressedColumn_defect hm (hra z) (hrb z) hM hOne hε (hna z) (hnb z) (hab z) (hba z)) (by norm_num)) hsmall
+    (compressedColumn_defect hm (hra z) (hrb z) hM hOne (hna z) (hnb z) (hab z) (hba z)) (by norm_num)) hsmall
 
 theorem correctedColumn_class_constant {Z : Type*} [TopologicalSpace Z] [PreconnectedSpace Z]
     {m r : ℕ} (a b : Z → Laurent A) (ha : Continuous a) (hb : Continuous b)
     (hm : 4*r ≤ m) (hra : ∀ z, radius (a z) r) (hrb : ∀ z, radius (b z) r)
-    {M ε : ℝ} (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M) (hε : 0 ≤ ε)
+    {M ε : ℝ} (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M)
     (hna : ∀ z, ‖a z‖ ≤ M) (hnb : ∀ z, ‖b z‖ ≤ M)
     (hab : ∀ z, ‖a z*b z-1‖ ≤ ε) (hba : ∀ z, ‖b z*a z-1‖ ≤ ε)
     (hsmall : 4*(ε*indexErrorConstant M)^2<1)
@@ -814,13 +814,13 @@ theorem correctedColumn_class_constant {Z : Type*} [TopologicalSpace Z] [Preconn
     (x y : Z) :
     Witt.ofData (HermitianFormData.projectionForm (correctedColumn m (a x) (b x))
         (Cut.signedPairing (diag m J))
-        (correctedColumn_idem hm (hra x) (hrb x) hM hOne hε (hna x) (hnb x) (hab x) (hba x) hsmall)
+        (correctedColumn_idem hm (hra x) (hrb x) hM hOne (hna x) (hnb x) (hab x) (hba x) hsmall)
         (Cut.signedPairing_star _ (diag_star m J hJ)) (Cut.signedPairing_sq _ (diag_sq m J hJJ))
         (correctedColumn_orthogonal m (a x) (b x) J hJ (hAdj x)
           (hAdj' x))) =
       Witt.ofData (HermitianFormData.projectionForm (correctedColumn m (a y) (b y))
         (Cut.signedPairing (diag m J))
-        (correctedColumn_idem hm (hra y) (hrb y) hM hOne hε (hna y) (hnb y) (hab y) (hba y) hsmall)
+        (correctedColumn_idem hm (hra y) (hrb y) hM hOne (hna y) (hnb y) (hab y) (hba y) hsmall)
         (Cut.signedPairing_star _ (diag_star m J hJ)) (Cut.signedPairing_sq _ (diag_sq m J hJJ))
         (correctedColumn_orthogonal m (a y) (b y) J hJ (hAdj y)
           (hAdj' y))) := by
@@ -829,44 +829,44 @@ theorem correctedColumn_class_constant {Z : Type*} [TopologicalSpace Z] [Preconn
     inferInstance inferInstance inferInstance inferInstance inferInstance hCS
     (Fin 3) inferInstance inferInstance Z inferInstance inferInstance
     (fun z => correctedColumn m (a z) (b z))
-    (correctedColumn_continuous a b ha hb hm hra hrb hM hOne hε hna hnb hab hba hsmall)
-    (Cut.signedPairing (diag m J)) (fun z => correctedColumn_idem hm (hra z) (hrb z) hM hOne hε
+    (correctedColumn_continuous a b ha hb hm hra hrb hM hOne hna hnb hab hba hsmall)
+    (Cut.signedPairing (diag m J)) (fun z => correctedColumn_idem hm (hra z) (hrb z) hM hOne
       (hna z) (hnb z) (hab z) (hba z) hsmall)
     (Cut.signedPairing_star _ (diag_star m J hJ)) (Cut.signedPairing_sq _ (diag_sq m J hJJ))
     (fun z => correctedColumn_orthogonal m (a z) (b z) J hJ (hAdj z)
       (hAdj' z)) x y
 
 omit [StarRing A] [StarModule ℝ A] [ContinuousStar A] in
-theorem compressedColumn_monomial_pos {m : ℕ} (hm : 0 < m)
+theorem compressedColumn_monomial_pos {m : ℕ}
     {p : A} (hp : p*p=p) :
     compressedColumn m (monomial p 1) (monomial p (-1))=diagonal ![0,0,1-first m p] := by
   rw [compressedColumn,finite_monomial_pos,finite_monomial_neg]
-  exact leftCompress_positive m hm hp
+  exact leftCompress_positive m hp
 
 omit [StarRing A] [StarModule ℝ A] [ContinuousStar A] in
-theorem compressedColumn_monomial_neg {m : ℕ} (hm : 0 < m)
+theorem compressedColumn_monomial_neg {m : ℕ}
     {p : A} (hp : p*p=p) :
     compressedColumn m (monomial p (-1)) (monomial p 1)=diagonal ![first m p,0,1] := by
   rw [compressedColumn,finite_monomial_neg,finite_monomial_pos]
-  exact leftCompress_negative m hm hp
+  exact leftCompress_negative m hp
 
 omit [ContinuousStar A] [StarModule ℝ A] in
-theorem correctedColumn_monomial_pos {m : ℕ} (hm : 0 < m)
+theorem correctedColumn_monomial_pos {m : ℕ}
     (p J : A) (hp : p*p=p) (hJ : star J=J) (hJJ : J*J=1) (hpJ : star p*J=J*p) :
     correctedColumn m (monomial p 1) (monomial p (-1))=
       (endpointPositive m p J hp hJ hJJ hpJ).projection := by
   unfold correctedColumn
-  rw [compressedColumn_monomial_pos hm hp]
+  rw [compressedColumn_monomial_pos hp]
   change idemFix (endpointPositive m p J hp hJ hJJ hpJ).projection=_
   exact idemFix_of_idem (endpointPositive m p J hp hJ hJJ hpJ).projection_sq
 
 omit [ContinuousStar A] [StarModule ℝ A] in
-theorem correctedColumn_monomial_neg {m : ℕ} (hm : 0 < m)
+theorem correctedColumn_monomial_neg {m : ℕ}
     (p J : A) (hp : p*p=p) (hJ : star J=J) (hJJ : J*J=1) (hpJ : star p*J=J*p) :
     correctedColumn m (monomial p (-1)) (monomial p 1)=
       (endpointNegative m p J hp hJ hJJ hpJ).projection := by
   unfold correctedColumn
-  rw [compressedColumn_monomial_neg hm hp]
+  rw [compressedColumn_monomial_neg hp]
   change idemFix (endpointNegative m p J hp hJ hJJ hpJ).projection=_
   exact idemFix_of_idem (endpointNegative m p J hp hJ hJJ hpJ).projection_sq
 
@@ -892,7 +892,7 @@ theorem correctedColumn_one (m : ℕ) (J : A) (hJ : star J=J) (hJJ : J*J=1) :
 theorem monomial_witt_null_of_laurent_homotopy {m r : ℕ} (hm₀ : 0 < m)
     (a b : I → Laurent A) (ha : Continuous a) (hb : Continuous b)
     (hm : 4*r ≤ m) (hra : ∀ z, radius (a z) r) (hrb : ∀ z, radius (b z) r)
-    {M ε : ℝ} (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M) (hε : 0 ≤ ε)
+    {M ε : ℝ} (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M)
     (hna : ∀ z, ‖a z‖ ≤ M) (hnb : ∀ z, ‖b z‖ ≤ M)
     (hab : ∀ z, ‖a z*b z-1‖ ≤ ε) (hba : ∀ z, ‖b z*a z-1‖ ≤ ε)
     (hsmall : 4*(ε*indexErrorConstant M)^2<1)
@@ -904,16 +904,16 @@ theorem monomial_witt_null_of_laurent_homotopy {m r : ℕ} (hm₀ : 0 < m)
     Witt.ofData (oneDimForm p J hp hJ hJJ hpJ)=0 := by
   let P := fun z => HermitianFormData.projectionForm (correctedColumn m (a z) (b z))
     (Cut.signedPairing (diag m J))
-    (correctedColumn_idem hm (hra z) (hrb z) hM hOne hε (hna z) (hnb z) (hab z) (hba z) hsmall)
+    (correctedColumn_idem hm (hra z) (hrb z) hM hOne (hna z) (hnb z) (hab z) (hba z) hsmall)
     (Cut.signedPairing_star _ (diag_star m J hJ))
     (Cut.signedPairing_sq _ (diag_sq m J hJJ))
     (correctedColumn_orthogonal m (a z) (b z) J hJ (hAdj z) (hAdj' z))
   have h : Witt.ofData (P 0)=Witt.ofData (P 1) :=
-    correctedColumn_class_constant a b ha hb hm hra hrb hM hOne hε hna hnb hab hba hsmall
+    correctedColumn_class_constant a b ha hb hm hra hrb hM hOne hna hnb hab hba hsmall
       J hJ hJJ hAdj hAdj' 0 1
   have h₀ : (P 0).projection=(endpointPositive m p J hp hJ hJJ hpJ).projection := by
     change correctedColumn m (a 0) (b 0)=_
-    rw [ha₀,hb₀,correctedColumn_monomial_pos hm₀ p J hp hJ hJJ hpJ]
+    rw [ha₀,hb₀,correctedColumn_monomial_pos p J hp hJ hJJ hpJ]
   have h₁ : (P 1).projection=(endpointReference m J hJ hJJ).projection := by
     change correctedColumn m (a 1) (b 1)=_
     rw [ha₁,hb₁,correctedColumn_one]

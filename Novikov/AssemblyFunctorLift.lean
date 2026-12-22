@@ -16,6 +16,7 @@ universe u v
 
 variable {G : Type} [Group G] [Countable G] [TopologicalSpace G] [DiscreteTopology G]
 
+omit [Countable G] [DiscreteTopology G] in
 theorem splitExact_of_injective_exact
     (F : StarObj.{u} ℂ G ⥤ AddCommGrpCat.{v})
     (h : ∀ {I E Q : StarObj.{u} ℂ G} (i : I ⟶ E) (p : E ⟶ Q) (s : Q ⟶ E),
@@ -77,7 +78,7 @@ def actualMeyerExtension (L : Obj.{u} ℂ G ⥤ AddCommGrpCat.{v}) :
 
 def liftNaturalTransformation (η : toKK ⋙ L ⟶ toKK ⋙ T) : L ⟶ T where
   app X := η.app (X : StarObj.{u} ℂ G)
-  naturality X Y f :=
+  naturality _ _ f :=
     (MeyerExtension.naturality (actualMeyerExtension L) (actualMeyerExtension T) η f).symm
 
 def liftNaturalIso (η : toKK ⋙ L ≅ toKK ⋙ T) : L ≅ T :=

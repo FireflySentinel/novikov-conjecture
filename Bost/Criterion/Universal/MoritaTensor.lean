@@ -75,7 +75,7 @@ def moritaTensorLin : (M).V →ₗ[𝕜] K →ₗ[𝕜] K :=
       rw [map_smul]; rfl)
 
 def moritaTensor : (M).V →L[𝕜] K →L[𝕜] K :=
-  (moritaTensorLin D).mkContinuous₂ ‖D.annihilate‖ fun x T =>
+  (moritaTensorLin D).mkContinuous₂ ‖D.annihilate‖ fun x _ =>
     (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (vectorOp_norm_le D x) (norm_nonneg _))
 
 theorem moritaTensor_val (x : (M).V) (T : K) :

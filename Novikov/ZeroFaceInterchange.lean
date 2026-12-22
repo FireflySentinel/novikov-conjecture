@@ -92,7 +92,7 @@ theorem zeroFaceInterchange_summable {n : ℕ} (R : RegularPathConnection G) (τ
       apply setIntegral_congr_fun (measurableSet_timeSimplex n 7)
       intro v hv
       change _ = ∑' g : Fin (n+2)→G, ((cutoff (totalTime v):ℝ):ℂ) • evaluateTerm C α p q (i.insertNth 0 v) g x y h
-      rw [(evaluateTerm_summable C α p q x y h (i.insertNth 0 v) B hB (hb v hv)).1.of_norm.tsum_const_smul]
+      rw [(evaluateTerm_summable C α p q x y h (i.insertNth 0 v) B (hb v hv)).1.of_norm.tsum_const_smul]
     _ = _ := by
       rw [← hI]
       apply tsum_congr

@@ -31,8 +31,9 @@ set_option backward.isDefEq.respectTransparency false
 
 def comparisonOneCorrected : X.Cycle Y :=
   localPerturbationCycle (comparisonDiagCycle c hc 1) (comparisonOneCorrection c)
-    (comparisonOneCorrection_odd c hc) (comparisonOneCorrection_left c hc) (comparisonOneCorrection_right c hc)
+    (comparisonOneCorrection_odd c) (comparisonOneCorrection_left c hc) (comparisonOneCorrection_right c hc)
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonOneCorrected_op : (comparisonOneCorrected c hc).operator =
     matrix (M) (comparisonOperator 0 (c.operator*Q)) := by
   change matrix (M) (comparisonOperator P (c.operator*Q))+ -(matrix (M) (comparisonOperator P 0))=_

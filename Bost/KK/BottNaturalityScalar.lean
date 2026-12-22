@@ -22,6 +22,7 @@ local notation "M" => selfHilbertModule (𝕜 := 𝕜) (B := A)
 local notation "N" => selfHilbertModule (𝕜 := 𝕜) (B := B)
 local notation "K" => HilbertTensor.hilb N H
 
+omit [CompleteSpace H] in
 theorem coeffMap_weighted_right (f : A →⋆ₙₐ[𝕜] B) (hf : ∀ a, ‖f a‖ ≤ ‖a‖)
     (v : H) (a : A) (b : B) (r s : 𝕜) :
     (K).right (s • b) (coeffMap H f hf (r • HilbertTensor.tmul M H v a)) =

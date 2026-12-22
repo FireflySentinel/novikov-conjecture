@@ -75,7 +75,7 @@ theorem terminalTrace_n (p : TraceChart G) (l : List (SingleLetter G)) :
     cases a <;> simp [TraceChart.next,intervalNumber]
     all_goals omega
 
-theorem abs_mul_coeff_le (f g : Gr ℝ) (I : Finset ℤ) (B D : ℝ) (hB : 0 ≤ B) (_hD : 0 ≤ D)
+theorem abs_mul_coeff_le (f g : Gr ℝ) (I : Finset ℤ) (B D : ℝ) (hB : 0 ≤ B)
     (hf : ∀ J, |f J| ≤ B) (hg : ∀ J, |g J| ≤ D) :
     |(f*g : Gr ℝ) I|  ≤  (2:ℝ)^I.card*B*D := by
   rw [Gr.mul_apply]
@@ -137,7 +137,7 @@ theorem regular_singleWord_fixedCoefficient_bound (R : RegularPathConnection G) 
   have hb : monomialSupBound (absoluteTimeForm n m (factors * bodyPullbackList (deferredBodies steps) F) w) q.monomial.card M := by
     intro J hJ
     rw [absoluteTimeForm_mul]
-    exact (abs_mul_coeff_le _ _ J A B hA hB hfactor hterminal).trans_eq (by unfold M; rw [hJ])
+    exact (abs_mul_coeff_le _ _ J A B hA hfactor hterminal).trans_eq (by unfold M; rw [hJ])
   have hrel := relativeTime_coefficient_bound n m q.monomial.card q.cuts (factors * bodyPullbackList (deferredBodies steps) F) M hM hb
   have hsize := (extractQuery_properties _ _ _ _ hq).2
   have hmcount : verticalCount (wordExtractions steps)  ≤  m := by

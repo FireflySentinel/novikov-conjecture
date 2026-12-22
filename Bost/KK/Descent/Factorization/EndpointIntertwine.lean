@@ -38,6 +38,7 @@ private theorem endpoint_apply_matrix (A B C : Matrix (Fin 3) (Fin 3) D)
   congrArg (fun T : (W).adjointable => T.val x)
     ((matrix_mul (M) A B).symm.trans ((congrArg (matrix (M)) h).trans (matrix_mul (M) C A)))
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem endpoint_intertwine_action (g : G) (x : (W).V) :
     endpointEquivCLM c ((TripleModule.equiv c.E).act g x) =
       (TripleModule.equiv c.E).act g (endpointEquivCLM c x) := by
@@ -48,6 +49,7 @@ theorem endpoint_intertwine_action (g : G) (x : (W).V) :
   rw [← (TripleModule.equiv c.E).act_mul,inv_mul_cancel,(TripleModule.equiv c.E).act_one] at h
   exact h.symm
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem endpoint_intertwine_grade (x : (W).V) :
     endpointEquivCLM c ((endpointCycle c).grading.val x) =
       (comparisonGrading c).val (endpointEquivCLM c x) := by
@@ -55,6 +57,7 @@ theorem endpoint_intertwine_grade (x : (W).V) :
   rw [matrix_diag_value c (-c.grading) c.grading (-1)] at h
   exact h
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem endpoint_intertwine_rep (a : X.alg.carrier) (x : (W).V) :
     endpointEquivCLM c ((endpointCycle c).representation a x) =
       (comparisonAdjRep c hc ((cycleDiag c hc 1).toHom a)).val (endpointEquivCLM c x) := by
@@ -65,6 +68,7 @@ theorem endpoint_intertwine_rep (a : X.alg.carrier) (x : (W).V) :
   exact h
 
 include hc in
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem endpoint_intertwine_op (x : (W).V) :
     endpointEquivCLM c ((endpointCycle c).operator.val x) =
       (matrix (M) (comparisonOperator 0 (c.operator*Q))).val (endpointEquivCLM c x) := by

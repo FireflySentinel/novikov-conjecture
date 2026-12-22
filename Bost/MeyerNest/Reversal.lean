@@ -105,6 +105,7 @@ def joinAt (t : I) : EquivHom (twice X) X :=
   if front t = 1 then EquivHom.comp (Criterion.Diagonal.snd X.susp) (atTime X (back t))
   else EquivHom.comp (Criterion.Diagonal.fst X.susp) (atTime X (front t))
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem joinAt_apply (t : I) (a : (twice X).alg.carrier) :
     (joinAt X t).toHom a = (atTime X (front t)).toHom a.1 + (atTime X (back t)).toHom a.2 := by
   unfold joinAt
@@ -122,6 +123,7 @@ def join : EquivHom (twice X) X.susp :=
         ((continuous_atTime X a.2).comp continuous_back))
     (fun a => by simp [joinAt_apply]) (fun a => by simp [joinAt_apply])
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem atTime_join (a : (twice X).alg.carrier) (t : I) :
     (atTime X t).toHom ((join X).toHom a) =
       (atTime X (front t)).toHom a.1 + (atTime X (back t)).toHom a.2 := by

@@ -667,7 +667,7 @@ theorem abs_dotProduct_le_mass_mul_norm (x z : ι → ℝ) :
   exact mul_le_mul_of_nonneg_left (norm_le_pi_norm z i) (abs_nonneg _)
 
 theorem scoreLinearized_energy {M : Matrix ι ι ℝ} (hM : M.IsSymm)
-    {D E a b h : ι → ℝ} (_hD : ∀ i, 0 ≤ D i) (_hE : ∀ i, 0 ≤ E i)
+    {D E a b h : ι → ℝ}
     (ha : ∀ i, a i = D i*(M *ᵥ b) i)
     (hb : ∀ i, b i = E i*(M *ᵥ (h-a)) i) :
     scoreWeightedSquare D a + scoreWeightedSquare E b = b ⬝ᵥ (M *ᵥ h) := by
@@ -690,7 +690,7 @@ theorem scoreLinearized_bound {M : Matrix ι ι ℝ} (hM : M.IsSymm)
   have hS : 0 ≤ S := sum_nonneg fun i _ => hE i
   have hm : 0 ≤ m := sum_nonneg fun i _ => abs_nonneg _
   have hN : 0 ≤ N := norm_nonneg _
-  have hbal : U+V = b ⬝ᵥ (M *ᵥ h) := scoreLinearized_energy hM hD hE ha hb
+  have hbal : U+V = b ⬝ᵥ (M *ᵥ h) := scoreLinearized_energy hM ha hb
   have hVbound : U+V ≤ m*N := hbal.le.trans ((le_abs_self _).trans (abs_dotProduct_le_mass_mul_norm _ _))
   have hC : m^2 ≤ S*V := scoreMass_sq_le hE fun i hi => by simp [hb i,hi]
   have hmBound : m ≤ S*N := by
@@ -739,7 +739,7 @@ theorem scoreLinearized_weighted_bound {M : Matrix ι ι ℝ} (hM : M.IsSymm)
       ring
 
 theorem scoreQuadratic_approximation {M : Matrix ι ι ℝ} (hM : M.IsSymm)
-    {η : ℝ} (_hη : 0 ≤ η) {y y' μ μ' : ι → ℝ}
+    {η : ℝ} {y y' μ μ' : ι → ℝ}
     (hm : scoreMass y ≤ 4) (hm' : scoreMass μ' ≤ 1)
     (hy : ‖M *ᵥ (y-μ)‖ ≤ 2*η) (hy' : ‖M *ᵥ (y'-μ')‖ ≤ 2*η) :
     |(y ⬝ᵥ (M *ᵥ y')) - μ ⬝ᵥ (M *ᵥ μ')| ≤ 10*η := by
@@ -1184,7 +1184,6 @@ theorem scoreSolution_support_signed {G : Type*} [Fintype G] [PseudoMetricSpace 
 
 theorem scoreSolution_support {G : Type*} [Fintype G] [PseudoMetricSpace G]
     {r η lam : ℝ} (hr : 0 < r) (hη : 0 < η) {μ : G → ℝ}
-    (_hμ : ∀ i, 0 ≤ μ i)
     (a : ScoreSolution (Matrix.of (scoreKernel r)) (scoreFunction η lam) μ)
     (i : G) (hi : a.y i ≠ 0) :
     ∃ k, μ k ≠ 0 ∧ dist i k < 4*r :=
@@ -1240,7 +1239,7 @@ theorem scoreContinuous_integrable (P : Measure ℝ) [IsProbabilityMeasure P]
 
 theorem scoreEnergy_integrable (P : Measure ℝ) [IsProbabilityMeasure P]
     (M : Matrix ι ι ℝ) (y : ℝ → ι → ℝ) (hy : Continuous y)
-    {B : ℝ} (_hB : 0 ≤ B) (hby : ∀ t i, |y t i| ≤ B) :
+    {B : ℝ} (hby : ∀ t i, |y t i| ≤ B) :
     Integrable (fun t => scoreEnergy M (y t)) P := by
   change Integrable (fun t => ∑ i,y t i * ∑ j,M i j*y t j) P
   simp_rw [mul_sum]
@@ -1307,7 +1306,7 @@ theorem scoreTransportConditional_variance (P : Measure ℝ) [IsProbabilityMeasu
 theorem scoreTransportConditional_approximation (P : Measure ℝ) [IsProbabilityMeasure P]
     {M : Matrix ι ι ℝ} (hM : M.IsSymm) (y μ : ℝ → ι → ℝ)
     (hy : Continuous y) (hμ : Continuous μ)
-    {η : ℝ} (hη : 0 ≤ η)
+    {η : ℝ}
     (hm : ∀ t, scoreMass (y t) ≤ 4) (hprob : ∀ t i, 0 ≤ μ t i)
     (hprobmass : ∀ t, ∑ i,μ t i = 1)
     (herr : ∀ t, ‖M *ᵥ (y t-μ t)‖ ≤ 2*η) :
@@ -1325,11 +1324,11 @@ theorem scoreTransportConditional_approximation (P : Measure ℝ) [IsProbability
     exact hh.trans (hμm t).le
   have hyi := scoreContinuous_integrable P y hy hym
   have hμi := scoreContinuous_integrable P μ hμ hμb
-  have hyE := scoreEnergy_integrable P M y hy (by norm_num) hym
-  have hμE := scoreEnergy_integrable P M μ hμ (by norm_num) hμb
+  have hyE := scoreEnergy_integrable P M y hy hym
+  have hμE := scoreEnergy_integrable P M μ hμ hμb
   have point (u v : ℝ) :
       |(y u ⬝ᵥ (M *ᵥ y v)) - μ u ⬝ᵥ (M *ᵥ μ v)| ≤ 10*η :=
-    scoreQuadratic_approximation hM hη (hm u) (hμm v).le (herr u) (herr v)
+    scoreQuadratic_approximation hM (hm u) (hμm v).le (herr u) (herr v)
   have hinner (u : ℝ) : |(∫ v, (y v ⬝ᵥ (M *ᵥ y u)) ∂P) -
       ∫ v, (μ v ⬝ᵥ (M *ᵥ μ u)) ∂P| ≤ 10*η := by
     rw [← integral_sub]
@@ -1466,7 +1465,7 @@ def scoreTransportScale (P Q : Measure ℝ) (M : Matrix ι ι ℝ) (y : ℝ → 
 theorem scoreTransportScale_lower (P Q : Measure ℝ) [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
     {M : Matrix ι ι ℝ} (hM : M.IsSymm) (hMabs : ∀ i j, |M i j| ≤ 1)
     (y μ : ℝ → ι → ℝ) (hy : Continuous y) (hμ : Continuous μ)
-    {η : ℝ} (hη : 0 ≤ η)
+    {η : ℝ}
     (hm : ∀ t, scoreMass (y t) ≤ 4) (hprob : ∀ t i, 0 ≤ μ t i)
     (hprobmass : ∀ t, ∑ i,μ t i = 1)
     (herr : ∀ t, ‖M *ᵥ (y t-μ t)‖ ≤ 2*η) :
@@ -1485,7 +1484,7 @@ theorem scoreTransportScale_lower (P Q : Measure ℝ) [IsProbabilityMeasure P] [
           scoreEnergy M (scoreVectorConvolve Q y u) := by
     rw [scoreTransportConditional_eq (scoreTimeTranslate Q u) hM y
       (scoreContinuous_integrable _ y hy hyb)
-      (scoreEnergy_integrable _ M y hy (by norm_num) hyb),
+      (scoreEnergy_integrable _ M y hy hyb),
       ← scoreScalarConvolve_eq Q _ (scoreEnergy_continuous M y hy),scoreVectorConvolve_eq Q y hy]
   let f : ℝ → ℝ := fun s => scoreScalarConvolve Q (fun t=>scoreEnergy M (μ t)) s
   let g : ℝ → ℝ := fun s => scoreEnergy M (scoreVectorConvolve Q μ s)
@@ -1499,7 +1498,7 @@ theorem scoreTransportScale_lower (P Q : Measure ℝ) [IsProbabilityMeasure P] [
       (fun t => scoreEnergy_abs_le_card hMabs _ zero_le_one (hμb t))).aestronglyMeasurable
     (Eventually.of_forall hfbd)
   have hg : Integrable g P := scoreEnergy_integrable P M (scoreVectorConvolve Q μ)
-    (scoreVectorConvolve_continuous Q μ hμ hμb) zero_le_one
+    (scoreVectorConvolve_continuous Q μ hμ hμb)
       (fun s i => scoreScalarConvolve_abs_le Q _ (fun t => hμb t i) s)
   have hcy : Integrable (fun s => scoreTransportConditional (scoreTimeTranslate Q s) M y) P := by
     simp_rw [hcons]
@@ -1510,13 +1509,13 @@ theorem scoreTransportScale_lower (P Q : Measure ℝ) [IsProbabilityMeasure P] [
         (Eventually.of_forall fun s => scoreScalarConvolve_abs_le Q _
           (fun t => scoreEnergy_abs_le_card hMabs _ (by norm_num) (hyb t)) s)
     · exact scoreEnergy_integrable P M (scoreVectorConvolve Q y)
-        (scoreVectorConvolve_continuous Q y hy hyb) (by norm_num)
+        (scoreVectorConvolve_continuous Q y hy hyb)
           (fun s i => scoreScalarConvolve_abs_le Q _ (fun t => hyb t i) s)
   have hlower (s : ℝ) :
       f s-g s-20*η ≤ scoreTransportConditional (scoreTimeTranslate Q s) M y := by
     dsimp [f,g]
     rw [scoreScalarConvolve_eq Q _ (scoreEnergy_continuous M μ hμ),scoreVectorConvolve_eq Q μ hμ]
-    exact scoreTransportConditional_approximation _ hM y μ hy hμ hη hm hprob hprobmass herr
+    exact scoreTransportConditional_approximation _ hM y μ hy hμ hm hprob hprobmass herr
   have hineq := integral_mono ((hf.sub hg).sub (integrable_const (20*η))) hcy hlower
   rw [integral_sub' (hf.sub hg) (integrable_const (20*η)),integral_sub' hf hg] at hineq
   simp only [integral_const,probReal_univ,one_smul] at hineq
@@ -1560,7 +1559,7 @@ theorem scoreTransport_telescope (P Q : ℕ → Measure ℝ)
       scoreTransportScale (P (j+1)) (Q (j+1)) M (y j) ≥
         A j-A (j+1)-20*(η/((j:ℝ)+2)^2) := by
     have h := scoreTransportScale_lower (P (j+1)) (Q (j+1)) hM hMabs (y j) (μ j)
-      (hconty j) (hcontμ j) (by positivity : 0 ≤ η/((j:ℝ)+2)^2)
+      (hconty j) (hcontμ j)
       (hm j) (hprob j) (hprobmass j) (herr j (mem_range.mp hj))
     rw [← hP j (mem_range.mp hj),← hnext j (mem_range.mp hj)] at h
     exact h
@@ -1595,7 +1594,7 @@ theorem scoreEnergy_probability_bounds {M : Matrix ι ι ℝ} (hM₀ : ∀ i j,0
 theorem scoreEnergy_window_variation {G : Type*} [Fintype G] [PseudoMetricSpace G]
     {r : ℝ} (hr : 0 < r) {μ : G → ℝ}
     (hμ : ∀ i,0 ≤ μ i) (hmass : ∑ i,μ i = 1)
-    {V : ℝ} (_hV : 0 ≤ V) (hdiam : ∀ i j,μ i ≠ 0 → μ j ≠ 0 → dist i j ≤ V) :
+    {V : ℝ} (hdiam : ∀ i j,μ i ≠ 0 → μ j ≠ 0 → dist i j ≤ V) :
     1-scoreEnergy (Matrix.of (scoreKernel r)) μ ≤ V/r := by
   have heq : 1-scoreEnergy (Matrix.of (scoreKernel r)) μ =
       ∑ i,∑ j, μ i*μ j*(1-scoreKernel r i j) := by
@@ -1818,7 +1817,7 @@ theorem scoreSquareDensity_integral_deriv_zero (ψ : ℝ → ℝ) (hs : ContDiff
 theorem scorePosition_variance_speed [DecidableEq ι]
     (ψ : ℝ → ℝ) (hs : ContDiff ℝ 1 ψ) (hc : HasCompactSupport ψ)
     (hm : ∫ t,(ψ t)^2 = 1) (y : ℝ → ι → ℝ) (hy : Continuous y)
-    {B : ℝ} (_hB : 0 ≤ B) (hby : ∀ t i,|y t i| ≤ B) (s : ℝ) :
+    {B : ℝ} (hby : ∀ t i,|y t i| ≤ B) (s : ℝ) :
     ∑ i,(deriv (fun s => scorePosition ψ y s i) s)^2 ≤
       (4*∫ t,(deriv ψ t)^2) *
         scoreTransportConditional (scoreSquareDensity ψ s) (1 : Matrix ι ι ℝ) y := by
@@ -1962,7 +1961,7 @@ theorem scorePosition_continuous (ψ : ℝ → ℝ) (hs : ContDiff ℝ 1 ψ)
 theorem scoreSquareVariance_continuous [DecidableEq ι]
     (ψ : ℝ → ℝ) (hs : ContDiff ℝ 1 ψ) (hc : HasCompactSupport ψ)
     (hm : ∫ t,(ψ t)^2=1) (y : ℝ → ι → ℝ) (hy : Continuous y)
-    {B : ℝ} (hB : 0 ≤ B) (hby : ∀ t i,|y t i|≤ B) :
+    {B : ℝ} (hby : ∀ t i,|y t i|≤ B) :
     Continuous (fun s => scoreTransportConditional (scoreSquareDensity ψ s) (1 : Matrix ι ι ℝ) y) := by
   let φ := fun t => (ψ t)^2
   let E := fun t => scoreEnergy (1 : Matrix ι ι ℝ) (y t)
@@ -1978,7 +1977,7 @@ theorem scoreSquareVariance_continuous [DecidableEq ι]
     let := scoreSquareDensity_probability ψ hψ hc hm s
     rw [scoreTransportConditional_eq _ isSymm_one y
       (scoreContinuous_integrable _ y hy hby)
-      (scoreEnergy_integrable _ _ y hy hB hby),← scorePosition_eq_average ψ hψ y]
+      (scoreEnergy_integrable _ _ y hy hby),← scorePosition_eq_average ψ hψ y]
     rw [MeasureTheory.convolution_mul]
     unfold scoreSquareDensity
     rw [integral_withDensity_eq_integral_toReal_smul
@@ -1993,7 +1992,7 @@ theorem scoreSquareVariance_continuous [DecidableEq ι]
 theorem scorePosition_integrated_variance [DecidableEq ι]
     (ψ : ℝ → ℝ) (hs : ContDiff ℝ 1 ψ) (hc : HasCompactSupport ψ)
     (hm : ∫ t,(ψ t)^2 = 1) (y : ℝ → ι → ℝ) (hy : Continuous y)
-    {B : ℝ} (hB : 0 ≤ B) (hby : ∀ t i,|y t i| ≤ B) {T : ℝ} (hT : 0 ≤ T) :
+    {B : ℝ} (hby : ∀ t i,|y t i| ≤ B) {T : ℝ} (hT : 0 ≤ T) :
     (∑ i,(scorePosition ψ y T i-scorePosition ψ y 0 i)^2) ≤
       T*(4*∫ t,(deriv ψ t)^2)*
         ∫ s in Set.Icc 0 T,scoreTransportConditional (scoreSquareDensity ψ s) (1 : Matrix ι ι ℝ) y := by
@@ -2022,12 +2021,12 @@ theorem scorePosition_integrated_variance [DecidableEq ι]
     exact h
   have hsum := sum_le_sum fun i (_ : i ∈ univ) => hpoint i
   rw [← mul_sum,← integral_finsetSum _ (fun i _=>hint i)] at hsum
-  have hv := scoreSquareVariance_continuous ψ hs hc hm y hy hB hby
+  have hv := scoreSquareVariance_continuous ψ hs hc hm y hy hby
   have hIntVar : Integrable (fun s=>scoreTransportConditional (scoreSquareDensity ψ s)
       (1 : Matrix ι ι ℝ) y) P := hv.continuousOn.integrableOn_compact isCompact_Icc
   have hi := integral_mono (integrable_finsetSum _ fun i _=>hint i)
     (hIntVar.const_mul (4*∫ t,(deriv ψ t)^2))
-    (fun s => scorePosition_variance_speed ψ hs hc hm y hy hB hby s)
+    (fun s => scorePosition_variance_speed ψ hs hc hm y hy hby s)
   rw [integral_const_mul] at hi
   exact hsum.trans ((mul_le_mul_of_nonneg_left hi hT).trans_eq (by ring))
 
@@ -2240,7 +2239,6 @@ theorem scorePathProbability_energy {G : Type*} [Fintype G] [DecidableEq G] [Pse
       scorePathWindow x l ρ t/r := by
   apply scoreEnergy_window_variation hr
     (scorePathProbability_nonneg x l P t) (scorePathProbability_mass x l P t)
-    (scorePathWindow_nonneg x l ρ t)
   intro i j hi hj
   obtain ⟨a,ha,hai⟩ := scorePathProbability_support x l P hP t i hi
   obtain ⟨b,hb,hbj⟩ := scorePathProbability_support x l P hP t j hj
@@ -2524,19 +2522,19 @@ theorem scoreScalarConvolve_translate (P : Measure ℝ) (f : ℝ→ℝ) (hf : Co
 
 theorem scoreTransportConditional_moving_eq (Q : Measure ℝ) [IsProbabilityMeasure Q]
     {M : Matrix ι ι ℝ} (hM : M.IsSymm) (y : ℝ→ι→ℝ) (hy : Continuous y)
-    {B : ℝ} (hB : 0≤ B) (hb : ∀ t i,|y t i|≤ B) (s : ℝ) :
+    {B : ℝ} (hb : ∀ t i,|y t i|≤ B) (s : ℝ) :
     scoreTransportConditional (scoreTimeTranslate Q s) M y =
       scoreScalarConvolve Q (fun t=>scoreEnergy M (y t)) s -
         scoreEnergy M (scoreVectorConvolve Q y s) := by
   rw [scoreTransportConditional_eq _ hM y (scoreContinuous_integrable _ y hy hb)
-    (scoreEnergy_integrable _ M y hy hB hb), ← scoreScalarConvolve_eq Q _ (scoreEnergy_continuous M y hy),
+    (scoreEnergy_integrable _ M y hy hb), ← scoreScalarConvolve_eq Q _ (scoreEnergy_continuous M y hy),
     scoreVectorConvolve_eq Q y hy]
 
 theorem scoreTransportConditional_moving_continuous (Q : Measure ℝ) [IsProbabilityMeasure Q]
     {M : Matrix ι ι ℝ} (hM : M.IsSymm) (hMabs : ∀ i j,|M i j|≤ 1)
     (y : ℝ→ι→ℝ) (hy : Continuous y) {B : ℝ} (hB : 0≤ B) (hb : ∀ t i,|y t i|≤ B) :
     Continuous (fun s=>scoreTransportConditional (scoreTimeTranslate Q s) M y) := by
-  simp_rw [scoreTransportConditional_moving_eq Q hM y hy hB hb]
+  simp_rw [scoreTransportConditional_moving_eq Q hM y hy hb]
   exact (scoreScalarConvolve_continuous Q _ (scoreEnergy_continuous M y hy)
     (fun t=>scoreEnergy_abs_le_card hMabs _ hB (hb t))).sub
       (scoreEnergy_continuous M _ (scoreVectorConvolve_continuous Q y hy hb))
@@ -2545,7 +2543,7 @@ theorem scoreTransportConditional_moving_bound (Q : Measure ℝ) [IsProbabilityM
     {M : Matrix ι ι ℝ} (hM : M.IsSymm) (hMabs : ∀ i j,|M i j|≤ 1)
     (y : ℝ→ι→ℝ) (hy : Continuous y) {B : ℝ} (hB : 0≤ B) (hb : ∀ t i,|y t i|≤ B) (s : ℝ) :
     |scoreTransportConditional (scoreTimeTranslate Q s) M y|≤ 2*(Fintype.card ι:ℝ)^2*B^2 := by
-  rw [scoreTransportConditional_moving_eq Q hM y hy hB hb]
+  rw [scoreTransportConditional_moving_eq Q hM y hy hb]
   have h1 := scoreScalarConvolve_abs_le Q _ (fun t=>scoreEnergy_abs_le_card hMabs _ hB (hb t)) s
   have h2 := scoreEnergy_abs_le_card hMabs (scoreVectorConvolve Q y s) hB
     (fun i=>scoreScalarConvolve_abs_le Q _ (fun t=>hb t i) s)
@@ -2788,7 +2786,7 @@ theorem scoreTransport_bound {G : Type*} [Fintype G] [DecidableEq G] [PseudoMetr
     rw [scoreTransportConditional_variance _ ystar hyi hysq]
     exact sum_nonneg fun i _=>integral_nonneg fun _=>sq_nonneg _
   have hd : scoreDisplacement ψstar ystar T ≤ T*I*variance :=
-    scorePosition_integrated_variance ψstar hψstar hcstar hmstar ystar hystar zero_le_one hysb (by linarith)
+    scorePosition_integrated_variance ψstar hψstar hcstar hmstar ystar hystar hysb (by linarith)
   have hc1 : scoreTransportConstant ψstar Tstar*scoreDisplacement ψstar ystar T ≤ variance := by
     have hp : 0<1+Tstar*I := by have := mul_nonneg (by linarith : 0≤ Tstar) hI; linarith
     have hdd : scoreDisplacement ψstar ystar T ≤ (1+Tstar*I)*variance :=
@@ -2842,7 +2840,6 @@ theorem scoreSolution_v_positive_support_signed {G : Type*} [Fintype G] [PseudoM
 
 theorem scoreSolution_v_positive_support {G : Type*} [Fintype G] [PseudoMetricSpace G]
     {r η lam : ℝ} (hr : 0< r) (hη : 0<η) {μ : G→ℝ}
-    (_hμ : ∀ i,0≤ μ i)
     (a : ScoreSolution (Matrix.of (scoreKernel r)) (scoreFunction η lam) μ)
     (j : G) (hj : 0< a.v j) :
     ∃ k,μ k≠0 ∧ dist j k<2*r :=
@@ -2950,7 +2947,7 @@ theorem scoreGlobalSolution_exists_signed {G : Type*} [DecidableEq G] [PseudoMet
 
 theorem scoreGlobalSolution_exists {G : Type*} [DecidableEq G] [PseudoMetricSpace G]
     {r η lam : ℝ} (hr : 0< r) (hη : 0<η) (hlam : 0≤ lam)
-    (μ : G→₀ℝ) (_hμ : ∀ i,0≤ μ i)
+    (μ : G→₀ℝ)
     (hballs : ∀ k : G,(Metric.ball k (6*r)).Finite) :
     Nonempty (ScoreGlobalSolution r (scoreFunction η lam) μ) :=
   scoreGlobalSolution_exists_signed hr hη hlam μ hballs
@@ -3062,7 +3059,7 @@ theorem scoreGlobalSolution_support_signed {G : Type*} [DecidableEq G] [PseudoMe
 
 theorem scoreGlobalSolution_support {G : Type*} [DecidableEq G] [PseudoMetricSpace G]
     {r η lam : ℝ} (hr : 0< r) (hη : 0<η)
-    {μ : G→₀ℝ} (_hμ : ∀ i,0≤ μ i)
+    {μ : G→₀ℝ}
     (a : ScoreGlobalSolution r (scoreFunction η lam) μ) (i : G) (hi : a.y i≠0) :
     ∃ k,μ k≠0 ∧ dist i k<4*r :=
   scoreGlobalSolution_support_signed hr hη a i hi
@@ -3544,7 +3541,7 @@ theorem scoreTransport_dyadic_bound {G : Type*} [Fintype G] [DecidableEq G] [Pse
     (J : ℕ) (hJ : 0< J)
     {CG L n η T Tstar τ ν Vstar : ℝ}
     (hCG : 4≤ CG) (hL : 1≤ L) (hn : 0< n) (hη : 0<η) (hηmax : η≤ 1/1000)
-    (_hJmin : scoreDyadicScale L n J≤ 1/32) (hJmax : 1/32< scoreDyadicScale L n (J+1))
+    (hJmax : 1/32< scoreDyadicScale L n (J+1))
     (hT : 2≤ T) (hTT : T≤ Tstar) (hτ : 0≤ τ) (hV : scorePathTotalJump x l≤ Vstar) :
     let M : Matrix G G ℝ := Matrix.of (scoreKernel (L^2))
     let hM : M.IsSymm := by ext i j; exact scoreKernel_symm (L^2) j i
@@ -3653,7 +3650,7 @@ theorem scoreGlobalSolution_v_support_signed {G : Type*} [DecidableEq G] [Pseudo
 
 theorem scoreGlobalSolution_v_support {G : Type*} [DecidableEq G] [PseudoMetricSpace G]
     {r η lam : ℝ} (hr : 0< r) (hη : 0<η)
-    {μ : G→₀ℝ} (_hμ : ∀ i,0≤ μ i)
+    {μ : G→₀ℝ}
     (a : ScoreGlobalSolution r (scoreFunction η lam) μ) (i : G) (hi : a.v i≠0) :
     ∃ k,μ k≠0 ∧ dist i k<6*r :=
   scoreGlobalSolution_v_support_signed hr hη a i hi
@@ -4509,11 +4506,11 @@ theorem scoreLambda_polynomial_bound {r η CG H : ℝ}
 
 theorem scoreUniformPolynomialBounds_fixed {c : ℝ} :
     ∀ (r : ℝ),1≤ r → ∀ k : ℕ,∃ p : Polynomial ℝ,
-      ∀ (ι : Type*) [Fintype ι] {η : ℝ} (hη : 0<η) (_hηmax : η≤ 1/1000)
-      (M : Matrix ι ι ℝ) (hM : M.IsSymm) (hM₀ : ∀ i j,0≤ M i j) (hM₁ : ∀ i j,M i j≤ 1)
-      (_hrow : ∀ j,∑ i,M i j≤ Real.exp (c*r))
-      (μ : ι→ℝ) (_hμ : ∀ i,0≤ μ i) (_hm : ∑ i,μ i=1)
-      (hlam : 0≤ scoreLambda (scoreCG c) r η),
+      ∀ (ι : Type*) [Fintype ι] {η : ℝ} (hη : 0<η), η≤ 1/1000 →
+      ∀ (M : Matrix ι ι ℝ) (hM : M.IsSymm) (hM₀ : ∀ i j,0≤ M i j) (hM₁ : ∀ i j,M i j≤ 1),
+      (∀ j,∑ i,M i j≤ Real.exp (c*r)) →
+      ∀ (μ : ι→ℝ), (∀ i,0≤ μ i) → (∑ i,μ i=1) →
+      ∀ (hlam : 0≤ scoreLambda (scoreCG c) r η),
       let S := scorePairMap hM hM₀ hM₁ hη hlam
       ∀ v : Fin k→(ι→ℝ), (∀ i,‖v i‖≤ 1) →
         scoreMass (iteratedFDeriv ℝ k S μ v).1+scoreMass (iteratedFDeriv ℝ k S μ v).2≤ p.eval (1/η) := by
@@ -4544,11 +4541,11 @@ theorem scoreUniformPolynomialBounds_fixed {c : ℝ} :
 
 theorem scoreUniformPolynomialBounds {c : ℝ} :
     ∃ CG : ℝ, 0< CG ∧ ∀ (r : ℝ),1≤ r → ∀ k : ℕ,∃ p : Polynomial ℝ,
-      ∀ (ι : Type*) [Fintype ι] {η : ℝ} (hη : 0<η) (_hηmax : η≤ 1/1000)
-      (M : Matrix ι ι ℝ) (hM : M.IsSymm) (hM₀ : ∀ i j,0≤ M i j) (hM₁ : ∀ i j,M i j≤ 1)
-      (_hrow : ∀ j,∑ i,M i j≤ Real.exp (c*r))
-      (μ : ι→ℝ) (_hμ : ∀ i,0≤ μ i) (_hm : ∑ i,μ i=1)
-      (hlam : 0≤ scoreLambda CG r η),
+      ∀ (ι : Type*) [Fintype ι] {η : ℝ} (hη : 0<η), η≤ 1/1000 →
+      ∀ (M : Matrix ι ι ℝ) (hM : M.IsSymm) (hM₀ : ∀ i j,0≤ M i j) (hM₁ : ∀ i j,M i j≤ 1),
+      (∀ j,∑ i,M i j≤ Real.exp (c*r)) →
+      ∀ (μ : ι→ℝ), (∀ i,0≤ μ i) → (∑ i,μ i=1) →
+      ∀ (hlam : 0≤ scoreLambda CG r η),
       let S := scorePairMap hM hM₀ hM₁ hη hlam
       ∀ v : Fin k→(ι→ℝ), (∀ i,‖v i‖≤ 1) →
         scoreMass (iteratedFDeriv ℝ k S μ v).1+scoreMass (iteratedFDeriv ℝ k S μ v).2≤ p.eval (1/η) := by
@@ -4739,7 +4736,7 @@ theorem lem_scores {G A : Type*} [Group G] [Fintype A] [DecidableEq G]
           Y (μ.mapDomain e)=(Y μ).mapDomain e)) ∧
       (∀ (r : ℝ) (hr : 1≤r),
       ∃ B : ℕ→Polynomial ℝ, ∀ (S : Finset G) (η : ℝ) (hη : 0<η) (hηmax : η≤1/1000)
-        (μ : S→ℝ) (_hμ : ∀ i,0≤μ i) (_hm : ∑ i,μ i=1),
+        (μ : S→ℝ), (∀ i,0≤μ i) → (∑ i,μ i=1) →
       let M : Matrix S S ℝ := Matrix.of (scoreKernel r)
       let hM : M.IsSymm := by ext i j; exact scoreKernel_symm r j i
       let hlam := scoreLambda_positive (show 0<CG by linarith) hr hη (by linarith)
@@ -5081,7 +5078,7 @@ theorem prop_transport {G : Type*} [DecidableEq G] [PseudoMetricSpace G]
     (hmψ : ∫ t,(ψ t)^2=1)
     (J : ℕ) (hJ : 0<J) {CG L n η T Tstar τ ν Vstar : ℝ}
     (hCG : 4≤CG) (hL : 1≤L) (hn : 0<n) (hη : 0<η) (hηmax : η≤1/1000)
-    (hJmin : scoreDyadicScale L n J≤1/32) (hJmax : 1/32< scoreDyadicScale L n (J+1))
+    (hJmax : 1/32< scoreDyadicScale L n (J+1))
     (hT : 2≤T) (hTT : T≤ Tstar) (hτ : 0≤τ) (hV : scorePathTotalJump x l≤ Vstar)
     (hballs : ∀ k : G,(Metric.ball k (6*L^2)).Finite) :
     let r := L^2
@@ -5152,7 +5149,7 @@ theorem prop_transport {G : Type*} [DecidableEq G] [PseudoMetricSpace G]
     scoreGlobalDisplacement_restrict S ψstar ystar T,hsRestr,hq,hq]
   have hV' : scorePathTotalJump x' l'≤ Vstar := by rw [scorePathLift_totalJump]; exact hV
   exact scoreTransport_dyadic_bound x' l' (scorePathLift_sorted S l hlS hl)
-    ψ hψ hψs hmψ J hJ hCG hL hn hη hηmax hJmin hJmax hT hTT hτ hV'
+    ψ hψ hψs hmψ J hJ hCG hL hn hη hηmax hJmax hT hTT hτ hV'
 
 theorem scoreFinalPosition_good {G : Type*} [Fintype G] [DecidableEq G] [PseudoMetricSpace G]
     {r ρ : ℝ} (hr : 0<r) (μ : ℝ→G→ℝ) (hμ : Continuous μ)

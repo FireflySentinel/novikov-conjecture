@@ -340,7 +340,7 @@ def PrefixJetBound (p : CurvatureParameters G) (τ : Set.Icc (0:ℝ) 1)
 
 theorem prefixOmegaBeta_initial_derivs (p : CurvatureParameters G) (τ : Set.Icc (0:ℝ) 1)
     (q : TraceChart G) (n m : ℕ) (hq : q.n=n+m) (w : ℤ→ℝ) (hw : absoluteChronological n m w)
-    (B : ℝ) (_hB : 0  ≤  B) (l : List ℤ) (hl : ∀ i∈l,i∈chartAxes n)
+    (B : ℝ) (l : List ℤ) (hl : ∀ i∈l,i∈chartAxes n)
     (hjet : p.PrefixJetBound τ q l B) (r : ℕ) :
     (∀ I : Finset ℤ, Gr.CD ∞ (fun z=>p.absoluteOmega q.labels (fun j=>physicalCuts n z j.val) τ (prefixTime n r z) I) ∧
       |formCoordinateDerivs l (fun z=>p.absoluteOmega q.labels (fun j=>physicalCuts n z j.val) τ (prefixTime n r z) I) w|  ≤  B) ∧
@@ -378,7 +378,7 @@ theorem prefixCurvatureForm_initial_derivs_bound (p : CurvatureParameters G) (τ
     |formCoordinateDerivs l (fun z=>p.prefixCurvatureForm q n r z τ I) w|  ≤  2*B := by
   let Ω (z : ℤ→ℝ) := p.absoluteOmega q.labels (fun j=>physicalCuts n z j.val) τ (prefixTime n r z)
   let β (z : ℤ→ℝ) (i : ℤ) := p.absoluteBeta q.labels (fun j=>physicalCuts n z j.val) τ (prefixTime n r z) i
-  have hpair := p.prefixOmegaBeta_initial_derivs τ q n m hq w hw B hB l hl hjet r
+  have hpair := p.prefixOmegaBeta_initial_derivs τ q n m hq w hw B l hl hjet r
   have hOmitΩ (J : Finset ℤ) :
       Gr.CD ∞ (fun z=>Gr.omitAxis n (Ω z) J) ∧ |formCoordinateDerivs l (fun z=>Gr.omitAxis n (Ω z) J) w|  ≤  B := by
     by_cases hJ : (n:ℤ)∈J
@@ -533,17 +533,17 @@ namespace CurvatureParameters
 variable {G : Type*} [Group G] [PseudoMetricSpace G] [DecidableEq G]
 
 theorem prefixScalar_frozen_normalized (s : ℕ) :
-    ∃ K : ℝ,1  ≤  K ∧ ∀ (p : CurvatureParameters G) (_hdist : ∀ g x y : G,dist (g*x) (g*y)=dist x y)
-    (τ : Set.Icc (0:ℝ) 1) (q : TraceChart G) (n m : ℕ) (_hq : q.n=n+m)
-    (a : PrefixFactor) (_ha : a.futureOrigin (p.connection τ) n m q) (w : ℤ→ℝ)
-    (_hw : absoluteChronological n m w) (T M : ℝ) (_hT : 0  ≤  T) (_hM : 1  ≤  M)
-    (_ht : AbsoluteTimeLimit n m w T) (_h : ∀ k  ≤  s,p.connectionMotionDerivativeBound k M),
+    ∃ K : ℝ,1  ≤  K ∧ ∀ (p : CurvatureParameters G), (∀ g x y : G,dist (g*x) (g*y)=dist x y) →
+    ∀ (τ : Set.Icc (0:ℝ) 1) (q : TraceChart G) (n m : ℕ), q.n=n+m →
+    ∀ (a : PrefixFactor), a.futureOrigin (p.connection τ) n m q → ∀ (w : ℤ→ℝ),
+    absoluteChronological n m w → ∀ (T M : ℝ), 1  ≤  M →
+    AbsoluteTimeLimit n m w T → (∀ k  ≤  s,p.connectionMotionDerivativeBound k M) →
     let f := fun z=>p.prefixScalar q n (freezeOutside (chartAxes n) w z) τ a
     Gr.CD ∞ f ∧ ∀ l : List ℤ,l.length  ≤  s →
       |formCoordinateDerivs l f w|  ≤  f w*K*(2*(M*max 1 T))^s := by
   obtain ⟨K,hK,hExp⟩ := coordinateDerivatives_exp_normalized_bound s
   refine ⟨K,hK,?_⟩
-  intro p hdist τ q n m hq a ha w hw T M hT hM ht h
+  intro p hdist τ q n m hq a ha w hw T M hM ht h
   let S := chartAxes n
   let f := fun z=>p.prefixScalar q n (freezeOutside S w z) τ a
   have hA : 1  ≤  M*max 1 T := one_le_mul_of_one_le_of_one_le hM (le_max_left _ _)
@@ -578,7 +578,7 @@ theorem prefixScalar_frozen_normalized (s : ℕ) :
     have hb (l : List ℤ) (hpos : 0 < l.length) (hl : l.length  ≤  s) : |formCoordinateDerivs l F w|  ≤  2*(M*max 1 T) := by
       by_cases hS : ∀ i∈l,i∈S
       · rw [show F=g ∘ freezeOutside S w from rfl,freezeOutside_derivs S w _ l hS,Function.comp_apply,freezeOutside_self]
-        exact (p.absolutePrefixLog_initial_derivs_bound T M hT hM s h τ n a.motions m hr' labels w hw ht l hl hS).trans hA2'
+        exact (p.absolutePrefixLog_initial_derivs_bound T M hM s h τ n a.motions m hr' labels w hw ht l hl hS).trans hA2'
       · have he' : ∃ i∈l,i∉S := by push Not at hS; exact hS
         rw [formCoordinateDerivs_zero_outside _ _ _ (freezeOutside_dependsOn S w g) he',abs_zero]
         exact zero_le_one.trans hA2
@@ -594,13 +594,13 @@ namespace CurvatureParameters
 variable {G : Type*} [Group G] [PseudoMetricSpace G] [DecidableEq G]
 
 theorem rawPrefix_initial_derivs_bound (s : ℕ) :
-    ∃ K : ℝ,1  ≤  K ∧ ∀ (p : CurvatureParameters G) (R : RegularPathConnection G)
-    (_hR : R.connection=p.connection) (_hdist : ∀ g x y : G,dist (g*x) (g*y)=dist x y)
-    (τ : Set.Icc (0:ℝ) 1) (q : TraceChart G) (n m : ℕ) (_hq : q.n=n+m)
-    (a : PrefixFactor) (_ha : a.futureOrigin (p.connection τ) n m q) (w : ℤ→ℝ)
-    (_hw : absoluteChronological n m w) (T M : ℝ) (_hT : 0  ≤  T) (_hM : 1  ≤  M)
-    (_ht : AbsoluteTimeLimit n m w T) (_h : ∀ k  ≤  s,p.connectionMotionDerivativeBound k M)
-    (_hjet : ∀ l : List ℤ,l.length  ≤  s → (∀ i∈l,i∈chartAxes n) → p.PrefixJetBound τ q l M),
+    ∃ K : ℝ,1  ≤  K ∧ ∀ (p : CurvatureParameters G) (R : RegularPathConnection G),
+    R.connection=p.connection → (∀ g x y : G,dist (g*x) (g*y)=dist x y) →
+    ∀ (τ : Set.Icc (0:ℝ) 1) (q : TraceChart G) (n m : ℕ), q.n=n+m →
+    ∀ (a : PrefixFactor), a.futureOrigin (p.connection τ) n m q → ∀ (w : ℤ→ℝ),
+    absoluteChronological n m w → ∀ (T M : ℝ), 0  ≤  T → 1  ≤  M →
+    AbsoluteTimeLimit n m w T → (∀ k  ≤  s,p.connectionMotionDerivativeBound k M) →
+    (∀ l : List ℤ,l.length  ≤  s → (∀ i∈l,i∈chartAxes n) → p.PrefixJetBound τ q l M) →
     ∀ l : List ℤ,l.length  ≤  s → (∀ i∈l,i∈chartAxes n) → ∀ I : Finset ℤ,
       |localDerivs l (absoluteTimeForm n m (a.pullback n).2) w I|  ≤  
         p.prefixScalar q n w τ a*K*(M*max 1 T)^(s+1) := by
@@ -633,7 +633,7 @@ theorem rawPrefix_initial_derivs_bound (s : ℕ) :
     unfold F
     exact regular_prefixFactor_absolute_smooth R τ n m a hOrigin I
   have hf : Gr.CD ∞ f := freezeOutside_smooth S w F hF
-  have hρ := hScalar p hdist τ q n m hq a ha w hw T M hT hM ht h
+  have hρ := hScalar p hdist τ q n m hq a ha w hw T M hM ht h
   have hρcd : Gr.CD ∞ ρ := hρ.1
   have hρpos (z : ℤ→ℝ) : 0 < ρ z := p.prefixScalar_pos q n _ τ a
   have hsign : ∃ ε : ℝ, |ε|=1 ∧ f=fun z=>ε*(ρ z*g z) := by
@@ -675,7 +675,7 @@ theorem rawPrefix_initial_derivs_bound (s : ℕ) :
     · have he' : ∃ i∈r,i∉S := by push Not at hS; exact hS
       rw [formCoordinateDerivs_zero_outside _ _ _ (freezeOutside_dependsOn S w H) he',abs_zero]
       exact hB0
-  have hb := coordinateDerivatives_product_bound l ρ g hρcd hg w A B hA0 hB0 hbound
+  have hb := coordinateDerivatives_product_bound l ρ g hρcd hg w A B hA0 hbound
   rw [localDerivs_coeff]
   change |formCoordinateDerivs l F w|  ≤  _
   have hder := congrFun (freezeOutside_derivs S w F l haxes) w

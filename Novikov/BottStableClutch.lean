@@ -419,13 +419,13 @@ section Clutch
 variable [NormedAlgebra ℝ D] [CompleteSpace D] [StarModule ℝ D] [ContinuousStar D]
 
 def clutch (a : CylinderTransport P J F) (hP : P*P=P) (hPJ : star P*J=J*P)
-    (hJ : star J=J) (hJJ : J*J=1) (ht : ∀ z,F (1,z)=P) : RelativePair (ContinuousMap.const LoopCircle J) :=
-  clutchPair P J hP hPJ a.U a.V a.inverse (a.top_commute ht) a.unitary hJ hJJ
+    (ht : ∀ z,F (1,z)=P) : RelativePair (ContinuousMap.const LoopCircle J) :=
+  clutchPair P J hP hPJ a.U a.V a.inverse (a.top_commute ht) a.unitary
 
 omit [NormedAlgebra ℝ D] [CompleteSpace D] [StarModule ℝ D] in
 theorem clutch_u (a : CylinderTransport P J F) (hP : P*P=P) (hPJ : star P*J=J*P)
-    (hJ : star J=J) (hJJ : J*J=1) (ht : ∀ z,F (1,z)=P) (z : LoopCircle) :
-    (a.clutch hP hPJ hJ hJJ ht).u z=projectedUnitary (a.U (1,z)) P := rfl
+    (ht : ∀ z,F (1,z)=P) (z : LoopCircle) :
+    (a.clutch hP hPJ ht).u z=projectedUnitary (a.U (1,z)) P := rfl
 
 end Clutch
 
@@ -591,8 +591,6 @@ theorem stableClutch_path (a : CylinderTransport P J f) (b : CylinderTransport Q
     (hz : ∀ t,z.u t=projectedUnitary (c.U (1,t)) T)
     (hBase : S*leftBlock (blockPair P Q)*S=rightBlock (ι:=ι⊕κ) (blockPair P T))
     (hP : (rightBlock (ι:=ι⊕κ) (blockPair P T))*(rightBlock (ι:=ι⊕κ) (blockPair P T))=rightBlock (ι:=ι⊕κ) (blockPair P T))
-    (hJ : star (stableClutchPairing J K L)=stableClutchPairing J K L)
-    (hJJ : stableClutchPairing J K L*stableClutchPairing J K L=1)
     (hPJ : star (rightBlock (ι:=ι⊕κ) (blockPair P T))*stableClutchPairing J K L=
       stableClutchPairing J K L*rightBlock (ι:=ι⊕κ) (blockPair P T))
     (F : C(I×(I×LoopCircle),Matrix (StableClutchIndex ι κ μ) (StableClutchIndex ι κ μ) R))
@@ -623,9 +621,9 @@ theorem stableClutch_path (a : CylinderTransport P J f) (b : CylinderTransport Q
   have hUP₁ (t : LoopCircle) : Commute (A.U (1,t)) P₀ := by
     change A.U (1,t)*P₀=P₀*A.U (1,t)
     rw [hU₁,htop]
-  obtain ⟨path⟩ := clutchPair_path_compare P₀ hP J₀ hJ hJJ hPJ F hF hFJ hbottom htop
+  obtain ⟨path⟩ := clutchPair_path_compare P₀ hP J₀ hPJ F hF hFJ hbottom htop
     B.U B.V A.U A.V B.inverse A.inverse hU₀ hU₁ B.unitary A.unitary B.bottom A.bottom hUP₀ hUP₁
-  have hA : clutchPair P₀ J₀ hP hPJ A.U A.V A.inverse hUP₁ A.unitary hJ hJJ =
+  have hA : clutchPair P₀ J₀ hP hPJ A.U A.V A.inverse hUP₁ A.unitary =
       RelativePair.mul (paddedLinePair (K:=K) (L:=L) S hS hSJ x)
         (paddedSourceHyperbolicPair (J:=J) (L:=L) S hS hSJ y) := by
     apply RelativePair.ext_u
@@ -644,7 +642,7 @@ theorem stableClutch_path (a : CylinderTransport P J f) (b : CylinderTransport Q
       (S*fromBlocks (fromBlocks (1 : Matrix ι ι R) 0 0 (y.u t)) 0 0 1*S)
     rw [fixedConjugation_mul S hS]
     simp [fromBlocks_multiply]
-  have hB : clutchPair P₀ J₀ hP hPJ B.U B.V B.inverse hUP₀ B.unitary hJ hJJ =
+  have hB : clutchPair P₀ J₀ hP hPJ B.U B.V B.inverse hUP₀ B.unitary =
       paddedTargetHyperbolicPair (J:=J) (K:=K) z := by
     apply RelativePair.ext_u
     apply ContinuousMap.ext

@@ -224,7 +224,7 @@ theorem pow_div_sqrt_le_exp (d : ℕ) (A : ℝ) (hA : 0 ≤ A) :
   linarith
 
 
-theorem timedBeta_scale {ζ n B : ℝ} (_hζ : 0 ≤ ζ) (hn : 0<n) (hB : 0 ≤ B)
+theorem timedBeta_scale {ζ n B : ℝ} (hn : 0<n) (hB : 0 ≤ B)
     (hsmall : B ≤ ζ^2*n*Real.sqrt n) (d : ℕ) :
     (B*Real.sqrt (2*d:ℝ))^d ≤ coefficientPower ζ n (2*d) := by
   have hs : Real.sqrt n*Real.sqrt (2*d:ℝ) ≤ n*Real.sqrt (1+(2*d:ℝ)/n) := by
@@ -323,7 +323,7 @@ theorem weightedCoefficient_absolute (p : CurvatureParameters G) {d a b c : ℕ}
     |T J| ≤ coefficientPower ζ p.n (2*b)*∏ i ∈ J,ell i := by
     have h := abs_coordinate_oneForm_prod J tβ (fun j=>p.absoluteBeta labels v τ (sβ j)) B hB hcard
       (fun j i hi=>hβ i (hJ hi) (sβ j))
-    exact h.trans ((timedBeta_scale hζ.le p.n_pos hB hsmall b).trans
+    exact h.trans ((timedBeta_scale p.n_pos hB hsmall b).trans
       (le_mul_of_one_le_right (by unfold coefficientPower; positivity) (Finset.one_le_prod₀ fun i hi=>hell i (hJ hi))))
   have hU (J : Finset ℤ) (hJ : J⊆I) (hcard : J.card=c) :
     |U J| ≤ Real.exp ((B*Tstar/(ζ*p.n))^2/2)*coefficientPower ζ p.n c*∏ i ∈ J,ell i := by
@@ -747,7 +747,7 @@ def absoluteTimeChronological (n m : ℕ) (w : ℤ → ℝ) : Prop :=
   (∀ i : ℤ, (n:ℤ) ≤ i → i < ((n+m:ℕ):ℤ) → 0 ≤ w i) ∧
   (∀ i j : ℤ, (n:ℤ) ≤ i → i ≤ j → j < ((n+m:ℕ):ℤ) → w i ≤ w j)
 
-theorem prefixTime_future (n r m : ℕ) (_hr : r ≤ m) (w : ℤ → ℝ) (hw : absoluteTimeChronological n m w)
+theorem prefixTime_future (n r m : ℕ) (w : ℤ → ℝ) (hw : absoluteTimeChronological n m w)
     (i : ℤ) (hi : ((n+r:ℕ):ℤ) ≤ i) (hj : i<((n+m:ℕ):ℤ)) :
     prefixTime n r w ≤ physicalCuts n w i := by
   unfold prefixTime physicalCuts
@@ -809,7 +809,7 @@ theorem prefixCurvatureForm_eq (p : CurvatureParameters G)
   obtain ⟨hΩ,hβ⟩ := p.absoluteForms_terminal hdist ⟨n+r,labels⟩ suffix (physicalCuts n w) τ s (by
     intro i hi hj
     rw [hq] at hj
-    exact prefixTime_future n r m hr w hw i hi hj)
+    exact prefixTime_future n r m w hw i hi hj)
   change p.absoluteOmega (terminalTrace ⟨n+r,labels⟩ suffix).labels (fun i=>physicalCuts n w i.val) τ s=p.absoluteOmega labels v τ s at hΩ
   change ∀ i,p.absoluteBeta (terminalTrace ⟨n+r,labels⟩ suffix).labels (fun i=>physicalCuts n w i.val) τ s i=p.absoluteBeta labels v τ s i at hβ
   unfold prefixCurvatureForm
@@ -966,7 +966,7 @@ theorem prefixCurvatureIntegral_eq (p : CurvatureParameters G)
       rw [hΩ,p.absoluteBeta_form labels' v' τ (a+t)]
       rw [hu,uIcc_of_le (sub_nonneg.mpr hab)] at ht
       have hfuture (i : ℤ) (hi : ((n+r+1:ℕ):ℤ) ≤ i) (hj : i<(q.n:ℤ)) : a+t ≤ physicalCuts n w i := by
-        have hb : b ≤ physicalCuts n w i := prefixTime_future n (r+1) m (by omega) w hw i hi (by simpa [q,hq] using hj)
+        have hb : b ≤ physicalCuts n w i := prefixTime_future n (r+1) m w hw i hi (by simpa [q,hq] using hj)
         linarith [ht.2]
       obtain ⟨_,he⟩ := p.absoluteForms_terminal hdist ⟨n+r+1,labels'⟩ suffix (physicalCuts n w) τ (a+t) hfuture
       exact congrArg Gr.oneForm (funext he).symm
@@ -1018,7 +1018,7 @@ theorem prefixCurvatureIntegral_lift (p : CurvatureParameters G)
   let f := p.absoluteIntegratedBeta q.labels (fun i=>physicalCuts n w i.val) τ a b
   have he : f=p.absoluteIntegratedBeta (Fin.snoc labels 1) (fun i=>physicalCuts n w i.val) τ a b :=
     p.absoluteIntegratedBeta_terminal hdist ⟨n+r+1,Fin.snoc labels 1⟩ suffix (physicalCuts n w) τ a b
-      (prefixTime_step_le n r m hr w hw) (by intro i hi hj; rw [hq] at hj; exact prefixTime_future n (r+1) m (by omega) w hw i hi hj)
+      (prefixTime_step_le n r m hr w hw) (by intro i hi hj; rw [hq] at hj; exact prefixTime_future n (r+1) m w hw i hi hj)
   have hf : supportedOn (chartAxes (n+r+1)) f := by
     rw [he]
     exact p.absoluteIntegratedBeta_support_raw _ _ _ _ _
@@ -1092,7 +1092,7 @@ theorem prefixWeight_eq (p : CurvatureParameters G) (hdist : ∀ g x y : G,dist 
     rw [he]
     rw [hu,uIcc_of_le (sub_nonneg.mpr hab)] at ht
     have hfuture (i : ℤ) (hi : ((n+r+1:ℕ):ℤ) ≤ i) (hj : i<(q.n:ℤ)) : a+t ≤ physicalCuts n w i := by
-      have hb : b ≤ physicalCuts n w i := prefixTime_future n (r+1) m (by omega) w hw i hi (by simpa [q,labels',hq] using hj)
+      have hb : b ≤ physicalCuts n w i := prefixTime_future n (r+1) m w hw i hi (by simpa [q,labels',hq] using hj)
       linarith [ht.2]
     exact (p.motionRate_terminal hdist ⟨n+r+1,labels'⟩ suffix (physicalCuts n w) τ (a+t) hfuture).symm
   rw [intervalIntegral.integral_congr hinter,hu]
@@ -1797,7 +1797,7 @@ end CurvatureParameters
 
 
 theorem abs_listSum_apply {α : Type*} (l : List α) (f : α → Gr ℝ) (I : Finset ℤ)
-    (C : ℝ) (_hC : 0 ≤ C) (h : ∀ a∈l,|f a I| ≤ C) : |(l.map f).sum I| ≤ l.length*C := by
+    (C : ℝ) (h : ∀ a∈l,|f a I| ≤ C) : |(l.map f).sum I| ≤ l.length*C := by
   induction l with
   | nil => simp
   | cons a l ih =>
@@ -1939,7 +1939,7 @@ theorem scoreConnection_normalizedSublist_limit {H A : Type*} [Group H] [Fintype
       (4:ℝ)^K.card*Real.exp (D*(n:ℝ)^(1/4:ℝ))*coefficientPower ζ n K.card*∏ i ∈ K,extendedJump Q i at hh
     rw [List.ofFn_getElem_eq_map,List.ofFn_getElem_eq_map,List.ofFn_getElem_eq_map,hKcard] at hh
     exact hh
-  have hb := abs_listSum_apply (coefficientTerms M) (fun a=>a.form Ω B U) K C hC hTerm
+  have hb := abs_listSum_apply (coefficientTerms M) (fun a=>a.form Ω B U) K C hTerm
   have hlen : ((coefficientTerms M).length:ℝ) ≤ (2:ℝ)^l.length := by
     exact_mod_cast (coefficientTerms_length M).trans
       (Nat.pow_le_pow_right (by norm_num) (hM.length_le.trans (prefixPositions_length 0 l)))

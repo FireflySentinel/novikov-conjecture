@@ -92,7 +92,7 @@ local instance productExistenceRealD : NormedSpace ℝ d.E.hilbert.V := NormedSp
 local instance productExistenceTowerD : IsScalarTower ℝ 𝕜 d.E.hilbert.V := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
 
 
-omit [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem exists_generalKasparovProduct (hc : star c.operator=c.operator) (hd : star d.operator=d.operator) :
     ∃ e : ContinuousKasparovCycle.{_,_,_,_,w} α γ,
       KasparovCycle.IsKasparovProduct d.toKasparovCycle c.toKasparovCycle e.toKasparovCycle := by

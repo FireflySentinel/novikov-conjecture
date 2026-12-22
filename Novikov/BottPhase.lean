@@ -106,7 +106,7 @@ theorem phaseProjectionLoop_one (p : A) (t : I) :
   rw [phaseUnit_one_left]
 
 omit [CompleteSpace A] in
-theorem phaseProjectionLoop_unitary (p J : A) (_hJ : star J=J) (hJJ : J*J=1)
+theorem phaseProjectionLoop_unitary (p J : A) (hJJ : J*J=1)
     (hp : p*p=p) (hpJ : star p*J=J*p) (s t : I) :
     (J*star (phaseProjectionLoop p (s,t))*J)*phaseProjectionLoop p (s,t)=1 ∧
       phaseProjectionLoop p (s,t)*(J*star (phaseProjectionLoop p (s,t))*J)=1 := by

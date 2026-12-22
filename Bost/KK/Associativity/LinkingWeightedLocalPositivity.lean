@@ -149,6 +149,7 @@ omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountable
     [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)]
     [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous]
     [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
+omit [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] in
 theorem XY_lift (hc : IsSA c) (hv : IsSA v) (a : A) :
     ∃ (s t : (H).adjointable) (k : v.E.hilbert.adjointable), k.val ∈ v.E.hilbert.compactOperators ∧
       I.π a*(I.X*I.Y+I.Y*I.X)*star (I.π a)=t ∧ star t=t ∧ IsPos s ∧ s-t=diag (I.ampV k) 0 0 := by
@@ -180,6 +181,7 @@ omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountable
     [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)]
     [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous]
     [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
+omit [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] in
 theorem XY_weighted_positive (hc : IsSA c) (hv : IsSA v) (m : (J).Quotient) (hm : 0 ≤ m)
     (hX : Commute m ((q) I.X)) (hY : Commute m ((q) I.Y)) (hπ : ∀ a, Commute m ((q) (I.π a)))
     (hkill : ∀ x ∈ I.K₁.submodule, m*x=0) (a : A) :

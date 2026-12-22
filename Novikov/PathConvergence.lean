@@ -31,7 +31,7 @@ theorem evaluateTerm_norm_le {m : ℕ} (C : ChartConnection G) (α : Bost.Isomet
 
 theorem evaluateTerm_summable {m : ℕ} (C : ChartConnection G) (α : Bost.IsometricAction ℂ G A)
     (p : Bost.CrossedProduct α) (q : IntegratedWord m) (x y : ChartTestValue G) (h : G)
-    (u : Times m) (B : ℝ) (_hB : 0≤B) (hb : ∀ g, |evaluatedScalar C q u g x y| ≤ B) :
+    (u : Times m) (B : ℝ) (hb : ∀ g, |evaluatedScalar C q u g x y| ≤ B) :
     Summable (fun g => ‖evaluateTerm C α p q u g x y h‖) ∧
       (∑' g, ‖evaluateTerm C α p q u g x y h‖) ≤ B * ‖p‖ ^ (m+1) := by
   obtain ⟨hs,ht⟩ := summable_tuple_prod (fun g => ‖p g‖) p.summable_norm (fun g => norm_nonneg _) (m+1)
@@ -44,7 +44,7 @@ theorem evaluateTerm_summable {m : ℕ} (C : ChartConnection G) (α : Bost.Isome
 
 theorem evaluateIntegratedWord_norm_le {m : ℕ} (C : ChartConnection G) (α : Bost.IsometricAction ℂ G A)
     (p : Bost.CrossedProduct α) (q : IntegratedWord m) (x y : ChartTestValue G) (h : G)
-    (T B K : ℝ) (hT : 0≤T) (hB : 0≤B) (hK : 0≤K)
+    (T B K : ℝ) (hT : 0≤T) (hK : 0≤K)
     (hsupp : ∀ u ∈ orthant m, T < totalTime u → q.multiplier u = 0)
     (hmult : ∀ u ∈ orthant m, |q.multiplier u| ≤ K)
     (hb : ∀ u ∈ timeSimplex m T, ∀ g, |evaluatedScalar C q u g x y| ≤ B) :
@@ -60,7 +60,7 @@ theorem evaluateIntegratedWord_norm_le {m : ℕ} (C : ChartConnection G) (α : B
   let : IsFiniteMeasure μ := ⟨by simpa [μ,Measure.restrict_apply_univ] using (lt_top_iff_ne_top.mpr (timeSimplex_measure_ne_top m T))⟩
   have hbound : ∀ᵐ u ∂μ, ‖f u‖ ≤ K * B * ‖p‖^(m+1) := by
     filter_upwards [ae_restrict_mem (measurableSet_timeSimplex m T)] with u hu
-    obtain ⟨hs,hg⟩ := evaluateTerm_summable C α p q x y h u B hB (hb u hu)
+    obtain ⟨hs,hg⟩ := evaluateTerm_summable C α p q x y h u B (hb u hu)
     unfold f
     rw [norm_smul,Complex.norm_real,Real.norm_eq_abs,mul_assoc]
     apply mul_le_mul (hmult u hu.1) ((norm_tsum_le_tsum_norm hs).trans hg) (norm_nonneg _) hK
@@ -92,7 +92,7 @@ theorem evaluateSeries_summable_of_supported_coefficient_bound
   have hsingle (q : IntegratedWord m) (hq : q ∈ s.1 m) : ‖evaluateIntegratedWord C α p q x y h‖ ≤
       (K 0)^(m+1) * fixedCoefficientMajorant L d c m * ‖p‖^(m+1) * T^m / m.factorial := by
     obtain ⟨_,_,hsupp,hmult⟩ := hword m q hq
-    exact evaluateIntegratedWord_norm_le C α p q x y h T _ _ hT (fixedCoefficientMajorant_nonneg L hL d c m)
+    exact evaluateIntegratedWord_norm_le C α p q x y h T _ _ hT
       (pow_nonneg (hK 0) _) hsupp (fun u hu => by simpa [coordDerivs] using hmult [] u hu) (fun u hu => hb m q hq u hu)
   have hsum (l : List (IntegratedWord m)) (hl : ∀ q ∈ l, q ∈ s.1 m) :
       (l.map fun q => ‖evaluateIntegratedWord C α p q x y h‖).sum ≤
@@ -142,7 +142,7 @@ theorem timeSimplex_isCompact (m : ℕ) (T : ℝ) : IsCompact (timeSimplex m T) 
 
 theorem evaluateGroupSum_continuousOn {m : ℕ} (C : ChartConnection G) (α : Bost.IsometricAction ℂ G A)
     (p : Bost.CrossedProduct α) (q : IntegratedWord m) (x y : ChartTestValue G) (h : G)
-    (T B : ℝ) (_hB : 0≤B) (hb : ∀ u ∈ timeSimplex m T, ∀ g, |evaluatedScalar C q u g x y| ≤ B) :
+    (T B : ℝ) (hb : ∀ u ∈ timeSimplex m T, ∀ g, |evaluatedScalar C q u g x y| ≤ B) :
     ContinuousOn (fun u => ∑' g : Fin (m+1) → G, evaluateTerm C α p q u g x y h) (timeSimplex m T) := by
   apply continuousOn_tsum (u := fun g : Fin (m+1) → G => B * ∏ i, ‖p (g i)‖)
   · intro g
@@ -154,14 +154,14 @@ theorem evaluateGroupSum_continuousOn {m : ℕ} (C : ChartConnection G) (α : Bo
 
 theorem evaluateIntegratedWord_integrable {m : ℕ} (C : ChartConnection G) (α : Bost.IsometricAction ℂ G A)
     (p : Bost.CrossedProduct α) (q : IntegratedWord m) (x y : ChartTestValue G) (h : G)
-    (T B : ℝ) (_hB : 0≤B) (hb : ∀ u ∈ timeSimplex m T, ∀ g, |evaluatedScalar C q u g x y| ≤ B)
+    (T B : ℝ) (hb : ∀ u ∈ timeSimplex m T, ∀ g, |evaluatedScalar C q u g x y| ≤ B)
     (hcont : ContinuousOn q.multiplier (orthant m))
     (hsupp : ∀ u ∈ orthant m, T < totalTime u → q.multiplier u = 0) :
     IntegrableOn (fun u => ((q.multiplier u : ℝ):ℂ) • (∑' g : Fin (m+1) → G, evaluateTerm C α p q u g x y h)) (orthant m) := by
   let f := fun u : Times m => ((q.multiplier u : ℝ):ℂ) • (∑' g : Fin (m+1) → G, evaluateTerm C α p q u g x y h)
   have hc : ContinuousOn f (timeSimplex m T) :=
     (Complex.continuous_ofReal.comp_continuousOn (hcont.mono inter_subset_left)).smul
-      (evaluateGroupSum_continuousOn C α p q x y h T B _hB hb)
+      (evaluateGroupSum_continuousOn C α p q x y h T B hb)
   have hi : IntegrableOn f (timeSimplex m T) := hc.integrableOn_compact (timeSimplex_isCompact m T)
   have hind : Integrable ((timeSimplex m T).indicator f) := hi.integrable_indicator (measurableSet_timeSimplex m T)
   apply IntegrableOn.congr_fun hind.integrableOn _ (orthant_measurable m)

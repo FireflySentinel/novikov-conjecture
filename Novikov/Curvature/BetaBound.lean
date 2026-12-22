@@ -12,7 +12,7 @@ namespace Novikov
 noncomputable section
 
 theorem stripIntegralBound (f : ℝ → ℝ → ℝ) (A : ℝ → ℝ) (r C : ℝ)
-    (hr : 0 ≤ r) (_hC : 0 ≤ C) (_hA : ∀ t, 0 ≤ A t) (hAi : Integrable A)
+    (hr : 0 ≤ r) (hAi : Integrable A)
     (hs : ∀ t u, 2*r < |u-t| → f t u = 0)
     (hb : ∀ t u, |f t u| ≤ A t * C) :
     |∫ t, ∫ u, f t u| ≤ 4*r*C * ∫ t, A t := by
@@ -68,15 +68,14 @@ def curvatureKernelIntegral (K : ℝ → ℝ → ℝ) (M : G → G → ℝ) (X Y
   ∫ t, ∫ u, K t u * curvaturePairing M (X t) (Y u)
 
 theorem curvatureKernelIntegral_bound (K : ℝ → ℝ → ℝ) (M : G → G → ℝ)
-    (X Y : ℝ → G → ℝ) (r C V : ℝ) (hr : 0 ≤ r) (hC : 0 ≤ C) (hV : 0 ≤ V)
+    (X Y : ℝ → G → ℝ) (r C V : ℝ) (hr : 0 ≤ r) (hC : 0 ≤ C)
     (hM : ∀ g h, |M g h| ≤ 1) (hX : Integrable (fun t => absMass (X t)))
     (hY : ∀ t, absMass (Y t) ≤ V)
     (hKs : ∀ t u, 2*r < |u-t| → K t u = 0) (hKb : ∀ t u, |K t u| ≤ C) :
     |curvatureKernelIntegral K M X Y| ≤ 4*r*C*V * ∫ t, absMass (X t) := by
   unfold curvatureKernelIntegral
   convert stripIntegralBound (fun t u => K t u * curvaturePairing M (X t) (Y u))
-    (fun t => absMass (X t)) r (C*V) hr (mul_nonneg hC hV)
-    (fun t => Finset.sum_nonneg fun _ _ => abs_nonneg _) hX
+    (fun t => absMass (X t)) r (C*V) hr hX
     (fun t u h => by rw [hKs t u h, zero_mul]) (fun t u => ?_) using 1
   · ring
   · rw [abs_mul]
@@ -94,14 +93,14 @@ def curvatureBetaPair (K : ℝ → ℝ → ℝ) (M : G → G → ℝ) (X Y : ℝ
   curvatureKernelIntegral (fun t u => K u t) (fun g h => M h g) X Y - curvatureKernelIntegral K M X Y
 
 theorem curvatureBetaPair_bound (K : ℝ → ℝ → ℝ) (M : G → G → ℝ) (X Y : ℝ → G → ℝ)
-    (r C V : ℝ) (hr : 0 ≤ r) (hC : 0 ≤ C) (hV : 0 ≤ V)
+    (r C V : ℝ) (hr : 0 ≤ r) (hC : 0 ≤ C)
     (hM : ∀ g h, |M g h| ≤ 1) (hX : Integrable (fun t => absMass (X t)))
     (hY : ∀ t, absMass (Y t) ≤ V)
     (hKs : ∀ t u, 2*r < |u-t| → K t u = 0) (hKb : ∀ t u, |K t u| ≤ C) :
     |curvatureBetaPair K M X Y| ≤ 8*r*C*V*(∫ t, absMass (X t)) := by
-  have h1 := curvatureKernelIntegral_bound K M X Y r C V hr hC hV hM hX hY hKs hKb
+  have h1 := curvatureKernelIntegral_bound K M X Y r C V hr hC hM hX hY hKs hKb
   have hs (t u : ℝ) (h : 2*r < |u-t|) : K u t = 0 := hKs u t (by simpa only [abs_sub_comm t u] using h)
-  have h2 := curvatureKernelIntegral_bound (fun t u => K u t) (fun g h => M h g) X Y r C V hr hC hV
+  have h2 := curvatureKernelIntegral_bound (fun t u => K u t) (fun g h => M h g) X Y r C V hr hC
     (fun g h => hM h g) hX hY hs (fun t u => hKb u t)
   exact ((show |curvatureBetaPair K M X Y| ≤ _ from by unfold curvatureBetaPair; simpa using abs_sub_le (curvatureKernelIntegral (fun t u => K u t) (fun g h => M h g) X Y) 0 (curvatureKernelIntegral K M X Y)).trans (add_le_add h2 h1)).trans_eq (by ring)
 
@@ -143,9 +142,6 @@ theorem curvatureWeightedKernel_strip (K : ℝ → ℝ → ℝ) (M : G → G →
     ∫ t, ∫ u, ∑ g, ∑ h, (curvatureWeightedKernel K M w t u g h)^2 ≤
       4*r*C^2*W^2*(b-a) := by
   let A := (Icc a b).indicator (fun _ => (1:ℝ))
-  have hA : ∀ t, 0 ≤ A t := by
-    intro t
-    by_cases ht : t ∈ Icc a b <;> simp [A,ht]
   have hAi : Integrable A := by
     unfold A
     rw [integrable_indicator_iff measurableSet_Icc]
@@ -167,7 +163,7 @@ theorem curvatureWeightedKernel_strip (K : ℝ → ℝ → ℝ) (M : G → G →
       simpa only [pow_two,mul_assoc] using mul_le_mul (mul_le_mul hKs' (hwm t) (hw0 t) (sq_nonneg C))
         (hwm u) (hw0 u) (by positivity)
     · simp [f,curvatureWeightedKernel,hKt t u ht,A,Set.indicator_of_notMem ht]
-  have h := stripIntegralBound f A r (C^2*W^2) hr (by positivity) hA hAi hs hb
+  have h := stripIntegralBound f A r (C^2*W^2) hr hAi hs hb
   rw [hAs] at h
   exact (le_abs_self _).trans (h.trans_eq (by ring))
 

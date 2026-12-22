@@ -37,6 +37,7 @@ set_option backward.isDefEq.respectTransparency true
 private theorem selfAdjoint_defect_mul_zero {R : Type*} [Ring R] [StarRing R]
     (u v : R) (h : star u=u) : (u-star u)*v=0 := by rw [h,sub_self,zero_mul]
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonZero_degenerate : (comparisonDiagCycle c hc 0).toKasparovCycle.Degenerate := by
   refine ⟨fun a => ?_,fun a => ?_,fun a => ?_,fun g a => ?_⟩
   · exact congrArg (fun T : (W).adjointable => T.val) (comparisonZero_comm c hc a)

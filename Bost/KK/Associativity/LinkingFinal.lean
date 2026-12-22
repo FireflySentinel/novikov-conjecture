@@ -62,6 +62,7 @@ local instance finalAssemHRealStar : StarModule ℝ (H).adjointable where
 local instance finalAssemMRealStar : StarModule ℝ (MF).adjointable where
   star_smul r a := by change star ((r:𝕜) • a)=(r:𝕜) • star a; rw [star_smul,RCLike.star_def,RCLike.conj_ofReal]
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem exists_from_weights (hc : IsSA c) (hd : IsSA d) (hb : IsSA b) (hv : IsSA v) (hw : IsSA w) (hf : IsSA f)
     (hXNC : Continuous fun g : G => I.E.translate g I.X)
     (hYNC : Continuous fun g : G => I.E.translate g I.Y)

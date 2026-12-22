@@ -49,7 +49,7 @@ local instance tensorProductMain_productDReal : NormedAlgebra ℝ D := NormedAlg
 variable (μ : Measure G) [IsHaarMeasure μ] [μ.InnerRegularCompactLTTop]
 
 include μ in
-omit [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem exists_normContinuous_product (hc : star c.operator=c.operator) (hd : star d.operator=d.operator)
     (hC : Continuous fun g : G => c.E.translate g c.operator) (hD : Continuous fun g : G => d.E.translate g d.operator) :
     ∃ F : D, star F=F ∧ Continuous (fun g : G => (E).translate g F) ∧

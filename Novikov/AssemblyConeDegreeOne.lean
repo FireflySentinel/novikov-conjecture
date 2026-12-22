@@ -511,6 +511,7 @@ theorem exists_coneTransport_normalized {ι : Type} [Fintype ι]
     exact e.trans (congrFun (congrFun (congrArg HermitianFormData.projection
       (circleConstant_eval (loopForm D a) 1)) i) j)
 
+omit [CompleteSpace D] in
 theorem coneCofiber_data_lift
     (a : HermitianForm (Unitization ℂ (nonUnitalKernel (coneEnd D))))
     (T : CircleFormTransport (loopForm D a.data))
@@ -632,6 +633,7 @@ theorem coneCofiber_data_lift
       rw [hy]
       exact classw.symm)
 
+omit [CompleteSpace D] in
 theorem coneCofiber_form_lift
     (a : HermitianForm (Unitization ℂ (nonUnitalKernel (coneEnd D))))
     (T : CircleFormTransport (loopForm D a.data))

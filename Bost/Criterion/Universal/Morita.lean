@@ -218,7 +218,7 @@ theorem morita_right_inverse : cls (moritaCycle D) ≫ ofHom (D.corner) = 𝟙 (
 theorem morita_left_inverse : ofHom D.corner ≫ cls (moritaCycle D) = 𝟙 X := by
   let d := moritaCycle D
   have hd : star d.operator=d.operator := star_zero _
-  obtain ⟨z,hz,he⟩ := exists_isKasparovProduct_homCycle (compact_isCStar E) X.admissible.2.1
+  obtain ⟨z,hz,he⟩ := exists_isKasparovProduct_homCycle (compact_isCStar E)
     X.admissible.2.1 D.corner.toHom D.corner.norm_le D.corner.equivariant d hd
   have hc : ofHom D.corner = cls (homCycle (compact_isCStar E) D.corner.toHom D.corner.norm_le D.corner.equivariant) :=
     ofHom_eq_of_isHomomorphismCycle D.corner _ (isHomomorphismCycle_homCycle _ _ _ _)

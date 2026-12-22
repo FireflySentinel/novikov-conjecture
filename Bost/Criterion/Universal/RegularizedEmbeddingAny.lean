@@ -30,7 +30,7 @@ def regularAny (G : Type v) [Group G] [TopologicalSpace G] [IsTopologicalGroup G
     complete := V.complete
     separable := V.separable
     U := V.U.comp (Shrink.mulEquiv (α:=G)).symm.toMonoidHom
-    isUnitary := fun g => V.isUnitary _
+    isUnitary := fun _ => V.isUnitary _
     continuous := fun x => (V.continuous x).comp (Shrink.homeomorph G).continuous
     unit := V.unit
     norm_unit := V.norm_unit }
@@ -57,6 +57,7 @@ local instance regularizedAnyShrinkCStar : Fact (IsCStar 𝕜 (shrinkObj X).alg.
 local notation "V" => regularAny (𝕜:=𝕜) G
 local notation "W" => regularHilbert (𝕜:=𝕜) (smallGroupCompact G)
 
+omit [E.StronglyContinuous] in
 theorem regularAny_action (g : G) (x : (HilbertTensor.equivariant (V) E).hilbert.V) :
     (HilbertTensor.equivariant (V) E).act g x =
       (HilbertTensor.equivariant (W) (shrinkEquivariant E)).act (q' g) x := by

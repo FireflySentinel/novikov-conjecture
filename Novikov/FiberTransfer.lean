@@ -45,40 +45,40 @@ def lift (g : C(B', B)) : C(PlaneDisk (P.comp g), PlaneDisk P) :=
 
 end PlaneDisk
 
-def radial {q k : ℕ} (M : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin q))
+def frameRadial {q k : ℕ} (M : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin q))
     (c : EuclideanSpace ℝ (Fin k)) : EuclideanSpace ℝ (Fin q) :=
   (‖c‖ / ‖M c‖) • M c
 
-theorem norm_radial {q k : ℕ} {M : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin q)}
-    (hM : Injective M) (c : EuclideanSpace ℝ (Fin k)) : ‖radial M c‖ = ‖c‖ := by
+theorem norm_frameRadial {q k : ℕ} {M : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin q)}
+    (hM : Injective M) (c : EuclideanSpace ℝ (Fin k)) : ‖frameRadial M c‖ = ‖c‖ := by
   by_cases h : c = 0
-  · simp [radial,h]
+  · simp [frameRadial,h]
   have h' : ‖M c‖ ≠ 0 := norm_ne_zero_iff.mpr fun e => h (hM (e.trans (map_zero M).symm))
-  rw [radial,norm_smul,Real.norm_of_nonneg (by positivity),div_mul_cancel₀ _ h']
+  rw [frameRadial,norm_smul,Real.norm_of_nonneg (by positivity),div_mul_cancel₀ _ h']
 
-theorem radial_radial {q k : ℕ} {M : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin q)}
+theorem frameRadial_frameRadial {q k : ℕ} {M : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin q)}
     {N : EuclideanSpace ℝ (Fin q) →L[ℝ] EuclideanSpace ℝ (Fin k)} (hM : Injective M)
-    (c : EuclideanSpace ℝ (Fin k)) (h : N (M c) = c) : radial N (radial M c) = c := by
+    (c : EuclideanSpace ℝ (Fin k)) (h : N (M c) = c) : frameRadial N (frameRadial M c) = c := by
   by_cases hc : c = 0
-  · simp [radial,hc]
+  · simp [frameRadial,hc]
   have h' : ‖M c‖ ≠ 0 := norm_ne_zero_iff.mpr fun e => hc (hM (e.trans (map_zero M).symm))
   have hc' : ‖c‖ ≠ 0 := norm_ne_zero_iff.mpr hc
   have ha : 0 < ‖c‖ / ‖M c‖ := by positivity
-  have hn : N (radial M c) = (‖c‖ / ‖M c‖) • c := by rw [radial,map_smul,h]
-  change (‖radial M c‖ / ‖N (radial M c)‖) • N (radial M c) = c
-  rw [norm_radial hM,hn,norm_smul,Real.norm_of_nonneg ha.le,smul_smul,
+  have hn : N (frameRadial M c) = (‖c‖ / ‖M c‖) • c := by rw [frameRadial,map_smul,h]
+  change (‖frameRadial M c‖ / ‖N (frameRadial M c)‖) • N (frameRadial M c) = c
+  rw [norm_frameRadial hM,hn,norm_smul,Real.norm_of_nonneg ha.le,smul_smul,
     show ‖c‖ / (‖c‖ / ‖M c‖ * ‖c‖) * (‖c‖ / ‖M c‖) = 1 by field_simp,one_smul]
 
-theorem continuous_radial {X : Type*} [TopologicalSpace X] {q k : ℕ}
+theorem continuous_frameRadial {X : Type*} [TopologicalSpace X] {q k : ℕ}
     (M : X → EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin q)) (hM : Continuous M)
     (hi : ∀ x, Injective (M x)) (c : X → EuclideanSpace ℝ (Fin k)) (hc : Continuous c) :
-    Continuous fun x => radial (M x) (c x) := by
+    Continuous fun x => frameRadial (M x) (c x) := by
   refine continuous_iff_continuousAt.mpr fun x => ?_
   by_cases h : c x = 0
-  · have h0 : radial (M x) (c x) = 0 := by simp [radial,h]
-    change Filter.Tendsto (fun x => radial (M x) (c x)) (nhds x) (nhds (radial (M x) (c x)))
+  · have h0 : frameRadial (M x) (c x) = 0 := by simp [frameRadial,h]
+    change Filter.Tendsto (fun x => frameRadial (M x) (c x)) (nhds x) (nhds (frameRadial (M x) (c x)))
     rw [h0]
-    refine squeeze_zero_norm (a := fun y => ‖c y‖) (fun y => (norm_radial (hi y) _).le) ?_
+    refine squeeze_zero_norm (a := fun y => ‖c y‖) (fun y => (norm_frameRadial (hi y) _).le) ?_
     have ht := (hc.norm.tendsto x)
     rwa [h,norm_zero] at ht
   have hMc : Continuous fun x => M x (c x) := hM.clm_apply hc
@@ -259,13 +259,13 @@ def trivialization {n : ℕ} (τ : C(Simplex n, OrientedPlane q k)) (hk : 0 < k)
 variable {τ} (T : Trivialization τ)
 
 def Trivialization.map : C(B × UnitDisk k, PlaneDisk τ) where
-  toFun p := ⟨(p.1,radial (T.frame p.1) p.2.1),by
+  toFun p := ⟨(p.1,frameRadial (T.frame p.1) p.2.1),by
     change (τ p.1).projection ((‖p.2.1‖ / ‖T.frame p.1 p.2.1‖) • T.frame p.1 p.2.1) =
       (‖p.2.1‖ / ‖T.frame p.1 p.2.1‖) • T.frame p.1 p.2.1
-    rw [map_smul,T.mem],(norm_radial (T.injective _) _).trans_lt p.2.2⟩
+    rw [map_smul,T.mem],(norm_frameRadial (T.injective _) _).trans_lt p.2.2⟩
   continuous_toFun := by
     refine Continuous.subtype_mk (continuous_fst.prodMk ?_) _
-    exact continuous_radial (fun p : B × UnitDisk k => T.frame p.1)
+    exact continuous_frameRadial (fun p : B × UnitDisk k => T.frame p.1)
       (T.frame.continuous.comp continuous_fst) (fun p => T.injective p.1) (fun p => p.2.1)
       (continuous_subtype_val.comp continuous_snd)
 
@@ -309,10 +309,10 @@ theorem Trivialization.injective_inverse (s : B) {v : EuclideanSpace ℝ (Fin q)
 
 def Trivialization.homeomorph : B × UnitDisk k ≃ₜ PlaneDisk τ where
   toFun := T.map
-  invFun p := (p.1.1,⟨radial (T.inverse p.1.1) p.1.2,by
+  invFun p := (p.1.1,⟨frameRadial (T.inverse p.1.1) p.1.2,by
     obtain ⟨c,hc⟩ := T.exists_frame p.1.1 p.2.1
-    have h : radial (T.inverse p.1.1) p.1.2 = (‖p.1.2‖ / ‖c‖) • c := by
-      rw [radial,← hc,T.inverse_frame]
+    have h : frameRadial (T.inverse p.1.1) p.1.2 = (‖p.1.2‖ / ‖c‖) • c := by
+      rw [frameRadial,← hc,T.inverse_frame]
     rw [h]
     by_cases h0 : c = 0
     · simp [h0]
@@ -320,20 +320,20 @@ def Trivialization.homeomorph : B × UnitDisk k ≃ₜ PlaneDisk τ where
     exact p.2.2⟩)
   left_inv p := by
     refine Prod.ext rfl (Subtype.ext ?_)
-    exact radial_radial (T.injective _) _ (T.inverse_frame _ _)
+    exact frameRadial_frameRadial (T.injective _) _ (T.inverse_frame _ _)
   right_inv p := by
     refine Subtype.ext (Prod.ext rfl ?_)
-    change radial (T.frame p.1.1) (radial (T.inverse p.1.1) p.1.2) = p.1.2
+    change frameRadial (T.frame p.1.1) (frameRadial (T.inverse p.1.1) p.1.2) = p.1.2
     obtain ⟨c,hc⟩ := T.exists_frame p.1.1 p.2.1
     rw [← hc]
     by_cases h0 : c = 0
-    · simp [radial,h0]
+    · simp [frameRadial,h0]
     have hc0 : ‖c‖ ≠ 0 := norm_ne_zero_iff.mpr h0
     have hM : ‖T.frame p.1.1 c‖ ≠ 0 := norm_ne_zero_iff.mpr fun e =>
       h0 (T.injective _ (e.trans (map_zero _).symm))
-    have h : radial (T.inverse p.1.1) (T.frame p.1.1 c) = (‖T.frame p.1.1 c‖ / ‖c‖) • c := by
-      rw [radial,T.inverse_frame]
-    rw [h,radial,map_smul,norm_smul,norm_smul,Real.norm_of_nonneg (by positivity),smul_smul]
+    have h : frameRadial (T.inverse p.1.1) (T.frame p.1.1 c) = (‖T.frame p.1.1 c‖ / ‖c‖) • c := by
+      rw [frameRadial,T.inverse_frame]
+    rw [h,frameRadial,map_smul,norm_smul,norm_smul,Real.norm_of_nonneg (by positivity),smul_smul]
     rw [show ‖T.frame p.1.1 c‖ / ‖c‖ * ‖c‖ /
       (‖T.frame p.1.1 c‖ / ‖c‖ * ‖T.frame p.1.1 c‖) * (‖T.frame p.1.1 c‖ / ‖c‖) = 1 by
         field_simp,one_smul]
@@ -344,19 +344,19 @@ def Trivialization.homeomorph : B × UnitDisk k ≃ₜ PlaneDisk τ where
       T.continuous_inverse.comp (continuous_fst.comp continuous_subtype_val)
     refine continuous_iff_continuousAt.mpr fun p => ?_
     have hv : Continuous fun p : PlaneDisk τ => p.1.2 := continuous_snd.comp continuous_subtype_val
-    have hb (r : PlaneDisk τ) : ‖radial (T.inverse r.1.1) r.1.2‖ ≤ ‖r.1.2‖ := by
+    have hb (r : PlaneDisk τ) : ‖frameRadial (T.inverse r.1.1) r.1.2‖ ≤ ‖r.1.2‖ := by
       obtain ⟨c,hc⟩ := T.exists_frame r.1.1 r.2.1
-      have h : radial (T.inverse r.1.1) r.1.2 = (‖r.1.2‖ / ‖c‖) • c := by
-        rw [radial,← hc,T.inverse_frame]
+      have h : frameRadial (T.inverse r.1.1) r.1.2 = (‖r.1.2‖ / ‖c‖) • c := by
+        rw [frameRadial,← hc,T.inverse_frame]
       rw [h]
       by_cases h0 : c = 0
       · simp [h0]
       rw [norm_smul,Real.norm_of_nonneg (by positivity),
         div_mul_cancel₀ _ (norm_ne_zero_iff.mpr h0)]
     by_cases h0 : p.1.2 = 0
-    · have e : radial (T.inverse p.1.1) p.1.2 = 0 := by simp [radial,h0]
-      change Filter.Tendsto (fun r : PlaneDisk τ => radial (T.inverse r.1.1) r.1.2) (nhds p)
-        (nhds (radial (T.inverse p.1.1) p.1.2))
+    · have e : frameRadial (T.inverse p.1.1) p.1.2 = 0 := by simp [frameRadial,h0]
+      change Filter.Tendsto (fun r : PlaneDisk τ => frameRadial (T.inverse r.1.1) r.1.2) (nhds p)
+        (nhds (frameRadial (T.inverse p.1.1) p.1.2))
       rw [e]
       refine squeeze_zero_norm hb ?_
       have ht := hv.norm.tendsto p
@@ -368,8 +368,8 @@ def Trivialization.homeomorph : B × UnitDisk k ≃ₜ PlaneDisk τ where
 
 theorem Trivialization.map_mem_punctured (p : B × UnitDisk k) :
     T.map p ∈ punctured τ ↔ p.2.1 ≠ 0 := by
-  change radial (T.frame p.1) p.2.1 ≠ 0 ↔ p.2.1 ≠ 0
-  rw [ne_eq,ne_eq,← norm_eq_zero,norm_radial (T.injective _),norm_eq_zero]
+  change frameRadial (T.frame p.1) p.2.1 ≠ 0 ↔ p.2.1 ≠ 0
+  rw [ne_eq,ne_eq,← norm_eq_zero,norm_frameRadial (T.injective _),norm_eq_zero]
 
 end PlaneDisk
 
@@ -442,17 +442,17 @@ def frames (τ : C(Simplex n, OrientedPlane q k)) :
 
 def frameDisk (τ : C(Simplex n, OrientedPlane q k)) :
     C(frames τ × UnitDisk.punctured k, punctured τ) where
-  toFun p := ⟨⟨(p.1.1.1,radial p.1.1.2 p.2.1.1),by
+  toFun p := ⟨⟨(p.1.1.1,frameRadial p.1.1.2 p.2.1.1),by
       change (τ p.1.1.1).projection ((‖p.2.1.1‖ / ‖p.1.1.2 p.2.1.1‖) • p.1.1.2 p.2.1.1) =
         (‖p.2.1.1‖ / ‖p.1.1.2 p.2.1.1‖) • p.1.1.2 p.2.1.1
-      rw [map_smul,p.1.2.2],(norm_radial p.1.2.1 _).trans_lt p.2.1.2⟩,by
-      change radial p.1.1.2 p.2.1.1 ≠ 0
-      rw [ne_eq,← norm_eq_zero,norm_radial p.1.2.1,norm_eq_zero]
+      rw [map_smul,p.1.2.2],(norm_frameRadial p.1.2.1 _).trans_lt p.2.1.2⟩,by
+      change frameRadial p.1.1.2 p.2.1.1 ≠ 0
+      rw [ne_eq,← norm_eq_zero,norm_frameRadial p.1.2.1,norm_eq_zero]
       exact p.2.2⟩
   continuous_toFun := by
     refine Continuous.subtype_mk (Continuous.subtype_mk (Continuous.prodMk ?_ ?_) _) _
     · exact continuous_fst.comp (continuous_subtype_val.comp continuous_fst)
-    · exact continuous_radial (fun p : frames τ × UnitDisk.punctured k => p.1.1.2)
+    · exact continuous_frameRadial (fun p : frames τ × UnitDisk.punctured k => p.1.1.2)
         (continuous_snd.comp (continuous_subtype_val.comp continuous_fst)) (fun p => p.1.2.1)
         (fun p => p.2.1.1)
         (continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd))

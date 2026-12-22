@@ -146,7 +146,7 @@ theorem regular_noDifferential_fixedCoefficient_bound (R : RegularPathConnection
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
-local instance : NormedAlgebra ℝ A := NormedAlgebra.restrictScalars ℝ ℂ A
+local instance instRealPathNoDifferentialConvergence : NormedAlgebra ℝ A := NormedAlgebra.restrictScalars ℝ ℂ A
 
 theorem regular_noDifferential_series_absoluteSummable (R : RegularPathConnection G) (τ : Set.Icc (0:ℝ) 1)
     (α : Bost.IsometricAction ℂ G A) (p : Bost.CrossedProduct α) (x y : ChartTestValue G) (h : G)
@@ -168,7 +168,7 @@ theorem regular_noDifferential_series_integrable (R : RegularPathConnection G) (
   simp_rw [wordKernel_eq (R.connection τ) α p x y h m q]
   obtain ⟨hsyntax,hcont,hsupp,_⟩ := hword m q hq
   exact evaluateIntegratedWord_integrable (R.connection τ) α p q x y h T _
-    (fixedCoefficientMajorant_nonneg _ (by linarith) _ _ _) (fun u hu g=>hb τ m q hsyntax (hd m q hq) u hu g) hcont.continuousOn hsupp
+    (fun u hu g=>hb τ m q hsyntax (hd m q hq) u hu g) hcont.continuousOn hsupp
 
 theorem regular_noDifferential_series_summable (R : RegularPathConnection G) (τ : Set.Icc (0:ℝ) 1)
     (α : Bost.IsometricAction ℂ G A) (p : Bost.CrossedProduct α) (x y : ChartTestValue G) (h : G)

@@ -88,10 +88,12 @@ variable {𝕜 : Type} [RCLike 𝕜] {A : Type u} [NonUnitalNormedRing A]
 noncomputable def cubeCurry (n : ℕ) (f : Susp (n+1) A) : Susp 1 (Susp n A) :=
   Classical.choose (suspendOne_surjective (𝕜 := 𝕜) (A := Susp n A) (cubeCurrying (𝕜 := 𝕜) n f))
 
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
 theorem cubeCurry_spec (n : ℕ) (f : Susp (n+1) A) :
     suspendOne (𝕜 := 𝕜) (cubeCurry (𝕜 := 𝕜) n f) = cubeCurrying (𝕜 := 𝕜) n f :=
   Classical.choose_spec (suspendOne_surjective (𝕜 := 𝕜) (A := Susp n A) (cubeCurrying (𝕜 := 𝕜) n f))
 
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
 theorem cubeCurry_apply (n : ℕ) (f : Susp (n+1) A) (t : openCube 1) (s : openCube n) :
     cubeCurry (𝕜 := 𝕜) n f t s =
       f ⟨Fin.cons (α := fun _ => I) (t.val 0) s.val,
@@ -114,6 +116,7 @@ theorem cubeCurry_apply (n : ℕ) (f : Susp (n+1) A) (t : openCube 1) (s : openC
   rw [extendZeroC0_apply_of_mem _ _ _ s.property, extendZeroC0_apply_of_mem _ _ _ hq] at hs
   exact hs
 
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
 theorem cubeCurry_bijective (n : ℕ) : Function.Bijective (cubeCurry (𝕜 := 𝕜) (A := A) n) := by
   constructor
   · intro f g h

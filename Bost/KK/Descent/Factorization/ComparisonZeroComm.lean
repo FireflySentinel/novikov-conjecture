@@ -32,6 +32,7 @@ local instance comparisonZeroCommCStar : Fact (IsCStar ùïú Y.alg.carrier) := ‚ü
 
 set_option backward.isDefEq.respectTransparency true
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonZero_comm (a : X.alg.carrier) :
     comparisonOp c*comparisonAdjRep c hc ((cycleDiag c hc 0).toHom a) =
       comparisonAdjRep c hc ((cycleDiag c hc 0).toHom a)*comparisonOp c := by

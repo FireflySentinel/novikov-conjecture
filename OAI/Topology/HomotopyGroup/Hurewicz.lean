@@ -488,6 +488,23 @@ lemma vanishes_one : Vanishes x 1 := by
 
 end LowDegree
 
+variable (x : X) (k : ∀ i, Subsingleton (Homology ℤ X (i+1)))
+include k
+lemma vanishing_of_acyclic : ∀ i, Vanishes x i := by
+ intro n; induction n using Nat.strong_induction_on with | h n ih=>
+   cases n with
+   | zero=> exact LowDegree.vanishes_zero
+   | succ n=>
+     cases n with
+     | zero=> exact LowDegree.vanishes_one
+     | succ n=>
+       have t : Nonempty (SimplexHomotopies x (fun i => i ≤ (n+1)) (n+3)) := SimplexHomotopies.exists_of_vanishes (fun i _ k => ih _ (by omega)) (fun i _ k => by exact Nat.le_trans (Nat.le_succ i) k); exact SimplexHomotopies.vanishes_of_homology t.some le_rfl (by omega) (by exact le_rfl) (k _)
+
+lemma contractions_of_acyclic (n : ℕ) : Nonempty (SimplexHomotopies x (fun _ => True) n) :=
+  SimplexHomotopies.exists_of_vanishes (fun i _t _ => vanishing_of_acyclic x k i)
+    (fun _ _ _ => trivial)
+
+
 end
 
 end OAI.Topology.HomotopyGroup.Hurewicz

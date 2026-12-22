@@ -27,6 +27,7 @@ local instance cycleFactorKernelGradeCStar : Fact (IsCStar 𝕜 Y.alg.carrier) :
 
 set_option backward.isDefEq.respectTransparency false
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonKernel_grade_eq (x : (W).V) :
     (comparisonKernelSum c hc s).grading.val x=(comparisonKernelZero c hc s).grading.val x := by
   change (diagAdj (M) (sumModule (M) (M)) (1,diagAdj (M) (M) (-1,-1))).val x=

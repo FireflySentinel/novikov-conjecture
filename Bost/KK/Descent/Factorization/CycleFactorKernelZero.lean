@@ -43,6 +43,7 @@ theorem comparisonKernelZero_class :
     cls (comparisonKernelCycle c hc)=cls (comparisonKernelZero c hc s) :=
   zeroCompactCycle_class (comparisonKernelCycle c hc) (comparisonKernel_rep_compact c hc s)
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonKernelZero_op : (comparisonKernelZero c hc s).operator=0 :=
   zeroCompactCycle_op (comparisonKernelCycle c hc) (comparisonKernel_rep_compact c hc s)
 

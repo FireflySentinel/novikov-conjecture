@@ -27,6 +27,7 @@ local instance cycleFactorKernelRepresentationCStar : Fact (IsCStar 𝕜 Y.alg.c
 
 set_option backward.isDefEq.respectTransparency false
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonKernel_rep_eq (a : (J).alg.carrier) (x : (W).V) :
     (comparisonKernelSum c hc s).representation a x=(comparisonKernelZero c hc s).representation a x := by
   change (diagAdj (M) (sumModule (M) (M)) (a.val.val.val.2,diagAdj (M) (M) (0,0))).val x=

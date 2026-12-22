@@ -51,6 +51,7 @@ local notation "DC" => HilbertModule.adjointable (MC)
 local notation "J" => HilbertModule.compactClosedStarIdeal (MC)
 local notation "q" => realCalkinHom I.E
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem candidate_equivariance (m u : (H).adjointable) (F : (MF).adjointable)
     (hEq : ∀ g, (I.E.translate g m-m).val ∈ (H).compactOperators ∧
       (I.E.translate g u-u).val ∈ (H).compactOperators)

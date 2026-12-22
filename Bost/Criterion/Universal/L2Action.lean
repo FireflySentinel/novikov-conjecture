@@ -47,6 +47,7 @@ local notation "V" => Lp (HilbertModule.V E.hilbert) 2 μ
 def shift (g : G) : V →ₗᵢ[𝕜] V :=
   Lp.compMeasurePreservingₗᵢ 𝕜 (fun t => g⁻¹*t) (measurePreserving_mul_left μ g⁻¹)
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [SecondCountableTopology G] [T2Space G] in
 theorem shift_ae (g : G) (x : V) :
     (shift E μ g x : G → (M).V) =ᵐ[μ] fun t => x (g⁻¹*t) :=
   Lp.coeFn_compMeasurePreserving _ _
@@ -54,16 +55,19 @@ theorem shift_ae (g : G) (x : V) :
 def actionRaw (g : G) : V →L[𝕜] V :=
   ((E.act g).toLinearIsometry.toContinuousLinearMap.compLpL 2 μ).comp (shift E μ g).toContinuousLinearMap
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [SecondCountableTopology G] [T2Space G] in
 theorem actionRaw_ae (g : G) (x : V) :
     (actionRaw E μ g x : G → (M).V) =ᵐ[μ] fun t => E.act g (x (g⁻¹*t)) := by
   exact ((E.act g).toLinearIsometry.toContinuousLinearMap.coeFn_compLpL (shift E μ g x)).trans
     ((shift_ae E μ g x).mono fun t ht => congrArg (E.act g) ht)
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [SecondCountableTopology G] [T2Space G] in
 theorem actionRaw_one (x : V) : actionRaw E μ 1 x=x := by
   apply Lp.ext
   filter_upwards [actionRaw_ae E μ 1 x] with t ht
   rw [ht,inv_one,one_mul,E.act_one]
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [SecondCountableTopology G] [T2Space G] in
 theorem actionRaw_mul (g k : G) (x : V) : actionRaw E μ (g*k) x=actionRaw E μ g (actionRaw E μ k x) := by
   apply Lp.ext
   filter_upwards [actionRaw_ae E μ (g*k) x,actionRaw_ae E μ g (actionRaw E μ k x),
@@ -71,6 +75,7 @@ theorem actionRaw_mul (g k : G) (x : V) : actionRaw E μ (g*k) x=actionRaw E μ 
     with t h₁ h₂ h₃
   rw [h₁,h₂,h₃,mul_inv_rev,mul_assoc,E.act_mul]
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [SecondCountableTopology G] [T2Space G] in
 theorem actionRaw_right (g : G) (x : V) (b : B) :
     actionRaw E μ g (right (M) μ b x)=right (M) μ (β g b) (actionRaw E μ g x) := by
   apply Lp.ext
@@ -88,6 +93,7 @@ def coeffCLM (g : G) : B →L[𝕜] B :=
      map_smul' := β.map_smul g } : B →ₗ[𝕜] B).mkContinuous 1
        fun b => (β.norm_apply g b).le.trans_eq (one_mul _).symm
 
+omit [SecondCountableTopology G] [T2Space G] in
 theorem actionRaw_pair (g : G) (x y : V) :
     (P).pair (actionRaw E μ g x) (actionRaw E μ g y)=β g ((P).pair x y) := by
   let L := coeffCLM (β:=β) g
@@ -110,22 +116,26 @@ def actionCLM (g : G) : (P).toModule.V →L[𝕜] (P).toModule.V :=
       change ‖(P).pair (actionRaw E μ g x) (actionRaw E μ g x)‖ ≤ _
       rw [actionRaw_pair,β.norm_apply,one_pow,one_mul])
 
+omit [SecondCountableTopology G] [T2Space G] in
 theorem actionCLM_embed (g : G) (x : V) :
     actionCLM E μ g ((P).embed x)=(P).embed (actionRaw E μ g x) :=
   (P).extend_embed P (actionRaw E μ g).toLinearMap 1 zero_le_one _ x
 
+omit [SecondCountableTopology G] [T2Space G] in
 theorem actionCLM_one : actionCLM E μ 1=1 := by
   apply (P).ext_embed
   intro x
   rw [actionCLM_embed,actionRaw_one]
   rfl
 
+omit [SecondCountableTopology G] [T2Space G] in
 theorem actionCLM_mul (g k : G) : actionCLM E μ (g*k)=actionCLM E μ g*actionCLM E μ k := by
   apply (P).ext_embed
   intro x
   change actionCLM E μ (g*k) ((P).embed x)=actionCLM E μ g (actionCLM E μ k ((P).embed x))
   rw [actionCLM_embed,actionCLM_embed,actionCLM_embed,actionRaw_mul]
 
+omit [SecondCountableTopology G] [T2Space G] in
 theorem actionCLM_right (g : G) (x : (P).toModule.V) (b : B) :
     actionCLM E μ g ((P).toModule.right b x)=(P).toModule.right (β g b) (actionCLM E μ g x) := by
   refine isClosed_property (P).denseRange_embed
@@ -136,6 +146,7 @@ theorem actionCLM_right (g : G) (x : (P).toModule.V) (b : B) :
   rw [(P).right_embed,actionCLM_embed,actionCLM_embed,(P).right_embed]
   exact congrArg ((P).embed) (actionRaw_right E μ g z b)
 
+omit [SecondCountableTopology G] [T2Space G] in
 theorem actionCLM_inner (g : G) (x y : (P).toModule.V) :
     (P).toModule.inner (actionCLM E μ g x) (actionCLM E μ g y)=β g ((P).toModule.inner x y) := by
   refine isClosed_property ((P).denseRange_embed.prodMap (P).denseRange_embed)
@@ -147,6 +158,7 @@ theorem actionCLM_inner (g : G) (x y : (P).toModule.V) :
   rw [actionCLM_embed,actionCLM_embed,(P).inner_embed,(P).inner_embed]
   exact actionRaw_pair E μ g z.1 z.2
 
+omit [SecondCountableTopology G] [T2Space G] in
 theorem actionCLM_norm (g : G) (x : (P).toModule.V) : ‖actionCLM E μ g x‖=‖x‖ := by
   have h := congrArg norm (actionCLM_inner E μ g x x)
   rw [(P).toModule.inner_norm,β.norm_apply,(P).toModule.inner_norm] at h
@@ -171,6 +183,7 @@ abbrev equiv : EquivariantHilbertModule β where
   act_right := actionCLM_right E μ
   act_inner := actionCLM_inner E μ
 
+omit [TopologicalSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [μ.IsMulLeftInvariant] in
 theorem embed_norm_le (x : (P).X) : ‖(P).embed x‖ ≤ ‖x‖ := by
   let v : Lp ℝ 2 μ := (Lp.memLp x).norm.toLp _
   have hv : ‖v‖=‖x‖ := by
@@ -186,16 +199,19 @@ theorem embed_norm_le (x : (P).X) : ‖(P).embed x‖ ≤ ‖x‖ := by
   change ‖∫ t, (M).inner (x t) (x t) ∂μ‖ ≤ ∫ t, ‖x t‖^2 ∂μ
   exact (norm_integral_le_integral_norm _).trans_eq (integral_congr_ae (Eventually.of_forall fun t => (M).inner_norm (x t)))
 
+omit [TopologicalSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [μ.IsMulLeftInvariant] in
 theorem continuous_embed_raw : Continuous ((P).embed) :=
   (LinearMap.mkContinuous (P).embed 1 (fun x => (embed_norm_le E μ x).trans_eq (one_mul _).symm)).continuous
 
 def pointwiseCoeff (g : G) : V →L[𝕜] V :=
   (E.act g).toLinearIsometry.toContinuousLinearMap.compLpL 2 μ
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [μ.IsMulLeftInvariant] in
 theorem pointwiseCoeff_ae (g : G) (x : V) :
     (pointwiseCoeff E μ g x : G → (M).V) =ᵐ[μ] fun t => E.act g (x t) :=
   (E.act g).toLinearIsometry.toContinuousLinearMap.coeFn_compLpL x
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [μ.IsMulLeftInvariant] in
 theorem pointwiseCoeff_isometry (g : G) : Isometry (pointwiseCoeff E μ g) := by
   apply AddMonoidHomClass.isometry_of_norm
   intro x
@@ -205,6 +221,7 @@ theorem pointwiseCoeff_isometry (g : G) : Isometry (pointwiseCoeff E μ g) := by
   exact le_antisymm (Lp.norm_le_norm_of_ae_le (h.mono fun _ h=>h.le))
     (Lp.norm_le_norm_of_ae_le (h.mono fun _ h=>h.ge))
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [μ.IsMulLeftInvariant] in
 theorem pointwiseCoeff_indicator (g : G) (T : Set G) (hT : MeasurableSet T) (hf : μ T ≠ ∞) (a : (M).V) :
     pointwiseCoeff E μ g (indicatorConstLp 2 hT hf a)=indicatorConstLp 2 hT hf (E.act g a) := by
   apply Lp.ext
@@ -214,6 +231,7 @@ theorem pointwiseCoeff_indicator (g : G) (T : Set G) (hT : MeasurableSet T) (hf 
   rw [h₁,h₂,h₃]
   by_cases ht : t∈T <;> simp [ht]
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [μ.IsMulLeftInvariant] in
 theorem continuous_indicator_value (T : Set G) (hT : MeasurableSet T) (hf : μ T ≠ ∞) :
     Continuous (fun a : (M).V => indicatorConstLp 2 hT hf a) := by
   let K : ℝ≥0 := ⟨μ.real T ^ (1/((2:ℝ≥0∞).toReal)),Real.rpow_nonneg ENNReal.toReal_nonneg _⟩
@@ -223,6 +241,7 @@ theorem continuous_indicator_value (T : Set G) (hT : MeasurableSet T) (hf : μ T
   rw [dist_eq_norm,dist_eq_norm,indicatorConstLp_sub,norm_indicatorConstLp (by norm_num : (2:ℝ≥0∞)≠0) ENNReal.ofNat_ne_top]
   exact (mul_comm _ _).le
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [μ.IsMulLeftInvariant] in
 theorem dense_indicator_span :
     Dense (Submodule.span 𝕜 {x : V | ∃ (T : Set G) (hT : MeasurableSet T) (hf : μ T ≠ ∞) (a : (M).V),
       indicatorConstLp 2 hT hf a=x} : Set V) := by
@@ -240,11 +259,13 @@ theorem dense_indicator_span :
 
 variable [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [SecondCountableTopology G] [T2Space G] in
 theorem continuous_shift (x : V) : Continuous fun g : G => shift E μ g x := by
   let F : C(G, C(G, G)) := (⟨fun z : G × G => z.1⁻¹ * z.2, continuous_fst.inv.mul continuous_snd⟩ : C(G × G, G)).curry
   exact continuous_const.compMeasurePreservingLp F.continuous
     (fun g => measurePreserving_mul_left μ g⁻¹) (by norm_num : (2:ℝ≥0∞) ≠ ∞)
 
+omit [IsLocallyFiniteMeasure μ] [μ.InnerRegularCompactLTTop] [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [μ.IsMulLeftInvariant] in
 theorem continuous_pointwiseCoeff [E.StronglyContinuous] (x : V) :
     Continuous fun g => pointwiseCoeff E μ g x := by
   apply Universal.continuous_orbits_of_dense_span (pointwiseCoeff E μ) (pointwiseCoeff_isometry E μ)
@@ -253,12 +274,14 @@ theorem continuous_pointwiseCoeff [E.StronglyContinuous] (x : V) :
   exact ((continuous_indicator_value E μ T hT hf).comp (EquivariantHilbertModule.StronglyContinuous.continuous_orbit (E:=E) a)).congr
     (fun g => (pointwiseCoeff_indicator E μ g T hT hf a).symm)
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [SecondCountableTopology G] [T2Space G] in
 theorem continuous_actionRaw [E.StronglyContinuous] (x : V) : Continuous fun g => actionRaw E μ g x := by
   have h : Continuous fun z : G × V => pointwiseCoeff E μ z.1 z.2 :=
     continuous_prod_of_continuous_lipschitzWith' _ 1 (fun g => (pointwiseCoeff_isometry E μ g).lipschitzWith)
       (continuous_pointwiseCoeff E μ)
   exact h.comp (continuous_id.prodMk (continuous_shift E μ x))
 
+omit [SecondCountableTopology G] [T2Space G] in
 theorem continuous_actionCLM [E.StronglyContinuous] (x : (P).toModule.V) :
     Continuous fun g => actionCLM E μ g x := by
   exact continuous_isometric_orbit_of_dense ((P).embed) (continuous_embed_raw E μ)

@@ -277,25 +277,24 @@ theorem supportedConstantRelativePair_u (e L : Matrix d d CK) (he : e*e=e) (hLL 
     (supportedConstantRelativePair e L he hLL heL hJJ x).u=supportedLoop e he (constantLoop x.u) 1 := rfl
 
 omit [NormedAlgebra ℝ A] [CompleteSpace A] [StarModule ℝ A] [SMulCommClass ℝ ℂ A] in
-theorem supportedClutch_is_supportedRelativePair (e L : Matrix d d CK) (he : e*e=e) (hL : Lᴴ=L)
+theorem supportedClutch_is_supportedRelativePair (e L : Matrix d d CK) (he : e*e=e)
     (hLL : L*L=1) (heL : eᴴ*L=L*e) {P J : A} {F : C(I×LoopCircle,A)}
-    (hP : P*P=P) (hPJ : star P*J=J*P) (hJ : star J=J) (hJJ : J*J=1)
+    (hP : P*P=P) (hPJ : star P*J=J*P) (hJJ : J*J=1)
     (a : CylinderTransport P J F) (ht : ∀ z,F (1,z)=P) :
     (supportedCylinderTransport e L he hLL heL hJJ a).clutch
       (supportedProjection_sq e he P hP) (supportedProjection_orthogonal e L heL P J hPJ)
-      (supportedPairing_star L hL J hJ) (supportedPairing_sq L hLL J hJJ)
       (supportedCylinderTransport_top e he ht) =
-    supportedConstantRelativePair e L he hLL heL hJJ (a.clutch hP hPJ hJ hJJ ht) := by
+    supportedConstantRelativePair e L he hLL heL hJJ (a.clutch hP hPJ ht) := by
   apply Subtype.ext
   apply Prod.ext
   · apply ContinuousMap.ext
     intro z
-    change _ = supportedLoop e he (constantLoop (a.clutch hP hPJ hJ hJJ ht).u) 1 z
-    rw [supportedCylinderTransport_clutch_u e L he hL hLL heL hP hPJ hJ hJJ a ht z,supportedLoop_constant]
+    change _ = supportedLoop e he (constantLoop (a.clutch hP hPJ ht).u) 1 z
+    rw [supportedCylinderTransport_clutch_u e L he hLL heL hP hPJ hJJ a ht z,supportedLoop_constant]
   · apply ContinuousMap.ext
     intro z
-    change _ = supportedLoop e he (constantLoop (a.clutch hP hPJ hJ hJJ ht).v) 1 z
-    rw [supportedCylinderTransport_clutch_v e L he hL hLL heL hP hPJ hJ hJJ a ht z,supportedLoop_constant]
+    change _ = supportedLoop e he (constantLoop (a.clutch hP hPJ ht).v) 1 z
+    rw [supportedCylinderTransport_clutch_v e L he hLL heL hP hPJ hJJ a ht z,supportedLoop_constant]
 
 end Novikov.BottIndex
 

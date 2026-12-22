@@ -35,8 +35,6 @@ theorem generalStableClutch_path (S : D) (hS : S*S=1)
     (hw : ∀ t,w.u t=projectedUnitary (d.U (1,t)) W)
     (hBase : S*leftBlock (blockPair P Q)*S=rightBlock (blockPair T W))
     (hP : (rightBlock (ι:=ι⊕κ) (blockPair T W))*(rightBlock (ι:=ι⊕κ) (blockPair T W))=rightBlock (ι:=ι⊕κ) (blockPair T W))
-    (hJ : star (blockPair (blockPair J K) (blockPair L M))=blockPair (blockPair J K) (blockPair L M))
-    (hJJ : blockPair (blockPair J K) (blockPair L M)*blockPair (blockPair J K) (blockPair L M)=1)
     (hPJ : star (rightBlock (ι:=ι⊕κ) (blockPair T W))*blockPair (blockPair J K) (blockPair L M)=
       blockPair (blockPair J K) (blockPair L M)*rightBlock (ι:=ι⊕κ) (blockPair T W))
     (F : C(I×(I×LoopCircle),D)) (hF : ∀ v,F v*F v=F v)
@@ -67,9 +65,9 @@ theorem generalStableClutch_path (S : D) (hS : S*S=1)
   have hUP₁ (t : LoopCircle) : Commute (A.U (1,t)) P₀ := by
     change A.U (1,t)*P₀=P₀*A.U (1,t)
     rw [hU₁,htop]
-  obtain ⟨path⟩ := clutchPair_path_compare P₀ hP J₀ hJ hJJ hPJ F hF hFJ hbottom htop
+  obtain ⟨path⟩ := clutchPair_path_compare P₀ hP J₀ hPJ F hF hFJ hbottom htop
     B.U B.V A.U A.V B.inverse A.inverse hU₀ hU₁ B.unitary A.unitary B.bottom A.bottom hUP₀ hUP₁
-  have hA : clutchPair P₀ J₀ hP hPJ A.U A.V A.inverse hUP₁ A.unitary hJ hJJ =
+  have hA : clutchPair P₀ J₀ hP hPJ A.U A.V A.inverse hUP₁ A.unitary =
       conjugateRelativePair (blockRelativePair (blockRelativePair x y)
         (RelativePair.one (ContinuousMap.const LoopCircle (blockPair L M)))) S hS hSJ := by
     apply RelativePair.ext_u
@@ -83,7 +81,7 @@ theorem generalStableClutch_path (S : D) (hS : S*S=1)
       (fromBlocks (fromBlocks P 0 0 Q) 0 0 (0:Matrix (μ⊕ν) (μ⊕ν) R))*S=_
     rw [projectedUnitary_block,projectedUnitary_block,projectedUnitary_zero,← hx,← hy]
     rfl
-  have hB : clutchPair P₀ J₀ hP hPJ B.U B.V B.inverse hUP₀ B.unitary hJ hJJ =
+  have hB : clutchPair P₀ J₀ hP hPJ B.U B.V B.inverse hUP₀ B.unitary =
       blockRelativePair (RelativePair.one (ContinuousMap.const LoopCircle (blockPair J K))) (blockRelativePair z w) := by
     apply RelativePair.ext_u
     apply ContinuousMap.ext
@@ -289,20 +287,16 @@ theorem stableEq_clutch_path
   have hqNM : star qN*M=M*qN := by
     change (hyperbolicProjection (PN OnePoint.infty))ᴴ*freeHyperbolicPairing=freeHyperbolicPairing*hyperbolicProjection (PN OnePoint.infty)
     simp [hyperbolicProjection,freeHyperbolicPairing,fromBlocks_conjTranspose,fromBlocks_multiply]
-  have hK : star K=K := freeHyperbolicPairing_star
-  have hKK : K*K=1 := freeHyperbolicPairing_sq
-  have hM : star M=M := freeHyperbolicPairing_star
-  have hMM : M*M=1 := freeHyperbolicPairing_sq
   have htB (t : LoopCircle) : g (1,t)=pH := by
     change hyperbolicProjection (sphereCylinder PH (1,t))=_
     rw [sphereCylinder_top]
   have htD (t : LoopCircle) : k (1,t)=qN := by
     change hyperbolicProjection (sphereCylinder PN (1,t))=_
     rw [sphereCylinder_top]
-  let y := b.clutch hpH hpHK hK hKK htB
-  let w := d.clutch hqN hqNM hM hMM htD
-  have hy := b.clutch_u hpH hpHK hK hKK htB
-  have hw := d.clutch_u hqN hqNM hM hMM htD
+  let y := b.clutch hpH hpHK htB
+  let w := d.clutch hqN hqNM htD
+  have hy := b.clutch_u hpH hpHK htB
+  have hw := d.clutch_u hqN hqNM htD
   have hyu (t : LoopCircle) : Commute hyperbolicFlip (y.u t) := by
     change Commute hyperbolicFlip (projectedUnitary (U (1,t)) pH)
     apply hyperbolicFlip_commute
@@ -321,25 +315,6 @@ theorem stableEq_clutch_path
     exact ((hVE' (1,t)).mul_right (hyperbolicProjection_commute _)).add_right (Commute.one_right _) |>.sub_right (hyperbolicProjection_commute _)
   let Jbig := generalStablePairing J L H.size N.size
   let Pbig := rightBlock (ι:=ι⊕(Fin H.size⊕Fin H.size)) (blockPair q₀ qN)
-  have hEvalPair : (blockPair (J₁.map (constantStar Sphere R)) (J₂.map (constantStar Sphere R))).map ev=Jbig := by
-    ext (i|i) (j|j) <;> rfl
-  have hJbig : star Jbig=Jbig := by
-    have he : (blockPair (J₁.map (constantStar Sphere R)) (J₂.map (constantStar Sphere R)))ᴴ=
-        blockPair (J₁.map (constantStar Sphere R)) (J₂.map (constantStar Sphere R)) := by
-      simp [blockPair,fromBlocks_conjTranspose,hJ₁,hJ₂]
-    have hm := congrArg (fun M => M.map ev) he
-    rw [map_conjTranspose,hEvalPair] at hm
-    exact hm
-  have hJJbig : Jbig*Jbig=1 := by
-    have he : blockPair (J₁.map (constantStar Sphere R)) (J₂.map (constantStar Sphere R))*
-        blockPair (J₁.map (constantStar Sphere R)) (J₂.map (constantStar Sphere R))=1 := by
-      simp [blockPair,fromBlocks_multiply,hJJ₁,hJJ₂]
-    have hm := congrArg (fun M => M.map ev) he
-    rw [Matrix.map_mul,hEvalPair] at hm
-    refine hm.trans ?_
-    ext i j
-    by_cases hij : i=j <;> simp [Matrix.one_apply,hij,ev,evaluationStar]
-    rfl
   have hPbig : Pbig*Pbig=Pbig := by
     have hh : q₀*q₀=q₀ := by change q.map ev*q.map ev=q.map ev; rw [← Matrix.map_mul,hq]
     simp [Pbig,rightBlock,blockPair,fromBlocks_multiply,hh,hqN]
@@ -388,7 +363,7 @@ theorem stableEq_clutch_path
       S*leftBlock (blockPair (sphereCylinder (evaluateMatrixFamily p) (s,(u:ℝ))) (hyperbolicProjection (sphereCylinder PH (s,(u:ℝ)))))*S
     rw [sphereCylinder_apply,sphereCylinder_apply]
     rfl
-  obtain ⟨path⟩ := generalStableClutch_path S hS hSunitary a b c d x y z w hx hy hz hw hBase hPbig hJbig hJJbig hPJbig
+  obtain ⟨path⟩ := generalStableClutch_path S hS hSunitary a b c d x y z w hx hy hz hw hBase hPbig hPJbig
     Fcy hFc hFcJ hFcb hFct hFc0 hFc1
   exact ⟨H.size,N.size,S,hS,hSunitary,y,w,hyu,hyv,hwu,hwv,⟨path⟩⟩
 

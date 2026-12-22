@@ -509,7 +509,7 @@ lemma mem_smallChains_iff (i : IsEmbedding f) (x : Chains R Y n) :
  · rintro ⟨y, ⟨z, u, rfl⟩, w, t, rfl⟩; refine ⟨z, ?_⟩; rwa [add_sub_cancel_left]
  rintro ⟨y, h⟩; exact ⟨_, ⟨y, mem_supportedIn_univ y, rfl⟩, _, h, by rw [add_sub_cancel]⟩
 
-lemma mem_unionChains (_p : IsOpen V) (_i : IsOpenEmbedding f) (k : range f∪ V = Set.univ)
+lemma mem_unionChains (k : range f∪ V = Set.univ)
     (x : Chains R Y n) :
     x ∈ unionChains R (range f) V n := by
   rw [unionChains, k]; exact mem_supportedIn_univ x
@@ -519,7 +519,7 @@ lemma exists_preimage_mod_boundaries (p : IsOpen V) (i : IsOpenEmbedding f)
    (h : (smallComplex R (range f) V).projection.f n x ∈
        (smallComplex R (range f) V).quotientComplex.cycles n) :
      ∃ u t, x-boundary R n u-push R f n t ∈ supportedIn R V n := by
- obtain ⟨u, _, v⟩ := Excision.exists_small_representative i.isOpen_range p x (mem_unionChains R V f p i k x) h; obtain ⟨w, h⟩ := (mem_smallChains_iff R V f i.isEmbedding _).1 v; exact ⟨u, w, h⟩
+ obtain ⟨u, _, v⟩ := Excision.exists_small_representative i.isOpen_range p x (mem_unionChains R V f k x) h; obtain ⟨w, h⟩ := (mem_smallChains_iff R V f i.isEmbedding _).1 v; exact ⟨u, w, h⟩
 
 variable {V}
 

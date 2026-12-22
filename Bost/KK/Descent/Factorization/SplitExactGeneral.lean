@@ -31,6 +31,7 @@ def toKernel : EquivHom I (Kernel.obj p) where
   equivariant g a := Subtype.ext (i.equivariant g a)
 
 include hi in
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem toKernel_bijective : Function.Bijective (toKernel i p hker).toHom := by
   refine ⟨fun a b hab => hi (congrArg Subtype.val hab),?_⟩
   intro x

@@ -81,10 +81,12 @@ theorem coeffAlg_adjoint (T : (M).adjointable) (x y : H ⊗[𝕜] M.V) :
 def coeffAmp : (M).adjointable →⋆ₐ[𝕜] (L).adjointable :=
   mapAdjointable M P (coeffAlg H N M) (coeffAlg_adjoint H N M)
 
+omit [CompleteSpace H] in
 theorem coeffAmp_tmul (T : (M).adjointable) (v : H) (n : M.V) :
     (coeffAmp H N M T).val (HilbertTensor.tmul M H v n) = HilbertTensor.tmul M H v (T.val n) :=
   mapAdjointable_embed M P (coeffAlg H N M) (coeffAlg_adjoint H N M) T (v ⊗ₜ n)
 
+omit [CompleteSpace H] in
 theorem coeffAmp_norm_le (T : (M).adjointable) : ‖coeffAmp H N M T‖ ≤ ‖T‖ :=
   mapAdjointable_norm_le M P (coeffAlg H N M) (coeffAlg_adjoint H N M) T
 
@@ -109,6 +111,7 @@ def coeffAmpCLM : (M).adjointable →L[𝕜] ((L).V →L[𝕜] (L).V) :=
     map_smul' c T := by rw [map_smul]; rfl} : (M).adjointable →ₗ[𝕜] _).mkContinuous 1
       (fun T => by rw [one_mul]; exact coeffAmp_norm_le H N M T)
 
+omit [CompleteSpace H] in
 theorem coeffAmp_rankOne_compact [FiniteDimensional 𝕜 H] (x y : M.V) :
     (coeffAmp H N M (M.adjointableRankOne x y)).val ∈ (L).compactOperators := by
   let B := stdOrthonormalBasis 𝕜 H

@@ -12,7 +12,7 @@ open Gr Function
 open scoped ContDiff BigOperators
 
 theorem localDerivs_mul_bound (r : List ℤ) (f g : LocalForm) (hf : Gr.GCD ∞ f) (hg : Gr.GCD ∞ g)
-    (v : ℤ→ℝ) (I : Finset ℤ) (A B : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (v : ℤ→ℝ) (I : Finset ℤ) (A B : ℝ) (hA : 0 ≤ A)
     (ha : ∀ q : List ℤ, q.length ≤ r.length → ∀ J, |localDerivs q f v J| ≤ A)
     (hb : ∀ q : List ℤ, q.length ≤ r.length → ∀ J, |localDerivs q g v J| ≤ B) :
     |localDerivs r (f*g) v I| ≤ (2:ℝ)^r.length*((2:ℝ)^I.card*A*B) := by
@@ -36,7 +36,7 @@ theorem localDerivs_mul_bound (r : List ℤ) (f g : LocalForm) (hf : Gr.GCD ∞ 
         subst q
         rw [localProduct_eval]
         simp only [List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,ha',hb']
-        exact abs_mul_coeff_le _ _ I A B hA hB
+        exact abs_mul_coeff_le _ _ I A B hA
           (ha a.1 (derivativeTags_order_le r L [a,b] hq a (by simp)))
           (hb b.1 (derivativeTags_order_le r L [a,b] hq b (by simp)))
   have h := listFormSum_bound (derivativeTags r L) (fun q => (q.map fun x=>localDerivs x.1 x.2).prod) v I _ hbound
@@ -151,7 +151,7 @@ theorem regular_singleWord_fixedDerivative_bound (R : RegularPathConnection G) (
     have hM : 0 ≤ M := by unfold M; positivity
     have hmono : monomialSupBound (localDerivs r (absFactors*absTerminal) w) z.monomial.card M := by
       intro J hJ
-      have hh := localDerivs_mul_bound r absFactors absTerminal hSmoothF hSmoothT w J A B hA hB hFactor hTerminal
+      have hh := localDerivs_mul_bound r absFactors absTerminal hSmoothF hSmoothT w J A B hA hFactor hTerminal
       exact hh.trans (by unfold M; rw [hJ]; gcongr; norm_num)
     have hshear := shearSequence_coefficient_bound (cumulativeShears n m) (localDerivs r (absFactors*absTerminal)) z.cuts z.monomial.card M hM hmono
     have hsize := (extractQuery_properties _ _ _ _ hz).2

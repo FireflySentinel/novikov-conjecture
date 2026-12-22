@@ -101,7 +101,7 @@ instance : P.cornerAction.StronglyContinuous :=
   ⟨fun a => (IsometricAction.StronglyContinuous.continuous_orbit (α := X.alg.action) a.val).subtype_mk _⟩
 
 instance : SeparableSpace P.cornerAlgebra := by
-  haveI : SecondCountableTopology B := UniformSpace.secondCountable_of_separable B
+  have : SecondCountableTopology B := UniformSpace.secondCountable_of_separable B
   infer_instance
 
 abbrev cornerObject : Obj.{u} 𝕜 G where
@@ -137,7 +137,7 @@ def moduleRightLin : P.cornerAlgebra →ₗ[𝕜] P.moduleSub →ₗ[𝕜] P.mod
     (fun r b x => Subtype.ext (smul_mul_assoc r x.val b.val))
 
 theorem pos_square_root {a : B} (ha : IsPos a) : ∃ s : B, IsSelfAdjoint s ∧ s*s=a := by
-  haveI : StarModule ℝ B := X.alg.starModule_real
+  have : StarModule ℝ B := X.alg.starModule_real
   have hR := isCStar_real X.admissible.2.1
   obtain ⟨s,hs,hss,-⟩ := ((isPos_iff_pos hR).mp ha).sqrt (specReal_unitization hR)
   have hfst : s.fst = 0 := by

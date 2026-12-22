@@ -129,8 +129,8 @@ variable {G : Type} [Group G] [TopologicalSpace G]
 def starSuspension : StarObj.{0} ℂ G ⥤ StarObj.{0} ℂ G where
   obj X := (X : Obj.{0} ℂ G).susp
   map f := f.susp
-  map_id X := EquivHom.ext fun _ => rfl
-  map_comp f g := EquivHom.ext fun _ => rfl
+  map_id _ := EquivHom.ext fun _ => rfl
+  map_comp _ _ := EquivHom.ext fun _ => rfl
 
 def strictCoefficientConeMap {A B A' B' : Obj.{0} ℂ G}
     (f : EquivHom A B) (g : EquivHom A' B') (u : EquivHom A A') (v : EquivHom B B')
@@ -313,7 +313,7 @@ section Orbit
 
 variable (valid : StrictProjectiveAdTransport)
 
-def rationalBarCoefficientConeExact (O : StarObj.{0} ℂ G ⥤ (Orbit G ⥤ AssemblyChainComplex))
+theorem rationalBarCoefficientConeExact (O : StarObj.{0} ℂ G ⥤ (Orbit G ⥤ AssemblyChainComplex))
     (hz : ∀ {A B : Obj.{0} ℂ G} (f : EquivHom A B), O.map (KKCone.incl f) ≫ O.map (KKCone.proj f)=0)
     (e : ∀ K : (Orbit.FiniteOrbits G).FullSubcategory,
       CoefficientConeExact (O ⋙ (evaluation _ _).obj K.obj)) :
@@ -336,7 +336,7 @@ def rationalBarCoefficientConeExact (O : StarObj.{0} ℂ G ⥤ (Orbit G ⥤ Asse
     rw [rationalSpectrumBarCofiberComparison_eq_extension] at hq
     exact hq
 
-def reducedAssemblySource_coefficientConeExact
+theorem reducedAssemblySource_coefficientConeExact
     (e : ∀ K : (Orbit.FiniteOrbits G).FullSubcategory,
       CoefficientConeExact (orbitReducedSpectrumFunctor valid ⋙ (evaluation _ _).obj K.obj)) :
     CoefficientConeExact (reducedAssemblySourceChain (G:=G) valid) :=

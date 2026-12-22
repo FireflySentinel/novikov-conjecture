@@ -133,7 +133,7 @@ def fullLeftHom (X : Obj.{u} 𝕜 G) : X.alg.carrier →⋆ₙₐ[𝕜]
       ⟨selfLeft a,selfLeft (star a),selfLeft_isAdjoint a⟩).unique (selfLeft_isAdjoint a)).symm
 
 theorem fullLeft_norm (b : X.alg.carrier) : ‖fullLeftHom X b‖ ≤ ‖b‖ :=
-  ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg b) fun a => norm_mul_le _ _
+  ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg b) fun _ => norm_mul_le _ _
 
 theorem fullLeft_equivariant (t : G) (b : X.alg.carrier) :
     (selfEquivariantModule X.alg.action).translate t (fullLeftHom X b) =

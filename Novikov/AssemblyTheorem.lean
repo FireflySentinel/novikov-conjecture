@@ -118,6 +118,7 @@ variable {valid : StrictProjectiveAdTransport} (e : OrbitSpectrumKKIdentificatio
 def reducedProjectiveAssembly (j : ℤ) : reducedAssemblySource (G:=G) valid j ⟶ projectiveF j :=
   reducedAssemblyHomology valid j ≫ (target j).hom
 
+omit [Countable G] [DiscreteTopology G] in
 theorem reducedProjectiveAssembly_isIso_iff (X : Obj.{0} ℂ G) (j : ℤ) :
     IsIso ((reducedProjectiveAssembly target j).app (X : StarObj.{0} ℂ G)) ↔
       QuasiIsoAt ((reducedAssemblyChain valid).app (X : StarObj.{0} ℂ G)) j := by

@@ -75,6 +75,7 @@ variable {A B : Type} {ι : Type*}
   [SMulCommClass ℂ B B] [StarModule ℂ B] [CompleteSpace B] [ContinuousStar B]
   (F : MatrixFamily ℂ A B ι) (ha : ∀ i j (a : A), star (F.includeEntry i j a)=F.includeEntry j i (star a))
 
+omit [CompleteSpace B] [ContinuousStar B] in
 private theorem projectiveFamilyStageCorner_bijective (p : ι) (s : Finset ι) (n : ℤ) :
     Function.Bijective (reducedProjectiveRationalLMap (stageCorner F ha p s) n) := by
   rw [stageCorner,reducedProjectiveRationalLMap_comp]
@@ -121,6 +122,7 @@ local instance stabilitySourceCrossedStarRing : StarRing (representative (stabil
   @crossedStarRing (compact (stabilizationModule V X)) G _ (stableCompactCStar V X)
     (compactAction (stabilizationModule V X)) (twistedPreservesStar V X)
 
+omit [IsTopologicalGroup G] in
 set_option backward.isDefEq.respectTransparency false in
 private theorem twistedProjectiveCorner_bijective {ι : Type*} (b : HilbertBasis ι ℂ V.H) (p : ι) (n : ℤ) :
     Function.Bijective (reducedProjectiveRationalLMap (twistedCorner V X b p) n) := by
@@ -212,15 +214,19 @@ private def restrictCorner (D : CornerData X) : CornerData (X.res K) where
   create_equivariant g := D.create_equivariant g.val
   annihilate_equivariant g := D.annihilate_equivariant g.val
 
+omit [IsTopologicalGroup G] in
 private theorem compact_restrict (E : EquivariantHilbertModule X.alg.action) :
     compact (restrictModule K E) = compact E := rfl
 
+omit [IsTopologicalGroup G] in
 private theorem translate_restrict (E : EquivariantHilbertModule X.alg.action) (g : K) (T : compact E) :
     compactTranslate (restrictModule K E) g T = compactTranslate E g.val T := rfl
 
+omit [IsTopologicalGroup G] in
 private theorem compactAction_restrict (E : EquivariantHilbertModule X.alg.action) :
     compactAction (restrictModule K E) = (compactAction E).pullbackGroup K.subtype := rfl
 
+omit [IsTopologicalGroup G] in
 private theorem compactObj_restrict (E : EquivariantHilbertModule X.alg.action)
     [E.StronglyContinuous] [TopologicalSpace.SeparableSpace E.hilbert.V]
     [(restrictModule K E).StronglyContinuous]
@@ -228,13 +234,16 @@ private theorem compactObj_restrict (E : EquivariantHilbertModule X.alg.action)
     (compactObj (restrictModule K E) : Obj ℂ K) =
       Obj.pullback K.subtype continuous_subtype_val (compactObj E) := rfl
 
+omit [IsTopologicalGroup G] in
 private theorem cornerOp_restrict (D : CornerData X) (b : X.alg.carrier) :
     CornerData.cornerOp (restrictCorner K D) b = CornerData.cornerOp D b := rfl
 
+omit [IsTopologicalGroup G] in
 private theorem corner_restrict (D : CornerData X) (b : X.alg.carrier) :
     ((restrictCorner K D).corner.toHom b : compact D.E) = D.corner.toHom b :=
   Subtype.ext (Subtype.ext (cornerOp_restrict K D b))
 
+omit [IsTopologicalGroup G] in
 private theorem corner_restrict_heq (D : CornerData X) :
     HEq (restrictCorner K D).corner
       (EquivHom.pullback K.subtype continuous_subtype_val D.corner) := by
@@ -243,6 +252,7 @@ private theorem corner_restrict_heq (D : CornerData X) :
   intro b
   exact corner_restrict K D b
 
+omit [IsTopologicalGroup G] in
 private theorem cornerData_ext {Y : Obj.{0} ℂ K} (D D' : CornerData Y) (h : D.E = D'.E)
     (c : HEq D.create D'.create) (a : HEq D.annihilate D'.annihilate) : D = D' := by
   cases D
@@ -252,6 +262,7 @@ private theorem cornerData_ext {Y : Obj.{0} ℂ K} (D D' : CornerData Y) (h : D.
   cases a
   rfl
 
+omit [IsTopologicalGroup G] in
 private theorem module_ext {Y : Obj.{0} ℂ K} (E F : EquivariantHilbertModule.{0} Y.alg.action)
     (h : E.hilbert = F.hilbert) (a : HEq E.act F.act) : E = F := by
   cases E
@@ -260,6 +271,7 @@ private theorem module_ext {Y : Obj.{0} ℂ K} (E F : EquivariantHilbertModule.{
   cases a
   rfl
 
+omit [IsTopologicalGroup G] in
 private theorem compactObj_of_restrict {E : EquivariantHilbertModule X.alg.action}
     {M : EquivariantHilbertModule (X.res K).alg.action}
     [E.StronglyContinuous] [TopologicalSpace.SeparableSpace E.hilbert.V]
@@ -269,6 +281,7 @@ private theorem compactObj_of_restrict {E : EquivariantHilbertModule X.alg.actio
   subst h
   rfl
 
+omit [IsTopologicalGroup G] in
 private theorem exists_restrictHom {E₁ E₂ : EquivariantHilbertModule X.alg.action}
     {M₁ M₂ : EquivariantHilbertModule (X.res K).alg.action}
     [E₁.StronglyContinuous] [TopologicalSpace.SeparableSpace E₁.hilbert.V]
@@ -298,6 +311,7 @@ private theorem isIso_map_of_heq {C : Type*} [Category C] {D : Type*} [Category 
   cases h
   exact i
 
+omit [IsTopologicalGroup G] in
 private theorem isIso_restrictCorner (D : CornerData X) (n : ℤ)
     (h : IsIso ((projectiveF (G:=K) n).map (X:=X.res K) (Y:=compactObj (restrictModule K D.E))
       (restrictCorner K D).corner)) :
@@ -314,6 +328,7 @@ section Coefficient
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (V : GHilbertSpace ℂ G) (X : Obj.{0} ℂ G)
 
+omit [IsTopologicalGroup G] in
 private theorem stabilizationModule_restrict (K : Subgroup G) :
     stabilizationModule (restrictedGHilbertSpace V K) (X.res K) =
       restrictModule K (stabilizationModule V X) := by
@@ -321,6 +336,7 @@ private theorem stabilizationModule_restrict (K : Subgroup G) :
   · rfl
   · exact heq_of_eq (funext fun g => LinearIsometryEquiv.ext fun x => rfl)
 
+omit [IsTopologicalGroup G] in
 private theorem tensorRank_restrict (K : Subgroup G) (x y : V.H) (a b : X.alg.carrier) :
     (tensorRank (restrictedGHilbertSpace V K) (X.res K) x y a b).val.val =
       (tensorRank V X x y a b).val.val := rfl

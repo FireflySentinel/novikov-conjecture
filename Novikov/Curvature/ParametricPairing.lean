@@ -20,7 +20,7 @@ theorem compactWeightedProduct_integrable (K : Z → ℝ) (hKm : Measurable K)
     (hKs : ∀ z ∉ S, K z = 0) {B : ℝ} (hB : 0 ≤ B) (hKb : ∀ z, |K z| ≤ B)
     (f : Z → ℝ) (hf : Continuous f) : Integrable (fun z => K z*f z) μ := by
   obtain ⟨D,hD⟩ := hS.exists_bound_of_continuousOn hf.continuousOn
-  refine integrable_bounded_support μ _ (hKm.mul hf.measurable).aestronglyMeasurable hSm hSμ (B*max D 0) (by positivity) ?_ ?_
+  refine integrable_bounded_support μ _ (hKm.mul hf.measurable).aestronglyMeasurable hSm hSμ (B*max D 0) ?_ ?_
   · intro z
     by_cases hz : z∈S
     · rw [abs_mul]

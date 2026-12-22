@@ -130,7 +130,7 @@ theorem ofHom_id (X : Obj.{u} 𝕜 G) : ofHom (EquivHom.id X) = 𝟙 X := rfl
 
 theorem ofHom_comp {X Y Z : Obj.{u} 𝕜 G} (f : EquivHom X Y) (f' : EquivHom Y Z) :
     ofHom (f.comp f') = ofHom f ≫ ofHom f' := by
-  obtain ⟨e, he, hcl⟩ := exists_isKasparovProduct_homCycle Y.admissible.2.1 X.admissible.2.1
+  obtain ⟨e, he, hcl⟩ := exists_isKasparovProduct_homCycle Y.admissible.2.1
     Z.admissible.2.1 f.toHom f.norm_le f.equivariant
     (homCycle Z.admissible.2.1 f'.toHom f'.norm_le f'.equivariant) (star_zero _)
   rw [ofHom_eq_of_isHomomorphismCycle f _
@@ -145,7 +145,7 @@ theorem ofHom_comp {X Y Z : Obj.{u} 𝕜 G} (f : EquivHom X Y) (f' : EquivHom Y 
 
 theorem unit_comp {X Y : Obj.{u} 𝕜 G} (x : X ⟶ Y) : 𝟙 X ≫ x = x := by
   obtain ⟨⟨c, d, e⟩, -, rfl, h⟩ := exists_isKasparovProduct (𝟙 X) x
-  obtain ⟨e', he', hcl⟩ := exists_isKasparovProduct_homCycle X.admissible.2.1 X.admissible.2.1
+  obtain ⟨e', he', hcl⟩ := exists_isKasparovProduct_homCycle X.admissible.2.1
     Y.admissible.2.1 (NonUnitalStarAlgHom.id 𝕜 _) (fun _ => le_rfl) (fun _ _ => rfl) d h.2.1
   rw [← ofHom_id, ofHom_eq_of_isHomomorphismCycle (EquivHom.id X) _
     (isHomomorphismCycle_homCycle X.admissible.2.1 (NonUnitalStarAlgHom.id 𝕜 _) (fun _ => le_rfl)

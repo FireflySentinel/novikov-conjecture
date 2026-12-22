@@ -137,6 +137,11 @@ theorem basicTri_iso {d d' : CTri S} (e : CTri.Iso S d d') (n : ℤ) :
     change S.map d.w ≫ S.map e.β.hom = S.map e.α.hom ≫ S.map d'.w
     rw [← S.map_comp, ← S.map_comp, e.comm_w]
 
+theorem shiftTriangle_mor₃ {C : Type*} [Category C] [Preadditive C] [HasShift C ℤ]
+    [∀ n : ℤ, (shiftFunctor C n).Additive] (T : Triangle C) (n : ℤ) :
+    ((Triangle.shiftFunctor C n).obj T).mor₃ =
+      n.negOnePow • ((T.mor₃)⟦n⟧' ≫ (shiftFunctorComm C (1 : ℤ) n).hom.app T.obj₁) := rfl
+
 theorem shift_basicTri (d : CTri S) (n : ℤ) :
     Nonempty ((Triangle.shiftFunctor (Stab S) 1).obj (basicTri S d n) ≅ basicTri S d (n - 1)) := by
   refine ⟨Triangle.isoMk _ _ (Iso.refl _) (negIso _) (Iso.refl _) ?_ ?_ ?_⟩
@@ -154,7 +159,8 @@ theorem shift_basicTri (d : CTri S) (n : ℤ) :
     rw [Int.negOnePow_one]
     erw [Units.neg_smul, one_smul]
     rfl
-  · change ((1 : ℤ).negOnePow • (homOf (A := d.A) (B := S.obj d.B) (n := n) (m := n - 1) S (1, 0)
+  · rw [shiftTriangle_mor₃, basicTri_mor₃]
+    change ((1 : ℤ).negOnePow • (homOf (A := d.A) (B := S.obj d.B) (n := n) (m := n - 1) S (1, 0)
         (S.map d.w) (by simp))⟦(1 : ℤ)⟧' ≫
         (shiftFunctorComm (Stab S) (1 : ℤ) 1).hom.app (mk S (S.obj d.B) n)) ≫
         (𝟙 ((mk S (S.obj d.B) n)⟦(1 : ℤ)⟧))⟦(1 : ℤ)⟧' =
@@ -169,7 +175,8 @@ theorem invRotate_basicTri (d : CTri S) (n : ℤ) :
     Nonempty ((basicTri S d n).invRotate ≅ basicTri S d.rot n) := by
   refine ⟨Triangle.isoMk _ _ (suspIso S d.A (n - -1) n (by omega) ≪≫ negIso _) (Iso.refl _)
     (Iso.refl _) ?_ ?_ ?_⟩
-  · change (-(homOf (A := d.A) (B := S.obj d.B) (n := n) (m := n - 1) S (1, 0) (S.map d.w)
+  · rw [Triangle.invRotate_mor₁, basicTri_mor₃]
+    change (-(homOf (A := d.A) (B := S.obj d.B) (n := n) (m := n - 1) S (1, 0) (S.map d.w)
         (by simp))⟦(-1 : ℤ)⟧' ≫ (shiftEquiv (Stab S) (1 : ℤ)).unitIso.inv.app (mk S (S.obj d.B) n)) ≫
         𝟙 (mk S (S.obj d.B) n) =
       ((suspIso S d.A (n - -1) n (by omega)).hom ≫ (-𝟙 (mk S (S.obj d.A) n))) ≫
@@ -185,7 +192,8 @@ theorem invRotate_basicTri (d : CTri S) (n : ℤ) :
     rfl
   · change (incl S n).map d.u ≫ 𝟙 (mk S d.C n) = 𝟙 (mk S (S.obj d.B) n) ≫ (incl S n).map d.u
     erw [Category.comp_id, Category.id_comp]
-  · change ((incl S n).map d.v ≫ (shiftEquiv (Stab S) (1 : ℤ)).counitIso.inv.app (mk S d.A n)) ≫
+  · rw [Triangle.invRotate_mor₃, basicTri_mor₂]
+    change ((incl S n).map d.v ≫ (shiftEquiv (Stab S) (1 : ℤ)).counitIso.inv.app (mk S d.A n)) ≫
         ((suspIso S d.A (n - -1) n (by omega)).hom ≫ (-𝟙 (mk S (S.obj d.A) n)))⟦(1 : ℤ)⟧' =
       𝟙 (mk S d.C n) ≫ homOf (A := d.C) (B := S.obj d.A) (n := n) (m := n - 1) S (1, 0)
         (S.map d.v) (by simp)

@@ -29,6 +29,7 @@ local notation "R" => unitaryCLM V X
 
 variable {ι : Type*} (b : HilbertBasis ι ℂ V.H)
 
+omit [IsTopologicalGroup G] in
 theorem twistedCorner_apply (p : ι) (a : CrossedProduct X.alg.action) (g : G) :
     twistedCorner V X b p a g =
       (innerIso V X g).symm ((basisFamily V X b).includeEntry p p (a g)) := rfl

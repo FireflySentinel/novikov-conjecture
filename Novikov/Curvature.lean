@@ -451,7 +451,7 @@ theorem chartCurvatureExterior (c ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ ≤ 1/32) 
 
 end ChartCurvature
 
-theorem curvatureVectorScale (C : ℝ) (_hC : 0 ≤ C) (D : ℕ → ℝ) (ε : ℝ) (hε : 0 < ε) :
+theorem curvatureVectorScale (C : ℝ) (D : ℕ → ℝ) (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ L : ℕ in atTop, ∀ᶠ n : ℕ in atTop,
       C * (n : ℝ) ^ (3 / 2 : ℝ) / √(L : ℝ) + D L * (n : ℝ) ^ (9 / 8 : ℝ) ≤
         (ε * (n : ℝ) ^ (3 / 4 : ℝ)) ^ 2 := by
@@ -530,9 +530,9 @@ theorem chartCurvatureExteriorLimit_fixed (c ρ : ℝ) (hρ : 0 < ρ) (hρ' : ρ
   obtain ⟨H,hCG,hH,hE⟩ := chartCurvatureExterior_fixed c ρ hρ hρ'
   refine ⟨√H,hCG,Real.sqrt_nonneg _,?_⟩
   intro ηstar hηs hηsmax ε hε N
-  obtain ⟨C,hC,hE'⟩ := hE ηstar hηs hηsmax
+  obtain ⟨C,-,hE'⟩ := hE ηstar hηs hηsmax
   choose D hD hED using hE'
-  filter_upwards [curvatureVectorScale C hC (fun L => D (N L)) ε hε, eventually_ge_atTop 1] with L hL hL1
+  filter_upwards [curvatureVectorScale C (fun L => D (N L)) ε hε, eventually_ge_atTop 1] with L hL hL1
   filter_upwards [hL,eventually_ge_atTop (32*L)] with n hE2 hn1
   have hL0 : (0:ℝ) < (L:ℝ) := by exact_mod_cast (show 0 < L by omega)
   have hn0 : (0:ℝ) < (n:ℝ) := by exact_mod_cast (show 0 < n by omega)
@@ -720,7 +720,7 @@ theorem chartCurvatureBetaBound_fixed (c ρ : ℝ) (hρ : 0 < ρ) : let CG := sc
     have hy (t : ℝ) : absMass (Y j.castSucc t) ≤ 5*lam k*Cdf.Cmu 1/δ k := by simpa [Y,chartCurvatureVelocity,absMass,scoreMass] using hvel t
     have hΔk : Δ (k+1)=δ (k+1) := by simp [k,Δ,chartWindowRadius,δ,show j.val+1≤J by omega]
     have h := curvatureBetaPair_bound (q j.castSucc) (M j.castSucc) (X j.castSucc) (Y j.castSucc)
-      (Δ (k+1)) B (5*lam k*Cdf.Cmu 1/δ k) (hΔ _).le hB0 (div_nonneg (mul_nonneg (mul_nonneg (by norm_num) (hlam0 k)) hmu) (hδ k).le) (hM _) hx hy (hSupp j.castSucc) (hSup _)
+      (Δ (k+1)) B (5*lam k*Cdf.Cmu 1/δ k) (hΔ _).le hB0 (hM _) hx hy (hSupp j.castSucc) (hSup _)
     rw [hΔk,show δ (k+1)=2*δ k from dyadicRadius_succ L n k] at h
     have hlambda : lam k ≤ lam0*(2+(k:ℝ))^4 := by
       have hh : lam k/R ≤ CG*(1/ηstar+1/ηstar^2)*(2+(k:ℝ))^4 := by
@@ -742,7 +742,7 @@ theorem chartCurvatureBetaBound_fixed (c ρ : ℝ) (hρ : 0 < ρ) : let CG := sc
     have hxb : ∫ t, absMass (X (Fin.last J) t) ≤ 8*C1*Cdf.Cmu 1 := by simpa [X,chartCurvatureColumns,absMass,scoreMass] using hmass.2.1
     have hy (t : ℝ) : absMass (Y (Fin.last J) t) ≤ C1*Cdf.Cmu 1/δ J := by simpa [Y,chartCurvatureVelocity,absMass,scoreMass] using hmass.2.2 t
     have h := curvatureBetaPair_bound (q (Fin.last J)) (M (Fin.last J)) (X (Fin.last J)) (Y (Fin.last J))
-      (Δ (J+1)) B (C1*Cdf.Cmu 1/δ J) (hΔ _).le hB0 (by positivity) (hM _) hx hy (hSupp (Fin.last J)) (hSup _)
+      (Δ (J+1)) B (C1*Cdf.Cmu 1/δ J) (hΔ _).le hB0 (hM _) hx hy (hSupp (Fin.last J)) (hSup _)
     rw [hΔlast] at h
     refine h.trans ((mul_le_mul_of_nonneg_left hxb (by positivity)).trans ?_)
     have hJ : 1/δ J ≤ 64 := by rw [div_le_iff₀ (hδ J)]; linarith
@@ -783,7 +783,7 @@ theorem curvatureExteriorEstimate {E : Type*} [NormedAddCommGroup E] [InnerProdu
     {d : ℕ} (I : Finset ℤ) (hI : I.card = 2 * d)
     (B : Fin d → E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (X : ℤ → E)
     (hAlt : ∀ a x, B a x x = 0) (hHS : ∀ a, HilbertSchmidtNormLE (B a) 1)
-    (ell : ℤ → ℝ) (_hell : ∀ i ∈ I, 0 ≤ ell i) {ε n : ℝ} (_hε : 0 ≤ ε) (_hn : 0 ≤ n)
+    (ell : ℤ → ℝ) {ε n : ℝ}
     (hX : ∀ i ∈ I, ‖X i‖ ≤ ε * n ^ (3 / 4 : ℝ) * ell i) :
     |exteriorProduct B X I| ≤
       (ε * n ^ (3 / 4 : ℝ) * (I.card : ℝ) ^ (1 / 4 : ℝ)) ^ I.card * ∏ i ∈ I, ell i := by

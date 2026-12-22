@@ -36,12 +36,15 @@ def opDefect (g : G) : D := translateAction c g c.operator-c.operator
 def comparisonOpDefect (g : G) : D := opDefect c g*Q
 
 include hc in
+omit [IsTopologicalGroup G] in
 theorem opDefect_star (g : G) : star (opDefect c g)=opDefect c g := by
   rw [opDefect,star_sub,← IsometricAction.PreservesStar.map_star,hc]
 
+omit [IsTopologicalGroup G] in
 theorem opDefect_rep_compact (g : G) (b : X.alg.carrier) :
     (opDefect c g*repHom c b).val∈(M).compactOperators := c.compact_equivariance g b
 
+omit [IsTopologicalGroup G] in
 theorem opDefect_rep_continuous (b : X.alg.carrier) :
     Continuous fun g => opDefect c g*repHom c b :=
   (c.continuous_equivariance_defect b).subtype_mk _
@@ -56,6 +59,7 @@ theorem opDefect_compact_continuous (k : D) (hk : k.val∈(M).compactOperators) 
   change _=(c.E.translateMap g c.operator.val-c.operator.val)*k.val
   exact (sub_mul _ _ _).symm
 
+omit [IsTopologicalGroup G] in
 theorem liftProjection_comm (i : Fin 2) (b : X.alg.carrier) :
     liftedProjection c i*repHom c b=repHom c b*liftedProjection c i := by
   fin_cases i
@@ -63,6 +67,7 @@ theorem liftProjection_comm (i : Fin 2) (b : X.alg.carrier) :
   · change (1-P)*repHom c b=repHom c b*(1-P)
     rw [sub_mul,mul_sub,one_mul,mul_one,evenProjection_comm]
 
+omit [IsTopologicalGroup G] in
 theorem opDefect_liftedEntry (g : G) (i j : Fin 2) (b : X.alg.carrier) :
     comparisonOpDefect c g*liftedEntry c i j b =
       opDefect c g*repHom c b*(Q*liftedProjection c i*liftedSwitch c i j) := by
@@ -74,6 +79,7 @@ theorem opDefect_liftedEntry (g : G) (i j : Fin 2) (b : X.alg.carrier) :
     _ = opDefect c g*((Q*repHom c b)*liftedProjection c i)*liftedSwitch c i j := by rw [mul_assoc Q]
     _ = _ := by rw [hQ]; noncomm_ring
 
+omit [IsTopologicalGroup G] in
 theorem comparisonDefect_first (a : A) (g : G) :
     (comparisonOpDefect c g*a.val.2).val∈(M).compactOperators := by
   let k := a.val.2-liftMatrix c a.val.1
@@ -119,6 +125,7 @@ theorem comparisonDefect_first_continuous (a : A) :
   rw [← mul_add,show k+liftMatrix c a.val.1=a.val.2 from sub_add_cancel _ _]
 
 include hc in
+omit [IsTopologicalGroup G] in
 theorem comparisonDefect_even (g : G) (b : X.alg.carrier) :
     star (comparisonOpDefect c g)*evenRep c b=Q*(opDefect c g*repHom c b)*P := by
   simp only [comparisonOpDefect,star_mul,star_sub,star_one,evenProjection_star,opDefect_star c hc,evenRep]

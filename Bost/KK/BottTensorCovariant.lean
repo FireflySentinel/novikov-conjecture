@@ -104,6 +104,7 @@ theorem ext_tmul_to {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   | tmul v a => exact h v a
   | add x y hx hy => rw [map_add,map_add,map_add,hx,hy]
 
+omit [CompleteSpace H] in
 theorem coeffMap_right (x : (L).V) (a : A) :
     coeffMap H f hf ((L).right a x) = (K).right (f a) (coeffMap H f hf x) := by
   have he : (coeffMap H f hf).comp ((L).right a) = ((K).right (f a)).comp (coeffMap H f hf) := by

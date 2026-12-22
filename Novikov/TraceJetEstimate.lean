@@ -91,7 +91,7 @@ theorem SmoothedWord.outputColumn_initial_derivs_bound (w : SmoothedWord G) (i :
     have hmono : monomialSupBound (localDerivs r (absFactors*absTerminal) y) z.monomial.card M := by
       intro U hU
       have hh := localDerivs_mul_bound_subset r absFactors absTerminal hSmoothF hSmoothT
-        (chartAxes n) hrAxes y U A 2 hA (by norm_num)
+        (chartAxes n) hrAxes y U A 2 hA
         (fun q hq hs L _ => by rw [hy]; exact h q (hq.trans hr) hs L)
         (fun q _ _ L _ => hTerminal q L)
       exact hh.trans (by unfold M; rw [hU]; gcongr; norm_num)

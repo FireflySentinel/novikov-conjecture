@@ -39,6 +39,7 @@ def graphFirstProjection : EquivHom (cycleObject c hc) (Matrix2.obj X) where
       map_star' _ := rfl }
   equivariant _ _ := rfl
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem graphFirst_diag (i : Fin 2) :
     (cycleDiag c hc i).comp (graphFirstProjection c hc)=Matrix2.corner X i := by
   apply EquivHom.ext
@@ -48,6 +49,7 @@ theorem graphFirst_diag (i : Fin 2) :
   change Matrix2.entry X (matrixUnit i i a) m n=Matrix2.entry X ((Matrix2.corner X i).toHom a) m n
   rw [entry_matrixUnit,Matrix2.corner_entry]
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem graphFirst_corner :
     ((cycleCorner c hc).cornerInclusion).comp (graphFirstProjection c hc)=
       (cycleCornerQuotient c hc).comp (Matrix2.corner X 0) := by
@@ -74,6 +76,7 @@ theorem liftMatrix_compact (a : compact (Matrix2.E X)) :
   exact (M).mul_adjointable_mem_compact _ ((M).adjointable_mul_mem_compact _ (hcomp _))
 
 include hcomp in
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem graphSecond_compact (a : A) : a.val.2.val∈(M).compactOperators := by
   have he := (cycleAlgebra_mem c hc a.val).mp a.property
   have h := (M).compactOperators.add_mem he (liftMatrix_compact c hcomp a.val.1)
@@ -100,11 +103,13 @@ def compactRepHom : EquivHom X K where
       map_star' a := Subtype.ext (map_star (repHom c) a) }
   equivariant g a := Subtype.ext (translate_rep c g a).symm
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem graphCompact_kernel :
     ((Kernel.incl (cycleCornerQuotient c hc)).comp (cycleCorner c hc).cornerInclusion).comp
       (graphCompactProjection c hc hcomp)=cycleKernelCompact c hc s :=
   EquivHom.ext fun _ => rfl
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem graphCompact_diag (hgrade : c.grading=1) (i : Fin 2) :
     (cycleDiag c hc i).comp (graphCompactProjection c hc hcomp)=
       if i=0 then compactRepHom c hcomp else EquivHom.zero X K := by

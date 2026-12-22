@@ -271,7 +271,7 @@ theorem first_submatrix (m : ℕ) (p : A) :
   simp [first,Matrix.diagonal_apply,h]
 
 omit [Algebra ℝ A] in
-theorem last_submatrix (m : ℕ) (_hm : 0 < m) (p : A) :
+theorem last_submatrix (m : ℕ) (p : A) :
     (last (m+m) p).submatrix (Fin.castAdd m) (Fin.castAdd m) = 0 := by
   ext i j
   change (last (m+m) p) (Fin.castAdd m i) (Fin.castAdd m j) = 0
@@ -286,21 +286,21 @@ theorem one_submatrix (m : ℕ) :
     (Fin.castAdd_injective (n := m) (m := m)).eq_iff
   simp [Matrix.one_apply,h]
 
-theorem leftCompress_positive (m : ℕ) {p : A} (hm : 0 < m) (hp : p*p=p) :
+theorem leftCompress_positive (m : ℕ) {p : A} (hp : p*p=p) :
     leftCompress m (Column.proj (positiveShift (m+m) p) (negativeShift (m+m) p))=
       diagonal ![0,0,1-first m p] := by
   rw [columnShift_positive (m+m) hp]
   ext i j : 1
   fin_cases i <;> fin_cases j <;>
-    simp [leftCompress,first_submatrix,last_submatrix m hm,one_submatrix,Matrix.submatrix_sub]
+    simp [leftCompress,first_submatrix,last_submatrix m,one_submatrix,Matrix.submatrix_sub]
 
-theorem leftCompress_negative (m : ℕ) {p : A} (hm : 0 < m) (hp : p*p=p) :
+theorem leftCompress_negative (m : ℕ) {p : A} (hp : p*p=p) :
     leftCompress m (Column.proj (negativeShift (m+m) p) (positiveShift (m+m) p))=
       diagonal ![first m p,0,1] := by
   rw [columnShift_negative (m+m) hp]
   ext i j : 1
   fin_cases i <;> fin_cases j <;>
-    simp [leftCompress,first_submatrix,last_submatrix m hm,one_submatrix,Matrix.submatrix_sub]
+    simp [leftCompress,first_submatrix,last_submatrix m,one_submatrix,Matrix.submatrix_sub]
 
 section Hermitian
 

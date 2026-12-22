@@ -32,6 +32,7 @@ set_option backward.isDefEq.respectTransparency false
 
 def endpointUnitary : (W).adjointable := matrix (M) (endpointUnitaryMatrix c)
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 private theorem endpointUnitaryMatrix_unitary :
     (endpointUnitaryMatrix c)ᴴ*endpointUnitaryMatrix c=1 ∧
       endpointUnitaryMatrix c*(endpointUnitaryMatrix c)ᴴ=1 := by
@@ -41,6 +42,7 @@ private theorem endpointUnitaryMatrix_unitary :
   have hsum : P+Q=1 := by rw [← add_sub_assoc,add_sub_cancel_left]
   exact endpointMatrix_unitary P Q (evenProjection_star c) hq (evenProjection_sq c) hqq hpq hqp hsum
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem endpointUnitary_star_mul : star (endpointUnitary c)*endpointUnitary c=1 := by
   let A := endpointUnitaryMatrix c
   change star (matrix (M) A)*matrix (M) A=1
@@ -48,6 +50,7 @@ theorem endpointUnitary_star_mul : star (endpointUnitary c)*endpointUnitary c=1 
     ((matrix_mul (M) Aᴴ A).symm.trans
       ((congrArg (matrix (M)) (endpointUnitaryMatrix_unitary c).1).trans (matrix_one (M))))
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem endpointUnitary_mul_star : endpointUnitary c*star (endpointUnitary c)=1 := by
   let A := endpointUnitaryMatrix c
   change matrix (M) A*star (matrix (M) A)=1
@@ -60,6 +63,7 @@ def endpointEquivCLM : (W).V ≃L[𝕜] (W).V :=
     (fun x => congrArg (fun T : (W).adjointable => T.val x) (endpointUnitary_star_mul c))
     (fun x => congrArg (fun T : (W).adjointable => T.val x) (endpointUnitary_mul_star c))
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem endpointEquiv_inner (x y : (W).V) :
     (W).inner (endpointEquivCLM c x) (endpointEquivCLM c y)=(W).inner x y := by
   change (W).inner ((endpointUnitary c).val x) ((endpointUnitary c).val y)=_

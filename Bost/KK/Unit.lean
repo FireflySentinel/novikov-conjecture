@@ -181,7 +181,7 @@ variable [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCount
   [SeparableSpace C.carrier]
 
 omit [A.action.PreservesStar] [SeparableSpace A.carrier] in
-theorem exists_isKasparovProduct_homCycle (_hA : IsCStar 𝕜 A.carrier) (hC : IsCStar 𝕜 C.carrier)
+theorem exists_isKasparovProduct_homCycle (hC : IsCStar 𝕜 C.carrier)
     (φ : A.carrier →⋆ₙₐ[𝕜] B.carrier) (hn : ∀ a, ‖φ a‖ ≤ ‖a‖)
     (he : ∀ g a, φ (A.action g a) = B.action g (φ a)) (d : GAlgebra.Cycle.{u, v, u} B C)
     (hd : star d.operator = d.operator) :

@@ -72,7 +72,7 @@ def adjoinTrivial : GHilbertSpace 𝕜 G where
     exact (WithLp.prodContinuousLinearEquiv 2 𝕜 V.H 𝕜).symm.continuous.comp
       ((V.continuous x.fst).prodMk continuous_const)
   unit := WithLp.toLp 2 (0,1)
-  norm_unit := by simp [WithLp.prod_norm_sq_eq_of_L2]
+  norm_unit := by simp
 
 def trivialLine : GHilbertSpace 𝕜 G where
   H := 𝕜
@@ -87,14 +87,14 @@ def adjoinTrivialInl : V.H →ₗᵢ[𝕜] (adjoinTrivial V).H where
   norm_map' x := by
     change ‖WithLp.toLp 2 (x,(0:𝕜))‖=‖x‖
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
-    simp [WithLp.prod_norm_sq_eq_of_L2]
+    simp
 
 def adjoinTrivialInr : (trivialLine (𝕜:=𝕜) (G:=G)).H →ₗᵢ[𝕜] (adjoinTrivial V).H where
   toLinearMap := (WithLp.linearEquiv 2 𝕜 (V.H × 𝕜)).symm.toLinearMap.comp (LinearMap.inr 𝕜 V.H 𝕜)
   norm_map' x := by
     change ‖WithLp.toLp 2 ((0:V.H),(x:𝕜))‖=‖x‖
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
-    simp [WithLp.prod_norm_sq_eq_of_L2]
+    simp
 
 theorem adjoinTrivialInl_equivariant (g : G) (x : V.H) :
     adjoinTrivialInl V (V.U g x)=(adjoinTrivial V).U g (adjoinTrivialInl V x) := rfl

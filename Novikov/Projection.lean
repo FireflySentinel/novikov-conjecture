@@ -32,7 +32,7 @@ private theorem ideal_smul (I : Ideal A) (t : ℝ) {x : A} (hx : x ∈ I) :
 
 omit [StarRing A] [StarModule ℝ A] in
 private theorem shear_identities (p q g : A)
-    (_hpq : p * q = q) (hqp : q * p = q)
+    (hqp : q * p = q)
     (hg : g * g = 1) (hq_g : g * q = -(q * g)) :
     let e := projectionEven g
     let o := projectionOdd g
@@ -106,10 +106,10 @@ theorem projection_B (p g : A) (hp : p*p=p) (hg : g*g=1)
 
 omit [StarRing A] [StarModule ℝ A] in
 theorem projection_shear_inverse (p q g : A)
-    (hpq : p*q=q) (hqp : q*p=q) (hg : g*g=1) (hqg : g*q= -(q*g)) :
+    (hqp : q*p=q) (hg : g*g=1) (hqg : g*q= -(q*g)) :
     projectionS q g * projectionSinv q g=1 ∧
       projectionSinv q g * projectionS q g=1 := by
-  obtain ⟨hu,hv,_⟩ := shear_identities p q g hpq hqp hg hqg
+  obtain ⟨hu,hv,_⟩ := shear_identities p q g hqp hg hqg
   let u := projectionEven g*q
   let v := projectionOdd g*q
   change (1+u)*(1-v)*(1+u)*((1-u)*(1+v)*(1-u))=1 ∧
@@ -310,7 +310,7 @@ theorem projection_X_eq (p q g zx zy : A)
   let U := 1+projectionEven g*q
   let S1 := U*(zx+zy)
   have hS : S=S0+S1 := by
-    obtain ⟨_,_,h⟩ := shear_identities p q g hpq hqp hg hgq
+    obtain ⟨_,_,h⟩ := shear_identities p q g hqp hg hgq
     simpa only [S,S0,S1,U,projectionS,projectionSzero,hz] using h
   have hS0 : star S0*g*S0=g*(1-p-q*q) :=
     projection_szero p q g hp hpq hqp hg hqs hps hgs hgp hgq
@@ -432,7 +432,7 @@ private theorem projection_defects (Ix Iy : Ideal A) [Ix.IsTwoSided] [Iy.IsTwoSi
 private theorem projection_for_X (Ix Iy : Ideal A) [Ix.IsTwoSided] [Iy.IsTwoSided]
     (hstar : ∀ x : A, star x ∈ Ix ↔ x ∈ Iy)
     (p q g u X : A)
-    (hp : p*p=p) (hpq : p*q=q) (hqp : q*p=q)
+    (hp : p*p=p) (hqp : q*p=q)
     (hg : g*g=1) (hps : star p=p) (hgs : star g=g)
     (hgp : g*p=p*g) (hgq : g*q= -(q*g))
     (hu : u*u=1) (hus : star u*u=g)
@@ -441,7 +441,7 @@ private theorem projection_for_X (Ix Iy : Ideal A) [Ix.IsTwoSided] [Iy.IsTwoSide
     projectionCongruent (projectionIdeal Ix Iy)
       (projectionFromA (projectionB p g) (projectionA q g u X)) := by
   obtain ⟨hBs,hB⟩ := projection_B p g hp hg hps hgs hgp
-  obtain ⟨hST,hTS⟩ := projection_shear_inverse p q g hpq hqp hg hgq
+  obtain ⟨hST,hTS⟩ := projection_shear_inverse p q g hqp hg hgq
   obtain ⟨_,hCiS,hCCi,hCiC⟩ := projection_Cinv (projectionS q g) (projectionSinv q g)
     g hST hTS hg hgs
   obtain ⟨hr,hs⟩ := projection_defects Ix Iy hstar (projectionB p g)
@@ -467,7 +467,7 @@ theorem projectionConstruct_valid (Ix Iy : Ideal A) [Ix.IsTwoSided] [Iy.IsTwoSid
     calc
       _ = (p*q*p)*p := congrArg (·*p) hqcorner
       _ = q := by rw [mul_assoc (p*q),hp,← hqcorner]
-  exact projection_for_X Ix Iy hstar p q g u _ hp hpq hqp hg hps hgs hgp hgq hu hus
+  exact projection_for_X Ix Iy hstar p q g u _ hp hqp hg hps hgs hgp hgq hu hus
     (projection_X_mem Ix Iy hstar p q g zx zy hzx hzy)
     (projection_X_eq p q g zx zy hp hpq hqp hg hqs hps hgs hgp hgq hz).symm
 
@@ -566,7 +566,7 @@ theorem projection_flat_parity_algebra (p q g u R : A)
   have hRB : R*B=Z := by simpa only [star_mul,hRs,hBs,hZs] using congrArg star hBR
   have hBZ : B*Z=R := by rw [← hBR,← mul_assoc,hB,one_mul]
   have hZB : Z*B=R := by simpa only [star_mul,hZs,hBs,hRs] using congrArg star hBZ
-  obtain ⟨_,_,hS'⟩ := shear_identities p q g hpq hqp hg hgq
+  obtain ⟨_,_,hS'⟩ := shear_identities p q g hqp hg hgq
   have hS : S=S0+R := by
     change S = S0 + (1+projectionEven g*q)*(p-q*q) at hS'
     rw [hS',← hR,add_mul,one_mul,mul_assoc,hqR,mul_zero,add_zero]
@@ -596,7 +596,7 @@ theorem projection_flat_parity_algebra (p q g u R : A)
         rw [hR]
         noncomm_ring
   have hBC : B-C=Z+Z := by rw [hC]; noncomm_ring
-  obtain ⟨hST,hTS⟩ := projection_shear_inverse p q g hpq hqp hg hgq
+  obtain ⟨hST,hTS⟩ := projection_shear_inverse p q g hqp hg hgq
   change S*T=1 at hST
   change T*S=1 at hTS
   obtain ⟨_,_,_,hCiC⟩ := projection_Cinv S T g hST hTS hg hgs
@@ -818,6 +818,6 @@ theorem projectionPath_parity_valid (Ix Iy : Ideal A) [Ix.IsTwoSided] [Iy.IsTwoS
       calc
         _ = (1-t) • (X+star X)+t • (g*R+g*R) := by rw [hX,← hBC]; module
         _ = _ := by module
-    exact projection_for_X Ix Iy hstar p q g u _ hp hpq hqp hg hps hgs hgp hgq hu hus htI htBC
+    exact projection_for_X Ix Iy hstar p q g u _ hp hqp hg hps hgs hgp hgq hu hus htI htBC
 
 end Novikov

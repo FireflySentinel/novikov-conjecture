@@ -105,7 +105,7 @@ theorem evaluate_K_zeroFace_groupSum {n : ℕ} (R : RegularPathConnection G) (τ
     rw [totalTime_insert,add_zero]
   let F := fun g : Fin (n+2)→G => evaluateTerm C α p Q (i.insertNth 0 v) g x y h
   have hs := (evaluateTerm_summable C α p Q x y h (i.insertNth 0 v) _
-    (fixedCoefficientMajorant_nonneg L (by linarith) _ _ _) (hbound τ _ Q hc hd _ hu)).1.of_norm
+    (hbound τ _ Q hc hd _ hu)).1.of_norm
   let e := tupleCompressionEquiv G i
   have he : Summable (fun z : (Fin (n+1)→G)×G => F (e z)) := e.summable_iff.mpr hs
   change (∑' g, F g) = _

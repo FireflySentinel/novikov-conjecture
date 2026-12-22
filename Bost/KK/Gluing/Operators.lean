@@ -124,7 +124,7 @@ theorem compact (h : H.Full) {T : H.moduleObj.V →L[𝕜] H.moduleObj.V}
     (hp : ∀ x, H.left (T x) = U (H.left x))
     (hq : ∀ x, H.rightProj (T x) = V (H.rightProj x)) :
     T ∈ H.moduleObj.compactOperators := by
-  letI : Fact (IsCStar 𝕜 D.alg.carrier) := ⟨D.admissible.2.1⟩
+  let : Fact (IsCStar 𝕜 D.alg.carrier) := ⟨D.admissible.2.1⟩
   exact compact_of_components (H.firstComponent h) (H.secondComponent h)
     (fun x => Prod.norm_def x.val) ⟨T,ht⟩ hU hV hp hq
 

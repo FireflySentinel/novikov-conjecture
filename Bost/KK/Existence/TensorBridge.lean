@@ -46,7 +46,7 @@ local instance tensorBridge_productDReal : NormedAlgebra ℝ D := NormedAlgebra.
 variable (μ : Measure G) [IsHaarMeasure μ] [μ.InnerRegularCompactLTTop]
 
 include μ in
-omit [β.StronglyContinuous] [γ.StronglyContinuous] [μ.InnerRegularCompactLTTop] in
+omit [β.StronglyContinuous] [γ.StronglyContinuous] [μ.InnerRegularCompactLTTop] [T2Space G] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem exists_normContinuous_bridge {I : Type*} [Finite I] (i₀ : I) (hc : star c.operator=c.operator)
     (hd : star d.operator=d.operator) (hD : Continuous fun g : G => d.E.translate g d.operator)
     (Q : I → D) (hQs : ∀ i, star (Q i)=Q i) (hQO : ∀ i, Continuous fun g : G => (E).translate g (Q i))

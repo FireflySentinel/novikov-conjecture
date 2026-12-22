@@ -35,7 +35,7 @@ private theorem neg_odd {R : Type*} [Ring R] (a b : R) (h : a*b= -(b*a)) :
 def comparisonOneCorrection : (W).adjointable := -matrix (M) (comparisonOperator P 0)
 
 omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
-theorem comparisonOneCorrection_odd (_hc : Uniqueness.IsSA c) :
+theorem comparisonOneCorrection_odd :
     comparisonGrading c*comparisonOneCorrection c =
       -(comparisonOneCorrection c*comparisonGrading c) := by
   change matrix (M) comparisonGrade*(-matrix (M) (comparisonOperator P 0)) =

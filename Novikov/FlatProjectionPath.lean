@@ -843,17 +843,13 @@ private theorem ProjectionExpressionInterpretation.eval_difference {B : Type*} [
   let X := projectionInterpolatedX d F.remainder v
   let a := projectionA q g u X
   let ainv := (1+ci*star X)*b*c*t*u
-  have hpq : d.P*q=q := by
-    calc
-      _ = d.P*(d.P*q*d.P) := congrArg (d.P*·) hd.corner
-      _ = q := by rw [←mul_assoc,←mul_assoc,hd.projection,←hd.corner]
   have hqp : q*d.P=q := by
     calc
       _ = (d.P*q*d.P)*d.P := congrArg (·*d.P) hd.corner
       _ = q := by rw [mul_assoc (d.P*q),hd.projection,←hd.corner]
   obtain ⟨_,hb⟩ := projection_B d.P g hd.projection hd.grading_square hd.projection_star
     hd.grading_star hd.grading_commute
-  obtain ⟨hst,hts⟩ := projection_shear_inverse d.P q g hpq hqp hd.grading_square hd.grading_odd
+  obtain ⟨hst,hts⟩ := projection_shear_inverse d.P q g hqp hd.grading_square hd.grading_odd
   obtain ⟨_,hcis,hcci,hcic⟩ := projection_Cinv s t g hst hts hd.grading_square hd.grading_star
   have H := projectionDefectEquations b c ci s t u X g hb hcis hcic hcci hst hd.parity_square
     hd.parity_gram rfl hBC

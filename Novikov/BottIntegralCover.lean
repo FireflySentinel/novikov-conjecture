@@ -70,16 +70,16 @@ theorem innerSupported_index (p : C(Sphere,R)) (J : R) (hp : p*p=p) (hJ : star J
     (m N N₀ r : ℕ) (F : Finset LoopCircle) (c : ↥F → ℤ →₀ ℂ)
     (hN : N₀≤N) (hm : 4*N ≤ m)
     (hgood : ∀ s∈supportedSamplingFamilies e L he hL hLL heL hJ hJJ
-      (innerSourcePair J hJ hJJ p hp hpJ a),s.Good r F c N₀)
+      (innerSourcePair J p hp hpJ a),s.Good r F c N₀)
     (h : indexAdmissible m (innerSupported J hJ hJJ p hp hpJ e L he hL hLL heL a).pairing
       (sampledLaurent F c N (innerSupported J hJ hJJ p hp hpJ e L he hL hLL heL a).pairing
         (innerSupported J hJ hJJ p hp hpJ e L he hL hLL heL a).clutch.u)) :
-    ∃ hz : indexAdmissible m J (sampledLaurent F c N J (innerSourcePair J hJ hJJ p hp hpJ a).u),
+    ∃ hz : indexAdmissible m J (sampledLaurent F c N J (innerSourcePair J p hp hpJ a).u),
       (innerSupported J hJ hJJ p hp hpJ e L he hL hLL heL a).index m N F c h=
         (1:ℚ)⊗ₜ[ℤ] Witt.exterior (projectionForm e L he hL hLL heL)
           (Witt.map (constantStar Sphere R)
-            (finiteIndexClass m J hJ hJJ (sampledLaurent F c N J (innerSourcePair J hJ hJJ p hp hpJ a).u) hz)) := by
-  let z := innerSourcePair J hJ hJJ p hp hpJ a
+            (finiteIndexClass m J hJ hJJ (sampledLaurent F c N J (innerSourcePair J p hp hpJ a).u) hz)) := by
+  let z := innerSourcePair J p hp hpJ a
   let S := innerSupported J hJ hJJ p hp hpJ e L he hL hLL heL a
   let M := scalarCoefficient L (sphereConstantRing (Y:=Sphere) J)
   let y := supportedConstantRelativePair e L he hLL heL hJJ z
@@ -126,7 +126,7 @@ theorem beta_preimage_of_integralSwap (p : C(Sphere,R)) (J : R) (hp : p*p=p) (hJ
   let a₁ := outerLine p K₀ hp hK hKK hpJ hδ
   let a₀ := outerRef p K₀ hp hK hKK hpJ
   obtain ⟨U⟩ := exists_coefficientTransport J p hp hpJ
-  let z := innerSourcePair J hJ hJJ p hp hpJ U
+  let z := innerSourcePair J p hp hpJ U
   let L := Cut.scalarPairingFamily
   let e₁ := Cut.scalarLineFamily hδ
   let e₀ := Column.third K

@@ -103,7 +103,7 @@ theorem orbitAssemblyChainMap_natural {F E : Orbit G ⥤ AssemblyChainComplex} (
 def reducedAssemblyChain (valid : StrictProjectiveAdTransport) :
     reducedAssemblySourceChain (G := G) valid ⟶ reducedAssemblyTargetChain valid where
   app X := orbitAssemblyChainMap G ((orbitReducedSpectrumFunctor valid).obj X)
-  naturality X Y f := orbitAssemblyChainMap_natural ((orbitReducedSpectrumFunctor valid).map f)
+  naturality _ _ f := orbitAssemblyChainMap_natural ((orbitReducedSpectrumFunctor valid).map f)
 
 def reducedAssemblySource (valid : StrictProjectiveAdTransport) (j : ℤ) :
     StarObj.{0} ℂ G ⥤ AddCommGrpCat.{1} :=

@@ -327,7 +327,7 @@ theorem terminalChartColumn_memLp {d : ℕ} (F : ℝ → ℝ) {a : ℝ} (hF : Cd
     have hh := pow_le_pow_left₀ (Finset.sum_nonneg (fun _ _ => abs_nonneg _) : 0 ≤ scoreMass (terminalDerivative r _ _)) h' 2
     simp only [mul_pow,sq_abs] at hh
     exact hh.trans_eq (by dsimp [A,C]; ring)
-  exact cutNormalizedColumn_memLp w X hw0 hw hX A (hφ.const_mul _) (fun _ => by dsimp [A]; positivity) hbound
+  exact cutNormalizedColumn_memLp w X hw0 hw hX A (hφ.const_mul _) hbound
 
 end
 end Novikov

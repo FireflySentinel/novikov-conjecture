@@ -26,6 +26,7 @@ local instance cycleFactorKernelOperatorCStar : Fact (IsCStar 𝕜 Y.alg.carrier
 
 set_option backward.isDefEq.respectTransparency false
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonKernel_op_eq (x : (W).V) :
     (comparisonKernelSum c hc s).operator.val x=(comparisonKernelZero c hc s).operator.val x := by
   have h₀ : (diagAdj (M) (sumModule (M) (M)) (0,diagAdj (M) (M) (-0,-0))).val x=0 := by

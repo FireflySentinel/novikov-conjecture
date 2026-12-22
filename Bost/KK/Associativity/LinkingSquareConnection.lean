@@ -78,6 +78,7 @@ private theorem square_creation_eq {R : Type*} [CStarAlgebra R] (z t t' : R) (hz
     _ = t*(z*z) := mul_assoc _ _ _
     _ = t := ht'
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [Fact (IsCStar 𝕜 B)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem Z_sq_T₁ (hf : IsSA f) (hw : IsSA w) (hb : IsSA b) (x : v.E.hilbert.V) :
     ((q) I.Z*(q) I.Z)*(q) (I.T₁ x)=(q) (I.T₁ x) := by
   have hg : v.grading.val (v.grading.val x)=x := congrArg (fun a : v.E.hilbert.adjointable => a.val x) v.grading_square

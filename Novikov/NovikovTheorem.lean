@@ -87,7 +87,7 @@ section
 
 attribute [-instance] CategoryTheory.ReflQuiver.toQuiver
 
-theorem novikov (G : Type) [Group G] (d : ℕ)
+theorem smoothNovikov (G : Type) [Group G] (d : ℕ)
     (M M' : ClosedOrientedManifold d)
     (hM : PontryaginDef.IsSmoothAtlas M) (hM' : PontryaginDef.IsSmoothAtlas M')
     (ψ : ContinuousMap.HomotopyEquiv M'.space M.space)
@@ -100,9 +100,9 @@ theorem novikov (G : Type) [Group G] (d : ℕ)
     ∀ L L', PontryaginDef.IsSmoothHirzebruchLClass M i L →
       PontryaginDef.IsSmoothHirzebruchLClass M' i L' →
       cupCharacteristicNumber M' (TopCat.ofHom ψ.toFun ≫ f) (d - 4 * i) (4 * i)
-        (degree_split hi) x L' =
+        (Nat.sub_add_cancel hi) x L' =
       cupCharacteristicNumber M f (d - 4 * i) (4 * i)
-        (degree_split hi) x L := by
+        (Nat.sub_add_cancel hi) x L := by
   rcases Nat.eq_zero_or_pos i with rfl | hi0
   · exact novikov_zero_degree G d M M' ψ hψ f x
   obtain ⟨m, rfl⟩ : ∃ m, d = m+1 := ⟨d-1, by omega⟩

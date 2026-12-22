@@ -72,6 +72,7 @@ theorem continuous_inv_first {W : Type*} [TopologicalSpace W] {f : G × W → W}
     (h : Continuous f) : Continuous fun z : G × W => f (z.1⁻¹,z.2) :=
   h.comp (continuous_fst.inv.prodMk continuous_snd)
 
+omit [IsTopologicalGroup G] in
 theorem inner_product (g h : G) (a b : K) :
     innerIso V X (g*h) (a * compactAction (E) g b) =
       innerIso V X g a * plainAction V X g (innerIso V X h b) := by

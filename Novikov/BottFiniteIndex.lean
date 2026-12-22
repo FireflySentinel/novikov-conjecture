@@ -82,7 +82,7 @@ theorem exists_indexAdmissible {X : Type*} [TopologicalSpace X] [CompactSpace X]
       _ = ε := by unfold ε; ring
   intro z
   exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left
-    (compressedColumn_defect hm (radius_trunc R (u z)) (radius_trunc R (v z)) hM hOne hε
+    (compressedColumn_defect hm (radius_trunc R (u z)) (radius_trunc R (v z)) hM hOne
        (haM z) (hbM z) (hab z) (hba z)) (by norm_num)) hsmall
 
 
@@ -102,7 +102,7 @@ theorem indexAdmissible_trunc {X : Type*} [TopologicalSpace X] [CompactSpace X]
   exact h R hR m hm z
 
 omit [NormedAlgebra ℝ A] [StarModule ℝ A] in
-theorem coeff_sharp_pair (J : A) (_hJ : star J=J) (hJJ : J*J=1) (a : Laurent A) (k : ℤ) :
+theorem coeff_sharp_pair (J : A) (hJJ : J*J=1) (a : Laurent A) (k : ℤ) :
     star (coeff a (-k))*J=J*coeff (sharpLaurent J a) k := by
   rw [sharpLaurent_coeff]
   calc
@@ -115,8 +115,8 @@ def finiteIndexForm (m : ℕ) (J : A) (hJ : star J=J) (hJJ : J*J=1)
     (Cut.signedPairing (diag m J)) (idemFix_mul_self ha)
     (Cut.signedPairing_star _ (diag_star m J hJ)) (Cut.signedPairing_sq _ (diag_sq m J hJJ))
     (correctedColumn_orthogonal m a (sharpLaurent J a) J hJ
-      (coeff_sharp_pair J hJ hJJ a) (fun k => by
-        simpa only [sharpLaurent_involution J hJ hJJ] using coeff_sharp_pair J hJ hJJ (sharpLaurent J a) k))
+      (coeff_sharp_pair J hJJ a) (fun k => by
+        simpa only [sharpLaurent_involution J hJ hJJ] using coeff_sharp_pair J hJJ (sharpLaurent J a) k))
 
 def finiteIndexClass (m : ℕ) (J : A) (hJ : star J=J) (hJJ : J*J=1)
     (a : Laurent A) (ha : indexAdmissible m J a) : Witt A :=
@@ -136,8 +136,8 @@ theorem finiteIndexClass_constant {X : Type*} [TopologicalSpace X] [Preconnected
     (Cut.signedPairing (diag m J)) (fun z => idemFix_mul_self (hdef z))
     (Cut.signedPairing_star _ (diag_star m J hJ)) (Cut.signedPairing_sq _ (diag_sq m J hJJ))
     (fun z => correctedColumn_orthogonal m (a z) (sharpLaurent J (a z)) J hJ
-      (coeff_sharp_pair J hJ hJJ (a z)) (fun k => by
-        simpa only [sharpLaurent_involution J hJ hJJ] using coeff_sharp_pair J hJ hJJ (sharpLaurent J (a z)) k)) x y
+      (coeff_sharp_pair J hJJ (a z)) (fun k => by
+        simpa only [sharpLaurent_involution J hJ hJJ] using coeff_sharp_pair J hJJ (sharpLaurent J (a z)) k)) x y
   unfold finiteIndexClass
   rw [show Witt.ofData (finiteIndexForm m J hJ hJJ (a x) (hdef x))=
     Witt.ofData (finiteIndexForm m J hJ hJJ (a y) (hdef y)) from hclass]
@@ -163,12 +163,12 @@ theorem finiteIndexClass_negMonomial {m : ℕ} (hm : 0 < m) (p J : A) (hp : p*p=
   have he : finiteIndexForm m J hJ hJJ (monomial p (-1)) ha=endpointNegative m p J hp hJ hJJ hpJ := by
     apply HermitianFormData.ext'
     · change correctedColumn m (monomial p (-1)) (sharpLaurent J (monomial p (-1)))=_
-      rw [sharpLaurent_monomial J p hJ hJJ hpJ,neg_neg,correctedColumn_monomial_neg hm p J hp hJ hJJ hpJ]
+      rw [sharpLaurent_monomial J p hJJ hpJ,neg_neg,correctedColumn_monomial_neg p J hp hJ hJJ hpJ]
     · change Cut.signedPairing (diag m J)*correctedColumn m (monomial p (-1)) (sharpLaurent J (monomial p (-1)))=_
-      rw [sharpLaurent_monomial J p hJ hJJ hpJ,neg_neg,correctedColumn_monomial_neg hm p J hp hJ hJJ hpJ]
+      rw [sharpLaurent_monomial J p hJJ hpJ,neg_neg,correctedColumn_monomial_neg p J hp hJ hJJ hpJ]
       rfl
     · change correctedColumn m (monomial p (-1)) (sharpLaurent J (monomial p (-1)))*Cut.signedPairing (diag m J)=_
-      rw [sharpLaurent_monomial J p hJ hJJ hpJ,neg_neg,correctedColumn_monomial_neg hm p J hp hJ hJJ hpJ]
+      rw [sharpLaurent_monomial J p hJJ hpJ,neg_neg,correctedColumn_monomial_neg p J hp hJ hJJ hpJ]
       rfl
   rw [finiteIndexClass,he,endpointNegative_class,endpointPart_corner m ⟨0,hm⟩ rfl]
   rw [← AddMonoidHom.comp_apply,Witt.flatten_comp_corner,AddMonoidHom.id_apply]

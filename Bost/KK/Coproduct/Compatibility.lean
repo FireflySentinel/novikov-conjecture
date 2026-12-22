@@ -51,9 +51,10 @@ variable (hc : ∀ i, star (c i).operator = (c i).operator)
 
 abbrev familyN (i : ι) : (X i).Cycle Y := normalize (c i) (hc i)
 
-omit [Countable ι] [Fact (IsCStar 𝕜 Y.alg.carrier)] in
+omit [Countable ι] [Fact (IsCStar 𝕜 Y.alg.carrier)] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem boundN (i : ι) : ‖(familyN c hc i).operator‖ ≤ 1 := normalize_bound (c i) (hc i)
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem normalize_summed_op :
     (cycle (familyN c hc) zero_le_one (boundN c hc)).operator.val =
     (normalize (cycle c zero_le_one kc) (cycle_selfAdjoint c zero_le_one kc hc)).operator.val := by

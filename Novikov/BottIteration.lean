@@ -24,46 +24,45 @@ def errorMultiplier (C V : ℝ) : ℕ → ℝ
 theorem argumentBound_nonneg {L C V : ℝ} (hL : 0 ≤ L) (hC : 0 ≤ C) (hV : 0 ≤ V) :
     0 ≤ argumentBound L C V := by unfold argumentBound; positivity
 
-theorem stepBound_nonneg {L M : ℝ} (hL : 0 ≤ L) (_hM : 0 ≤ M) :
+theorem stepBound_nonneg {L M : ℝ} (hL : 0 ≤ L) :
     0 ≤ stepBound L M := by unfold stepBound; positivity
 
-theorem stepErrorFactor_nonneg {L M : ℝ} (hL : 0 ≤ L) (hM : 0 ≤ M) :
+theorem stepErrorFactor_nonneg {L M : ℝ} (hL : 0 ≤ L) :
     0 ≤ stepErrorFactor L M := by
-  have h := stepBound_nonneg hL hM
+  have h := stepBound_nonneg (M := M) hL
   unfold stepErrorFactor
   positivity
 
-theorem normGrowth_nonneg {C V : ℝ} (hC : 0 ≤ C) (hV : 0 ≤ V) :
+theorem normGrowth_nonneg {C V : ℝ} (hV : 0 ≤ V) :
     ∀ n, 0 ≤ normGrowth C V n := by
   intro n
-  induction n with
+  cases n with
   | zero => exact hV
-  | succ n ih => exact stepBound_nonneg (by positivity) (argumentBound_nonneg (by positivity) hC ih)
+  | succ n => exact stepBound_nonneg (by positivity)
 
-theorem errorMultiplier_nonneg {C V : ℝ} (hC : 0 ≤ C) (hV : 0 ≤ V) :
+theorem errorMultiplier_nonneg {C V : ℝ} :
     ∀ n, 0 ≤ errorMultiplier C V n := by
   intro n
   induction n with
   | zero => simp [errorMultiplier]
-  | succ n ih => exact mul_nonneg (stepErrorFactor_nonneg (by positivity)
-      (argumentBound_nonneg (by positivity) hC (normGrowth_nonneg hC hV n))) ih
+  | succ n ih => exact mul_nonneg (stepErrorFactor_nonneg (by positivity)) ih
 
-theorem argumentBound_mono {L C V V' : ℝ} (hL : 0 ≤ L) (hC : 0 ≤ C) (_hV : 0 ≤ V)
+theorem argumentBound_mono {L C V V' : ℝ} (hL : 0 ≤ L) (hC : 0 ≤ C)
     (h : V ≤ V') : argumentBound L C V ≤ argumentBound L C V' := by
   unfold argumentBound
   gcongr
 
-theorem stepBound_mono {L M M' : ℝ} (_hL : 0 ≤ L) (hM : 0 ≤ M) (h : M ≤ M') :
+theorem stepBound_mono {L M M' : ℝ} (hM : 0 ≤ M) (h : M ≤ M') :
     stepBound L M ≤ stepBound L M' := by
   unfold stepBound
   gcongr
 
 theorem stepErrorFactor_mono {L M M' : ℝ} (hL : 0 ≤ L) (hM : 0 ≤ M) (h : M ≤ M') :
     stepErrorFactor L M ≤ stepErrorFactor L M' := by
-  have h₁ := stepBound_nonneg hL hM
-  have h₂ := stepBound_nonneg hL (hM.trans h)
+  have h₁ := stepBound_nonneg (M := M) hL
+  have h₂ := stepBound_nonneg (M := M') hL
   unfold stepErrorFactor
-  gcongr; exact stepBound_mono hL hM h
+  gcongr; exact stepBound_mono hM h
 
 variable {G A ι : Type*} [Group G] [NonUnitalCStarAlgebra A]
   {α : IsometricAction ℂ G A} [α.PreservesStar] [Fintype ι] [DecidableEq ι]
@@ -106,10 +105,10 @@ theorem sphereTower_norm_error
     let M := argumentBound L C (qn vn)
     let M' := argumentBound L C Vn
     have hL : 1 ≤ L := one_le_pow₀ (by norm_num)
-    have hVn : 0 ≤ Vn := normGrowth_nonneg hC hV n
-    have hEn : 0 ≤ En := mul_nonneg (errorMultiplier_nonneg hC hV n) hE
+    have hVn : 0 ≤ Vn := normGrowth_nonneg (C := C) hV n
+    have hEn : 0 ≤ En := mul_nonneg (errorMultiplier_nonneg (C := C) (V := V) n) hE
     have ⟨hvn,hen⟩ : qn vn ≤ Vn ∧ qn (vn*vn-vn) ≤ En := ih (by omega) xn
-    have hM : M ≤ M' := argumentBound_mono (by linarith) hC (apply_nonneg qn _) hvn
+    have hM : M ≤ M' := argumentBound_mono (by linarith) hC hvn
     have hM0 : 0 ≤ M := argumentBound_nonneg (by linarith) hC (apply_nonneg qn _)
     have hqnReal := copySeminorm_smul_le q hreal n
     have hqnComplex := copySeminorm_smul_le q hcomplex n
@@ -146,7 +145,7 @@ theorem sphereTower_norm_error
         change qn' (Matrix.comp _ _ _ _ _ (Column.third _) * Matrix.comp _ _ _ _ _ (Column.third _) -
           Matrix.comp _ _ _ _ _ (Column.third _)) ≤ _
         rw [hIdem,sub_self,map_zero]
-        exact mul_nonneg (errorMultiplier_nonneg hC hV _) hE
+        exact mul_nonneg (errorMultiplier_nonneg (C := C) (V := V) _) hE
     | coe p =>
       let D := cutoffChi zn (n+1) (delta m) shift p.2
       let H := cutoffEta zn (n+1) (delta m) shift p.2
@@ -159,14 +158,14 @@ theorem sphereTower_norm_error
       constructor
       · change qn' (Matrix.comp _ _ _ _ _ F) ≤ _
         rw [copySeminorm_comp]
-        exact hF.trans (stepBound_mono (by linarith) hM0 hM)
+        exact hF.trans (stepBound_mono hM0 hM)
       · let f := Matrix.compRingEquiv (Fin 3) (IndexCopies ι n) B
         change qn' (f F*f F-f F) ≤ _
         rw [← map_mul,← map_sub]
         change qn' (Matrix.comp _ _ _ _ _ (F*F-F)) ≤ _
         rw [copySeminorm_comp]
         have hfact := stepErrorFactor_mono (by linarith : 0 ≤ L) hM0 hM
-        have hfact0 := stepErrorFactor_nonneg (by linarith : 0 ≤ L) hM0
+        have hfact0 := stepErrorFactor_nonneg (M := M) (by linarith : 0 ≤ L)
         refine hFerror.trans ((mul_le_mul hfact hen (apply_nonneg qn _) (hfact0.trans hfact)).trans_eq ?_)
         change stepErrorFactor L M' * En = (stepErrorFactor L M' * errorMultiplier C V n) * E
         unfold En

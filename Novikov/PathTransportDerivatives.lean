@@ -22,7 +22,7 @@ theorem coordinateDerivatives_add (l : List ℤ) (f g : (ℤ→ℝ)→ℝ) (hf :
     exact Gr.pd_add ((form_coordinate_derivs_smooth l _ hf).of_le (by simp)) ((form_coordinate_derivs_smooth l _ hg).of_le (by simp)) i v
 
 theorem coordinateDerivatives_product_bound (l : List ℤ) (f g : (ℤ→ℝ)→ℝ) (hf : Gr.CD ∞ f) (hg : Gr.CD ∞ g)
-    (v : ℤ→ℝ) (A B : ℝ) (hA : 0 ≤ A) (_hB : 0 ≤ B)
+    (v : ℤ→ℝ) (A B : ℝ) (hA : 0 ≤ A)
     (h : ∀ r : List ℤ, r.length ≤ l.length → |formCoordinateDerivs r f v| ≤ A ∧ |formCoordinateDerivs r g v| ≤ B) :
     |formCoordinateDerivs l (fun w=>f w*g w) v|  ≤  (2:ℝ)^l.length*A*B := by
   induction l using List.reverseRecOn generalizing f g with
@@ -55,7 +55,7 @@ theorem coordinateDerivatives_product_bound (l : List ℤ) (f g : (ℤ→ℝ)→
     · exact hf.mul (hg.pd (by simp) i)
 
 theorem coordinateDerivatives_exp_bound (s : ℕ) (M : ℝ) (hM : 0 ≤ M) :
-    ∃ A : ℝ, 0 ≤ A ∧ ∀ (f : (ℤ→ℝ)→ℝ) (_hf : Gr.CD ∞ f) (v : ℤ→ℝ),
+    ∃ A : ℝ, 0 ≤ A ∧ ∀ (f : (ℤ→ℝ)→ℝ), Gr.CD ∞ f → ∀ (v : ℤ→ℝ),
       (∀ l : List ℤ, l.length ≤ s → |formCoordinateDerivs l f v| ≤ M) →
       ∀ l : List ℤ, l.length ≤ s → |formCoordinateDerivs l (fun w=>Real.exp (f w)) v| ≤ A := by
   induction s with
@@ -84,7 +84,7 @@ theorem coordinateDerivatives_exp_bound (s : ℕ) (M : ℝ) (hM : 0 ≤ M) :
         rw [he']
         have hl₂ : l.length=s := by simp at hl hl'; omega
         have hb := coordinateDerivatives_product_bound l (Gr.pd i f) (fun w=>Real.exp (f w)) (hf.pd (by simp) i)
-          (Gr.CD.comp Real.contDiff_exp hf) v M A hM hA (by
+          (Gr.CD.comp Real.contDiff_exp hf) v M A hM (by
             intro r hr
             refine ⟨?_,he r (by omega)⟩
             have H := hM' (r++[i]) (by simp; omega)
@@ -114,7 +114,7 @@ theorem regular_motionDerivs_le (R : RegularPathConnection G) (s : ℕ) :
     · exact ⟨(h τ n labels v hv u hu I l hsmall).1.trans (le_max_left _ _),(h τ n labels v hv u hu I l hsmall).2.trans (le_max_left _ _)⟩
     · exact ⟨(h' τ n labels v hv u hu I l (by omega)).2.1.trans (le_max_right _ _),(h' τ n labels v hv u hu I l (by omega)).2.2.2.trans (le_max_right _ _)⟩
 
-theorem regular_interval_derivative_bounds (R : RegularPathConnection G) (T : ℝ) (_hT : 0 ≤ T) (s : ℕ) :
+theorem regular_interval_derivative_bounds (R : RegularPathConnection G) (T : ℝ) (s : ℕ) :
     ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ τ n labels (v : Fin n→ℝ), validCutCoordinates v →
       ∀ u : ℝ≥0, (u:ℝ) ≤ T → ∀ I (l : List ℤ), l.length ≤ s →
       let c := pulledConnectionCoeff (chartAxes n) (n:ℤ) ((R.connection τ).coeff (n+1) (Fin.snoc labels 1))

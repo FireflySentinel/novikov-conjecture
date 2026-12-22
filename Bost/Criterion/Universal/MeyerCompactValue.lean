@@ -60,6 +60,7 @@ variable (hcomp : ∀ a : X.alg.carrier, (repHom c a).val∈c.E.hilbert.compactO
   (hgrade : c.grading=1)
 
 include hH hgrade in
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem cycleValue_compact :
     letI : IsIso (F.map (X:=Y) (Y:=K) m) := hM Y s.cornerData
     cycleValue hM hE c hc s =

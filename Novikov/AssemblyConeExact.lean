@@ -19,6 +19,7 @@ namespace Novikov.KK
 
 variable {G : Type} [Group G] [Countable G] [TopologicalSpace G] [DiscreteTopology G]
 
+omit [Countable G] [DiscreteTopology G] in
 theorem orbitSpectrumPointwise_incl_proj (valid : StrictProjectiveAdTransport) (K : Orbit G)
     {A B : Obj.{0} ℂ G} (f : EquivHom A B) :
     (orbitSpectrumPointwiseChain valid K).map (KKCone.incl f) ≫
@@ -187,7 +188,8 @@ theorem forall_int_of_parity {P : ℤ → Prop} (h₀ : ∀ m : ℤ, P (2*m)) (h
   · exact h₀ m
   · exact h₁ m
 
-def coefficientConeExact_of_identityCones (K : Orbit G)
+include e in
+theorem coefficientConeExact_of_identityCones (K : Orbit G)
     (h : ∀ B : Obj.{0} ℂ G, QuasiIso (Banach.extensionChainCofiberMap
       ((orbitSpectrumPointwiseChain valid K).map (KKCone.incl (EquivHom.id B)))
       ((orbitSpectrumPointwiseChain valid K).map (KKCone.proj (EquivHom.id B)))
@@ -196,7 +198,7 @@ def coefficientConeExact_of_identityCones (K : Orbit G)
   zero f := orbitSpectrumPointwise_incl_proj valid K f
   cofiber f := orbitSpectrumPointwise_coneQuasiIso e K h f
 
-def coefficientConeExact_of_oddCrossedCone (K : Orbit G)
+theorem coefficientConeExact_of_oddCrossedCone (K : Orbit G)
     (hθ : ∀ (B : Obj.{0} ℂ G) (m : ℤ), Function.Bijective (homologyMap
       (Banach.stableBanachExtensionCofiberMap (Banach.coneEnd (Bost.CrossedProduct
         (B.alg.action.restrict (MulAction.stabilizer G ((1 : G) : G ⧸ K.subgroup)).subtype))))

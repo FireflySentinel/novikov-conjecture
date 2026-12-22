@@ -64,7 +64,7 @@ theorem normalizedCombination_positive {a b c X Y Z p : D}
     (hcx : Commute Z a) (hcy : Commute Z b) (hcz : Commute Z c)
     (hab : Commute b a) (hac : Commute c a) (hbc : Commute c b)
     (hpH : Commute p (a*X+b*Y+c*Z))
-    (_hpa : Commute p a) (hpb : Commute p b) (hpc : Commute p c)
+    (hpb : Commute p b) (hpc : Commute p c)
     (hx : a*(X*X-1)*star p=0) (hy : b*(Y*Y-1)*star p=0) (hz : c*(Z*Z-1)*star p=0)
     (hXY : 0≤p*(a*(X*Y+Y*X))*star p) (hXZ : 0≤p*(a*(X*Z+Z*X))*star p)
     (hYZ : 0≤p*(b*(Y*Z+Z*Y))*star p)

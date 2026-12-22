@@ -160,8 +160,7 @@ theorem witt_halved (a : HermitianFormData R ι) : Witt.ofData (halvedForm a)=Wi
     rw [Matrix.mul_smul,Matrix.smul_mul,pp,pp]
   · change (c⁻¹ • a.projection)*(c • a.projection)=a.projection
     rw [Matrix.smul_mul,Matrix.mul_smul,smul_smul,inv_mul_cancel₀ hc0,one_smul,pp]
-  · change (c • a.projection)*(c⁻¹ • a.projection)=a.projection
-    rw [Matrix.smul_mul,Matrix.mul_smul,smul_smul,mul_inv_cancel₀ hc0,one_smul,pp]
+  · rw [Matrix.smul_mul,Matrix.mul_smul,smul_smul,mul_inv_cancel₀ hc0,one_smul,pp]
   · change (c • a.projection)ᴴ*a.gram*(c • a.projection)=(2 : ℂ) • a.gram
     rw [conjTranspose_smul,hs,Matrix.smul_mul,Matrix.smul_mul,Matrix.mul_smul,smul_smul,hc,a.gram_corner]
 
@@ -504,6 +503,7 @@ def mapSumFace (x1 y1 : HermitianFormData S ι) (V : x1.Isometry y1) (x : Hermit
       simp only [Matrix.zero_mul,add_zero,zero_add,Matrix.mul_neg,neg_zero,Up]
     rw [m,n,Matrix.mul_neg,Matrix.neg_mul,← Matrix.mul_assoc,c,Matrix.mul_assoc,inverse_mul_adjoint]
 
+omit [Algebra ℂ S] [StarModule ℂ S] [Algebra ℂ T] [StarModule ℂ T] in
 theorem mapSumFace_isEq (x1 y1 : HermitianFormData S ι) (V1 : x1.Isometry y1) (x : HermitianFormData T ι)
     (U : x.Isometry x) (h1 : x1.map (starHom g hg)=x) (h2 : y1.map (starHom g hg)=x)
     (hV : V1.forward.map g=U.forward)

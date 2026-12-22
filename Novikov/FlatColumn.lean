@@ -26,7 +26,7 @@ def flatColumn (zeroMonomial : X → Prop) (w : X → ℝ) (J : R) (c : X → R)
     (w x.2 / w x.1) • sharp J (c x.2) else 0
 
 omit [Algebra ℝ R] [StarModule ℝ R] in
-theorem sharp_mul_projection (J p c : R) (_hJ : star J = J) (hpJ : star p * J = J * p)
+theorem sharp_mul_projection (J p c : R) (hpJ : star p * J = J * p)
     (hpc : p*c=c) : sharp J c * p = sharp J c := by
   have hc : star c * star p = star c := by simpa [star_mul] using congrArg star hpc
   unfold sharp
@@ -38,13 +38,13 @@ theorem sharp_mul_projection (J p c : R) (_hJ : star J = J) (hpJ : star p * J = 
 
 omit [Fintype X] [DecidableEq X] [StarModule ℝ R] in
 theorem flatColumn_corner (zeroMonomial : X → Prop) (w : X → ℝ) (J p : R) (c : X → R)
-    (hJ : star J=J) (hpJ : star p * J = J*p) (hpc : ∀ x, p*c x=c x) :
+    (hpJ : star p * J = J*p) (hpc : ∀ x, p*c x=c x) :
     flatColumn zeroMonomial w J c * scalarUnit p = flatColumn zeroMonomial w J c := by
   classical
   ext x u
   cases u
   simp [Matrix.mul_apply, scalarUnit, flatColumn]
-  split_ifs <;> simp [ sharp_mul_projection J p _ hJ hpJ (hpc x.2)]
+  split_ifs <;> simp [ sharp_mul_projection J p _ hpJ (hpc x.2)]
 
 omit [StarRing R] [Algebra ℝ R] [StarModule ℝ R] in
 theorem mul_pair_rect {U : Type*} (deg : X → ZMod 2) (J : R) (a : Matrix U (X × X) R)

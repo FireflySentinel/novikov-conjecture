@@ -401,9 +401,10 @@ theorem gramRangeProjection_sq (p Jp : Matrix ι ι R) (Jq : Matrix κ κ R)
       simp only [Matrix.mul_assoc]
     _ = _ := by rw [hr, Matrix.mul_assoc i r p, hrp]
 
+omit [DecidableEq κ] in
 theorem gramRangeProjection_orthogonal (Jp : Matrix ι ι R) (Jq : Matrix κ κ R)
     (hJp : Jpᴴ = Jp) (hJp₂ : Jp * Jp = 1) (hJq : Jqᴴ = Jq)
-    (_hJq₂ : Jq * Jq = 1) (i : Matrix κ ι R) (r : Matrix ι ι R)
+    (i : Matrix κ ι R) (r : Matrix ι ι R)
     (hrorth : rᴴ * Jp = Jp * r) :
     (gramRangeProjection Jp Jq i r)ᴴ * Jq = Jq * gramRangeProjection Jp Jq i r := by
   rw [gramRangeProjection, gramRangeProjection_adjoint Jp Jq hJp₂ i r hrorth]
@@ -420,7 +421,7 @@ def gramRangeIsometry (p Jp : Matrix ι ι R) (Jq : Matrix κ κ R)
     (projectionForm p Jp hp hJp hJp₂ hporth).Isometry
     (projectionForm (gramRangeProjection Jp Jq i r) Jq
       (gramRangeProjection_sq p Jp Jq i r hrp hr) hJq hJq₂
-      (gramRangeProjection_orthogonal Jp Jq hJp hJp₂ hJq hJq₂ i r hrorth)) := by
+      (gramRangeProjection_orthogonal Jp Jq hJp hJp₂ hJq i r hrorth)) := by
   apply projectionIsometry _ _ _ _ _ _ _ _ _ _ _ _ (i * r) (r * adjointBetween Jp Jq i)
   · rw [Matrix.mul_assoc, hrp]
   · rw [← Matrix.mul_assoc, hpr]

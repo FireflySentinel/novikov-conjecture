@@ -92,17 +92,17 @@ def projectiveLift (j : ℤ) : Obj.{0} ℂ G ⥤ AddCommGrpCat.{1} :=
 
 instance projectiveLift_additive (j : ℤ) : (projectiveLift (G := G) j).Additive := by
   by_cases h : j % 2 = 0
-  · rw [projectiveLift, if_pos h]
+  · rw [projectiveLift, ite_eq_left h]
     infer_instance
-  · rw [projectiveLift, if_neg h]
+  · rw [projectiveLift, ite_eq_right h]
     infer_instance
 
 instance projectiveLift_preservesCountable (j : ℤ) {ι : Type} [Countable ι] :
     PreservesColimitsOfShape (Discrete ι) (projectiveLift (G := G) j) := by
   by_cases h : j % 2 = 0
-  · rw [projectiveLift, if_pos h]
+  · rw [projectiveLift, ite_eq_left h]
     infer_instance
-  · rw [projectiveLift, if_neg h]
+  · rw [projectiveLift, ite_eq_right h]
     infer_instance
 
 theorem projectiveLift_coneExact (j : ℤ)
@@ -113,9 +113,9 @@ theorem projectiveLift_coneExact (j : ℤ)
     Function.Exact ((projectiveLift (G := G) j).map (KKCone.S.map t.w))
       ((projectiveLift (G := G) j).map t.u) := by
   by_cases h : j % 2 = 0
-  · rw [projectiveLift, if_pos h]
+  · rw [projectiveLift, ite_eq_left h]
     exact projectiveEvenLift_coneExact ht
-  · rw [projectiveLift, if_neg h]
+  · rw [projectiveLift, ite_eq_right h]
     exact oddLift_coneExact ht
 
 def oddLiftSuspensionIso : suspension ⋙ oddLift (G := G) ≅ F0LiftUlift (G := G) :=
@@ -131,10 +131,10 @@ def projectiveLiftSuspensionIso (j : ℤ) :
     suspension ⋙ projectiveLift (G := G) j ≅ projectiveLift (G := G) (j+1) := by
   by_cases h : j % 2 = 0
   · have h' : (j+1) % 2 ≠ 0 := by omega
-    simp only [projectiveLift, if_pos h, if_neg h']
+    simp only [projectiveLift, ite_eq_left h, ite_eq_right h']
     exact Iso.refl _
   · have h' : (j+1) % 2 = 0 := by omega
-    simp only [projectiveLift, if_neg h, if_pos h']
+    simp only [projectiveLift, ite_eq_right h, ite_eq_left h']
     exact oddLiftSuspensionIso
 
 end Novikov.KK

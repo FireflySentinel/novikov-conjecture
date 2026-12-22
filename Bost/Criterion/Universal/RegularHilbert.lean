@@ -57,15 +57,18 @@ local notation "L" => Lp 𝕜 2 (μ)
 def scalarShift (g : G) : L →ₗᵢ[𝕜] L :=
   Lp.compMeasurePreservingₗᵢ 𝕜 (fun t => g⁻¹*t) (measurePreserving_mul_left μ g⁻¹)
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem scalarShift_ae (g : G) (x : L) :
     (scalarShift K g x : G → 𝕜) =ᵐ[μ] fun t => x (g⁻¹*t) :=
   Lp.coeFn_compMeasurePreserving _ _
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem scalarShift_one (x : L) : scalarShift K 1 x=x := by
   apply Lp.ext
   filter_upwards [scalarShift_ae K 1 x] with t ht
   rw [ht,inv_one,one_mul]
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem scalarShift_mul (g h : G) (x : L) : scalarShift K (g*h) x=scalarShift K g (scalarShift K h x) := by
   apply Lp.ext
   filter_upwards [scalarShift_ae K (g*h) x,scalarShift_ae K g (scalarShift K h x),
@@ -76,6 +79,7 @@ def scalarShiftIso (g : G) : L ≃ₗᵢ[𝕜] L :=
   LinearIsometryEquiv.ofSurjective (scalarShift K g) (fun x => ⟨scalarShift K g⁻¹ x,by
     rw [← scalarShift_mul,mul_inv_cancel,scalarShift_one]⟩)
 
+omit [T2Space G] [SecondCountableTopology G] in
 theorem scalarShift_continuous (x : L) : Continuous fun g : G => scalarShift K g x := by
   let F : C(G, C(G, G)) := (⟨fun z : G × G => z.1⁻¹ * z.2, continuous_fst.inv.mul continuous_snd⟩ : C(G × G, G)).curry
   exact continuous_const.compMeasurePreservingLp F.continuous
@@ -83,6 +87,7 @@ theorem scalarShift_continuous (x : L) : Continuous fun g : G => scalarShift K g
 
 def scalarUnit : L := indicatorConstLp 2 K.isCompact.measurableSet (by rw [haarMeasure_self]; exact ENNReal.one_ne_top) (1:𝕜)
 
+omit [LocallyCompactSpace G] [SecondCountableTopology G] in
 theorem scalarUnit_norm : ‖scalarUnit (𝕜:=𝕜) K‖=1 := by
   rw [scalarUnit,norm_indicatorConstLp (by norm_num : (2:ℝ≥0∞)≠0) ENNReal.ofNat_ne_top]
   simp [measureReal_def,haarMeasure_self]
@@ -90,10 +95,10 @@ theorem scalarUnit_norm : ‖scalarUnit (𝕜:=𝕜) K‖=1 := by
 def regularHilbert : GHilbertSpace 𝕜 G where
   H := L
   separable := by
-    letI : MeasureTheory.IsSeparable (μ) := inferInstance
-    letI : Fact (1 ≤ (2:ℝ≥0∞)) := ⟨by norm_num⟩
-    letI : Fact ((2:ℝ≥0∞) ≠ ∞) := ⟨by norm_num⟩
-    letI : SecondCountableTopology L := inferInstance
+    let : MeasureTheory.IsSeparable (μ) := inferInstance
+    let : Fact (1 ≤ (2:ℝ≥0∞)) := ⟨by norm_num⟩
+    let : Fact ((2:ℝ≥0∞) ≠ ∞) := ⟨by norm_num⟩
+    let : SecondCountableTopology L := inferInstance
     exact SecondCountableTopology.to_separableSpace
   U :=
     { toFun := fun g => (scalarShift K g).toContinuousLinearMap

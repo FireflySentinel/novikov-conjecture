@@ -36,7 +36,7 @@ theorem left_hom_class {Z Z' B : Obj.{u} 𝕜 G} (f : EquivHom Z Z') (d : Z'.Cyc
     (hd : Uniqueness.IsSA d) :
     ofHom f ≫ cls d=cls (d.homPullback f.toHom f.norm_le f.equivariant) := by
   obtain ⟨e,he,he'⟩ := exists_isKasparovProduct_homCycle
-    Z'.admissible.2.1 Z.admissible.2.1 B.admissible.2.1 f.toHom f.norm_le f.equivariant d hd
+    Z'.admissible.2.1 B.admissible.2.1 f.toHom f.norm_le f.equivariant d hd
   rw [ofHom_eq_of_isHomomorphismCycle f _ (isHomomorphismCycle_homCycle Z'.admissible.2.1 f.toHom f.norm_le f.equivariant),
     comp_eq_of_isKasparovProduct _ _ _ he]
   exact he'

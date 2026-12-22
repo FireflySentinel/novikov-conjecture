@@ -72,7 +72,7 @@ instance kernelStronglyContinuous : (action p).StronglyContinuous :=
   ⟨fun a => (IsometricAction.StronglyContinuous.continuous_orbit (α := X.alg.action) a.val).subtype_mk _⟩
 
 instance kernelSeparability : SeparableSpace (sub p) := by
-  haveI : SecondCountableTopology X.alg.carrier := UniformSpace.secondCountable_of_separable X.alg.carrier
+  have : SecondCountableTopology X.alg.carrier := UniformSpace.secondCountable_of_separable X.alg.carrier
   infer_instance
 
 instance kernelRealScalarTower : IsScalarTower ℝ (sub p) (sub p) :=

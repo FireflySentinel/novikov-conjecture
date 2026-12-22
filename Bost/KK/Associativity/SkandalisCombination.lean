@@ -80,6 +80,6 @@ theorem skandalisCombination_local {m u X Y Z p : D}
       _ = _ := by rw [((Commute.one_right m).sub_right hmu).eq]
   have hyz : 0 ≤ p*(b*(Y*Z+Z*Y))*star p := he ▸ hYZ
   exact normalizedCombination_positive ha hb hc hsum hX hY hZ hXa hXb hXc hYa hYb hYc hZa hZb hZc
-    hab.symm hac.symm hbc.symm hpH hpa hpb hpc hxa hyb hzc hxy hxz hyz hZY
+    hab.symm hac.symm hbc.symm hpH hpb hpc hxa hyb hzc hxy hxz hyz hZY
 
 end Bost.KK.Associativity

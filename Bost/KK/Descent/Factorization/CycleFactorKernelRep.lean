@@ -44,6 +44,7 @@ private theorem matrix_single_compact
     first | exact N.compactOperators.zero_mem | exact h
 
 include s in
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonKernel_rep_compact (a : (J).alg.carrier) :
     (comparisonKernelCycle c hc).representation a∈(W).compactOperators := by
   change (TripleModule.matrix (M) (comparisonRepMatrix c hc ((comparisonKernelInclusion c hc).toHom a))).val ∈ _

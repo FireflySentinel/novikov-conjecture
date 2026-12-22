@@ -37,6 +37,7 @@ theorem endpoint_grading_matrix :
       comparisonGrade*endpointUnitaryMatrix c := by
   exact endpointMatrix_grading P Q c.grading (evenProjection_mul_grading c) (otherProjection_mul_grading c)
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem endpoint_rep_matrix (a : X.alg.carrier) :
     endpointUnitaryMatrix c*comparisonRep (repHom c a) 0 0 0 0 =
       comparisonRep (Q*repHom c a) 0 0 0 (evenRep c a)*endpointUnitaryMatrix c := by
@@ -53,6 +54,7 @@ theorem endpoint_rep_matrix (a : X.alg.carrier) :
   exact endpointMatrix_rep P Q (repHom c a) hp' hq' he hz
 
 include hc in
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem endpoint_op_matrix :
     endpointUnitaryMatrix c*comparisonRep (-c.operator) 0 0 0 0 =
       comparisonOperator 0 (c.operator*Q)*endpointUnitaryMatrix c := by

@@ -164,8 +164,8 @@ theorem projectedUnitary_inverse (u v p : D) (hp : p*p=p) (huv : u*v=1) (hvu : v
   constructor <;> simp only [mul_add,add_mul,h₁,h₂,h₃,h₄,h₅,h₆,hq,add_zero,zero_add,add_sub_cancel]
 
 omit [NormedAlgebra ℝ D] [CompleteSpace D] [StarModule ℝ D] [ContinuousStar D] in
-theorem projectedUnitary_orthogonal (u v p J : D) (_hp : p*p=p)
-    (_hJ : star J=J) (_hJJ : J*J=1) (hpJ : star p*J=J*p)
+theorem projectedUnitary_orthogonal (u v p J : D)
+    (hpJ : star p*J=J*p)
     (huv : u*v=1) (hvu : v*u=1) (hup : Commute u p) (huJ : star u*J*u=J) :
     star (projectedUnitary u p)*J=J*projectedUnitary v p := by
   have h₁ : star u*J=J*v := by
@@ -380,7 +380,7 @@ theorem exists_hermitian_projection_transport (f : C(I × Z,D))
   exact ⟨U,V,hUV,hU,hUJ,hU0,hUc⟩
 
 theorem projectedUnitary_path_of_trivial_projection_homotopy (P : D) (hP : P*P=P)
-    (J : D) (hJ : star J=J) (hJJ : J*J=1) (hPJ : star P*J=J*P)
+    (J : D) (hPJ : star P*J=J*P)
     (f : C(I × (I × Z),D)) (hf : ∀ w, f w*f w=f w)
     (hfJ : ∀ w, star (f w)*J=J*f w)
     (hbottom : ∀ s z, f (s,0,z)=P) (htop : ∀ s z, f (s,1,z)=P)
@@ -425,7 +425,7 @@ theorem projectedUnitary_path_of_trivial_projection_homotopy (P : D) (hP : P*P=P
   let S : C(I × Z,D) := ⟨fun w => projectedUnitary (v w) P,
     ((v.continuous.mul continuous_const).add continuous_const).sub continuous_const⟩
   refine ⟨T,S,fun w => projectedUnitary_inverse _ _ _ hP (huv w).1 (huv w).2 (huP w),
-    fun w => projectedUnitary_orthogonal _ _ _ _ hP hJ hJJ hPJ (huv w).1 (huv w).2 (huP w) (huJ w),
+    fun w => projectedUnitary_orthogonal _ _ _ _ hPJ (huv w).1 (huv w).2 (huP w) (huJ w),
     ?_,?_⟩
   · intro z
     have hw : W (1,0,z)=1 := hWconst (0,z) (fun t => (hbottom t z).trans (hbottom 0 z).symm) 1

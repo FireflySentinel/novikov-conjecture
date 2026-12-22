@@ -54,14 +54,14 @@ theorem regular_curvatureDerivs_le {G : Type*} [Group G] (R : RegularPathConnect
 
 variable {G : Type*} [Group G]
 
-theorem regular_prefixFactor_absolute_derivative_bound (R : RegularPathConnection G) (T : ℝ) (hT : 0 ≤ T) (s : ℕ) :
+theorem regular_prefixFactor_absolute_derivative_bound (R : RegularPathConnection G) (T : ℝ) (s : ℕ) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ τ n m (a : PrefixFactor), a.origin (R.connection τ) n m →
       ∀ v : ℤ→ℝ, absoluteChronological n m v → AbsoluteTimeLimit n m v T →
       ∀ I (l : List ℤ), l.length ≤ s →
         |formCoordinateDerivs l (fun w=>absoluteTimeForm n m (a.pullback n).2 w I) v| ≤
           D*(1+((n+m:ℕ):ℝ))^(l.length+1) := by
   obtain ⟨D₀,hD₀,h₀⟩ := regular_curvatureDerivs_le R s
-  obtain ⟨D₁,hD₁,h₁⟩ := regular_weightedBody_deriv_bound R T hT s
+  obtain ⟨D₁,hD₁,h₁⟩ := regular_weightedBody_deriv_bound R T s
   let D := 1+D₀+D₁
   refine ⟨D,by unfold D; linarith,?_⟩
   intro τ n m a ha v hv ht I l hl
@@ -122,13 +122,13 @@ theorem regular_prefixFactor_absolute_derivative_bound (R : RegularPathConnectio
       rw [mul_comm D]
       exact mul_le_mul_of_nonneg_left (by unfold D; linarith) (by positivity))
 
-theorem regular_trace_absolute_derivative_bound (R : RegularPathConnection G) (T : ℝ) (hT : 0 ≤ T) (s : ℕ) :
+theorem regular_trace_absolute_derivative_bound (R : RegularPathConnection G) (T : ℝ) (s : ℕ) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ τ (p : TraceChart G) (l : List (SingleLetter G)) (v : ℤ→ℝ),
       absoluteChronological p.n (intervalNumber l) v → AbsoluteTimeLimit p.n (intervalNumber l) v T →
       ∀ x∈traceGradedFactors (R.connection τ) p l, ∀ I (q : List ℤ), q.length ≤ s →
         |formCoordinateDerivs q (fun w=>absoluteTimeForm p.n (intervalNumber l) x.2 w I) v| ≤
           D*(1+((p.n+intervalNumber l:ℕ):ℝ))^(q.length+1) := by
-  obtain ⟨D,hD,h⟩ := regular_prefixFactor_absolute_derivative_bound R T hT s
+  obtain ⟨D,hD,h⟩ := regular_prefixFactor_absolute_derivative_bound R T s
   refine ⟨D,hD,?_⟩
   intro τ p l v hv ht x hx I q hq
   obtain ⟨a,ha,rfl⟩ := gradedFactor_origin (R.connection τ) p l x hx

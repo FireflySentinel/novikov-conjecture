@@ -197,4 +197,13 @@ def integralAbsoluteHomologyEquiv (X : TopCat.{0}) (n : ℕ) :
   ((homologyFunctor (ModuleCat ℤ) (ComplexShape.down ℕ) n).mapIso (integralSingularOAI_iso X)).toLinearEquiv.trans
     (oaiIntegralHomologyEquiv (singularComplex ℤ X) n)
 
+theorem integralAbsoluteHomologyEquiv_push {X Z : TopCat.{0}} (g : X ⟶ Z) (n : ℕ)
+    (a : integralHomology X n) :
+    integralAbsoluteHomologyEquiv Z n (integralHomologyMap g n a) =
+      (inducedMap ℤ g.hom).homologyMap n (integralAbsoluteHomologyEquiv X n a) := by
+  have hm := congrArg (fun φ => HomologicalComplex.homologyMap φ n) (integralSingularOAI_iso_natural g)
+  simp only [HomologicalComplex.homologyMap_comp] at hm
+  refine Eq.trans ?_ (oaiIntegralHomologyEquiv_natural (inducedMap ℤ g.hom) n _)
+  exact congrArg (oaiIntegralHomologyEquiv (singularComplex ℤ Z) n) (ConcreteCategory.congr_hom hm a)
+
 end Novikov

@@ -55,14 +55,17 @@ theorem delta_left (a : X.alg.carrier) :
 def normalize : X.Cycle Y :=
   localPerturbationCycle c (delta c) (delta_odd c hc) (delta_left c hc) (delta_right c hc)
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem normalize_op : (normalize c hc).operator = transform c.operator := by
   change c.operator + (transform c.operator - c.operator) = _
   abel
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem normalize_sa : star (normalize c hc).operator = (normalize c hc).operator := by
   rw [normalize_op]
   exact transform_star c.operator (denominator_unit c.operator hc) hc
 
+omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem normalize_bound : ‖(normalize c hc).operator‖ ≤ 1 := by
   rw [normalize_op]
   exact transform_norm c.operator hc

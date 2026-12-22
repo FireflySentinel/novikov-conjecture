@@ -104,14 +104,14 @@ theorem normLoopMatrixEval_blockTwo (a b c d : C(LoopCircle,A)) (t : LoopCircle)
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-def monomialRelativePair (p J : A) (hp : p*p=p) (hJ : star J=J) (hJJ : J*J=1)
+def monomialRelativePair (p J : A) (hp : p*p=p) (hJJ : J*J=1)
     (hpJ : star p*J=J*p) : RelativePair (ContinuousMap.const LoopCircle J) := by
   refine ⟨(evalLaurent (monomial p 1),evalLaurent (monomial p (-1))),?_,?_,?_⟩
   · rw [← evalLaurent_mul,monomial_mul_inverse p hp 1,evalLaurent_one]
   · rw [← evalLaurent_mul,show monomial p (-1)*monomial p 1=1 by simpa using monomial_mul_inverse p hp (-1),evalLaurent_one]
   · ext t
     have h : J*star (evalLaurent (monomial p 1) t)*J=evalLaurent (monomial p (-1)) t := by
-      rw [← evalLaurent_sharp,sharpLaurent_monomial J p hJ hJJ hpJ]
+      rw [← evalLaurent_sharp,sharpLaurent_monomial J p hJJ hpJ]
     have hi : evalLaurent (monomial p (-1)) t*evalLaurent (monomial p 1) t=1 := by
       rw [← ContinuousMap.mul_apply,← evalLaurent_mul,
         show monomial p (-1)*monomial p 1=1 by simpa using monomial_mul_inverse p hp (-1),evalLaurent_one]
@@ -131,8 +131,8 @@ theorem mixedMonomial_eval (p q : A) (t : LoopCircle) :
   abel
 
 omit [NormedAlgebra ℝ A] [StarModule ℝ A] in
-theorem double_monomial_eval (p J : A) (hp : p*p=p) (hJ : star J=J) (hJJ : J*J=1) (hpJ : star p*J=J*p) :
-    normLoopMatrixEval (RelativePair.double (monomialRelativePair p J hp hJ hJJ hpJ)).u=
+theorem double_monomial_eval (p J : A) (hp : p*p=p) (hJJ : J*J=1) (hpJ : star p*J=J*p) :
+    normLoopMatrixEval (RelativePair.double (monomialRelativePair p J hp hJJ hpJ)).u=
       evalLaurent (mixedMonomial (blockTwo p 0 0 0) (blockTwo 0 0 0 p)) := by
   ext t : 1
   change normLoopMatrixEval (blockTwo (evalLaurent (monomial p 1)) 0 0 (evalLaurent (monomial p (-1)))) t=_
@@ -145,7 +145,7 @@ theorem double_monomial_eval (p J : A) (hp : p*p=p) (hJ : star J=J) (hJJ : J*J=1
 
 theorem doubled_monomial_witt_zero (p J : A) (hp : p*p=p) (hJ : star J=J) (hJJ : J*J=1)
     (hpJ : star p*J=J*p)
-    (h : Path (RelativePair.double (monomialRelativePair p J hp hJ hJJ hpJ))
+    (h : Path (RelativePair.double (monomialRelativePair p J hp hJJ hpJ))
       (RelativePair.one (RelativePair.negativePairing (ContinuousMap.const LoopCircle J)))) :
     (1:ℚ) ⊗ₜ[ℤ] (Witt.ofData (oneDimForm p J hp hJ hJJ hpJ))=0 := by
   let P : Matrix (Fin 2) (Fin 2) A := blockTwo p 0 0 0
@@ -188,7 +188,7 @@ theorem doubled_monomial_witt_zero (p J : A) (hp : p*p=p) (hJ : star J=J) (hJJ :
   have hf₀ : f 0=evalLaurent (mixedMonomial P Q) := by
     change normLoopMatrixEval (h 0).u=_
     rw [h.source]
-    exact double_monomial_eval p J hp hJ hJJ hpJ
+    exact double_monomial_eval p J hp hJJ hpJ
   have hf₁ : f 1=1 := by
     change normLoopMatrixEval (h 1).u=1
     rw [h.target]

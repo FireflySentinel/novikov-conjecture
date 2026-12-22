@@ -1040,7 +1040,7 @@ theorem exists_radius_trunc_uniform {Z : Type*} [TopologicalSpace Z] [CompactSpa
   omega
 
 omit [NormedAlgebra ℝ A] [StarModule ℝ A] in
-theorem sharpLaurent_monomial (J p : A) (_hJ : star J=J) (hJJ : J*J=1)
+theorem sharpLaurent_monomial (J p : A) (hJJ : J*J=1)
     (hpJ : star p*J=J*p) (k : ℤ) :
     sharpLaurent J (monomial p k)=monomial p (-k) := by
   have hp : J*star p*J=p := by rw [mul_assoc,hpJ,← mul_assoc,hJJ,one_mul]
@@ -1115,7 +1115,7 @@ theorem witt_null_of_unitaryLaurent_path (J p : A) (hJ : star J=J) (hJJ : J*J=1)
     rw [h₀,trunc_eq_of_radius (radius_mono_approx (radius_monomial_one p 1 (by norm_num)) (le_max_left _ _))]
   have hv₀ : v 0=monomial p (-1) := by
     dsimp [v]
-    rw [h₀,sharpLaurent_monomial J p hJ hJJ hpJ]
+    rw [h₀,sharpLaurent_monomial J p hJJ hpJ]
   have hb₀ : b 0=monomial p (-1) := by
     dsimp [b]
     rw [hv₀,trunc_eq_of_radius (radius_mono_approx (radius_monomial_one p (-1) (by norm_num)) (le_max_left _ _))]
@@ -1170,7 +1170,7 @@ theorem witt_null_of_unitaryLaurent_path (J p : A) (hJ : star J=J) (hJJ : J*J=1)
       _ = ε := by unfold ε; ring
   exact monomial_witt_null_of_laurent_homotopy (m := 4*R+1) (by omega) a b ha hb
     (by omega) (fun z => radius_trunc R (u z)) (fun z => radius_trunc R (v z))
-    hM hOne hε haM hbM hab hba hsmall p J hp hJ hJJ hpJ hAdj hAdj' ha₀ hb₀ ha₁ hb₁
+    hM hOne haM hbM hab hba hsmall p J hp hJ hJJ hpJ hAdj hAdj' ha₀ hb₀ ha₁ hb₁
 
 theorem witt_null_of_approximate_unitary_path (J p : A) (hJ : star J=J) (hJJ : J*J=1)
     (hp : p*p=p) (hpJ : star p*J=J*p)
@@ -1193,7 +1193,7 @@ theorem witt_null_of_approximate_unitary_path (J p : A) (hJ : star J=J) (hJJ : J
   have hu₀ : u 0=monomial p 1 := by
     dsimp [u]
     rw [h₀,polarLaurent_of_unitary]
-    rw [sharpLaurent_monomial J p hJ hJJ hpJ]
+    rw [sharpLaurent_monomial J p hJJ hpJ]
     simpa using monomial_mul_inverse p hp (-1)
   have hu₁ : u 1=1 := by
     dsimp [u]

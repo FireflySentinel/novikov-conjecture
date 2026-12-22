@@ -249,12 +249,12 @@ lemma minCoord_le (x : SingularHomology.Simplex n) (i) : minCoord x ≤ x i :=
 lemma minCoord_nonneg (x : SingularHomology.Simplex n) : 0 ≤ minCoord x :=
   Finset.le_inf' _ _ (fun i _ => Analysis.FunctionSimplex.stdSimplex.zero_le x i)
 
-lemma continuous_minCoord (_x : SingularHomology.Simplex n) : Continuous (minCoord (n := n)) :=
+lemma continuous_minCoord : Continuous (minCoord (n := n)) :=
   Continuous.finset_inf'_apply _ (fun i _ => (continuous_apply i).comp continuous_subtype_val)
 
 def gauge (n) : C(SingularHomology.Simplex n, ℝ) where
  toFun x := 1-(n+1 : ℝ)*minCoord x
- continuous_toFun := continuous_const.sub (Continuous.mul continuous_const (continuous_minCoord (vertex 0 : SingularHomology.Simplex n)))
+ continuous_toFun := continuous_const.sub (Continuous.mul continuous_const (continuous_minCoord (n := n)))
 
 lemma gauge_nonneg (x : SingularHomology.Simplex n) : 0 ≤ gauge n x := by
  have q : ∑ i : N, minCoord x ≤ ∑ i : N, x i := Finset.sum_le_sum fun i _ => minCoord_le x i; rw [Analysis.FunctionSimplex.stdSimplex.sum_eq_one] at q; simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add, Nat.cast_one] at q; exact sub_nonneg.mpr q

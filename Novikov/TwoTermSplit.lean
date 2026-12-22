@@ -57,7 +57,7 @@ def twoTermSplitHomotopy {X : ProjectiveChain (C := C)} (hX : ∀ i, i≠0 → i
 
 variable [HasZeroObject (Karoubi C)]
 
-theorem concentratedOne_support (P : Karoubi C) (i : ℤ) (_h₀ : i≠0) (h₁ : i≠1) :
+theorem concentratedOne_support (P : Karoubi C) (i : ℤ) (h₁ : i≠1) :
     IsZero ((chainConcentrated P 1).X i) :=
   chainConcentrated_isZero P h₁
 
@@ -66,7 +66,7 @@ def twoTermSplitProjection {X : ProjectiveChain (C := C)} (P : Karoubi C)
     (hX : ∀ i, i≠0 → i≠1 → IsZero (X.X i))
     (k : X.X 1 ⟶ P) :
     X ⟶ chainConcentrated P 1 :=
-  twoTermChainMap hX (concentratedOne_support P) 0
+  twoTermChainMap hX (fun i _ => concentratedOne_support P i) 0
     (show X.X 1 ⟶ (chainConcentrated P 1).X 1 from k)
     (by change k≫(0 : P ⟶ (chainConcentrated P 1).X 0)=X.d 1 0≫0;
         rw [comp_zero,comp_zero])
@@ -76,7 +76,7 @@ def twoTermSplitInclusion {X : ProjectiveChain (C := C)} (P : Karoubi C)
     (hX : ∀ i, i≠0 → i≠1 → IsZero (X.X i))
     (i : P ⟶ X.X 1) (hi : i≫X.d 1 0=0) :
     chainConcentrated P 1 ⟶ X :=
-  twoTermChainMap (concentratedOne_support P) hX 0
+  twoTermChainMap (fun i _ => concentratedOne_support P i) hX 0
     (show (chainConcentrated P 1).X 1 ⟶ X.X 1 from i)
     (by change i≫X.d 1 0=(0 : P ⟶ (chainConcentrated P 1).X 0)≫0;
         rw [hi,zero_comp])
@@ -112,7 +112,7 @@ def twoTermSplitHomotopyEquiv {X : ProjectiveChain (C := C)} (P : Karoubi C)
     change _=X.d 1 0≫s+k≫i
     exact hsk.symm)).symm
   homotopyInvHomId := Homotopy.ofEq (by
-    apply twoTermChainMap_ext (concentratedOne_support P)
+    apply twoTermChainMap_ext (fun i _ => concentratedOne_support P i)
     · exact (chainConcentrated_isZero P (show (0 : ℤ)≠1 by decide)).eq_of_src _ _
     · change (twoTermSplitInclusion P hX i hi).f 1≫(twoTermSplitProjection P hX k).f 1=𝟙 _
       rw [twoTermSplitProjection_one,twoTermSplitInclusion_one]

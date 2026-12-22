@@ -62,13 +62,13 @@ theorem endpointRaw_integrable (R : RegularPathConnection G) (τ : Set.Icc (0:�
     (s : Side) (left : Bool) (x y : ChartTestValue G) (h : G) :
     SeriesIntegrable (R.connection τ) α p x y h (endpointRaw a.1 s left) := by
   obtain ⟨T,c,C,hT,hC,hsize,hw⟩ := a.2
-  obtain ⟨L,hL,hb⟩ := regular_endpointD_fixedCoefficient_bound R τ x y T hT c
+  obtain ⟨L,-,hb⟩ := regular_endpointD_fixedCoefficient_bound R τ x y T hT c
   intro m q hq
   obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hq
   obtain ⟨hshape,hcont,hsupp,_⟩ := hw m r hr
   simp_rw [wordKernel_eq (R.connection τ) α p x y h m (endpointWord r s left)]
   exact evaluateIntegratedWord_integrable (R.connection τ) α p (endpointWord r s left) x y h T _
-    (fixedCoefficientMajorant_nonneg _ hL _ _ _) (fun u hu g=>hb m r hshape (ha m r hr) u hu g s left) hcont.continuousOn hsupp
+    (fun u hu g=>hb m r hshape (ha m r hr) u hu g s left) hcont.continuousOn hsupp
 
 theorem endpointRaw_absoluteSummable (R : RegularPathConnection G) (τ : Set.Icc (0:ℝ) 1)
     (α : Bost.IsometricAction ℂ G A) (p : Bost.CrossedProduct α) (a : AdmissibleSeries) (ha : NoDifferentialSeries a.1)
@@ -149,11 +149,10 @@ theorem cutoff_totalBracketFiber_sum_endpoints {m : ℕ} (R : RegularPathConnect
   let q := cutoffIntegratedWord w hm
   let c := wordWeight w+wordExceptions w
   have hc : SyntaxBound c q.word := by change wordExceptions w≤wordWeight w+wordExceptions w ∧ wordWeight w≤wordIntervals w+(wordWeight w+wordExceptions w); omega
-  obtain ⟨L,hL,hb⟩ := regular_endpointD_fixedCoefficient_bound R τ x y 7 (by norm_num) c
+  obtain ⟨L,-,hb⟩ := regular_endpointD_fixedCoefficient_bound R τ x y 7 (by norm_num) c
   let F (s : Side) (left : Bool) := fun g : Fin (m+1)→G=>wordFiber C α p (endpointWord q s left) g x y h
   have hF (s : Side) (left : Bool) : Summable (F s left) ∧ evaluateIntegratedWord C α p (endpointWord q s left) x y h = ∑' g,F s left g := by
     have he := evaluateIntegratedWord_groupInterchange_summable_of_bound C α p (endpointWord q s left) x y h 7 _
-      (fixedCoefficientMajorant_nonneg _ hL _ _ _)
       (cutoff_smooth.continuous.comp (continuous_finsetSum _ fun i _=>continuous_apply i)).continuousOn (fun _ _ ht=>cutoff_zero ht.le)
       (fun u hu g=>hb m q hc hd u hu g s left)
     exact ⟨he.1.of_norm,he.2⟩

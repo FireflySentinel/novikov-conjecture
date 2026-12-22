@@ -239,9 +239,9 @@ theorem exists_shift_base (τ : C(Simplex 0, OrientedPlane q (r+2))) :
   have hφ : jg.comp (Chains.inclusion (UnitDisk.punctured (r+2))) =
       (Chains.inclusion (PlaneDisk.punctured (planeInclusion.comp τ))).comp φ := by
     refine ContinuousMap.ext fun c => Subtype.ext (Prod.ext rfl ?_)
-    change stableVector q (radial (T.frame (vertex 0)) c.1.1) =
-      radial ((stableVector q).comp (T.frame (vertex 0))) c.1.1
-    unfold radial
+    change stableVector q (frameRadial (T.frame (vertex 0)) c.1.1) =
+      frameRadial ((stableVector q).comp (T.frame (vertex 0))) c.1.1
+    unfold frameRadial
     rw [map_smul, ContinuousLinearMap.comp_apply, norm_stableVector]
   have hψ : g'.comp (Chains.inclusion (UnitDisk.punctured (r+2))) =
       (Chains.inclusion (PlaneDisk.punctured (planeInclusion.comp τ))).comp ψ := rfl

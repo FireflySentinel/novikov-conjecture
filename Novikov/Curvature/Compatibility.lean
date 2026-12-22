@@ -213,7 +213,7 @@ namespace CurvatureParameters
 omit [Group G] in
 theorem globalField_plot_local (p : CurvatureParameters G) {r : ℕ} (P Q : ChartPlot G r)
     (U : Set (Fin r → ℝ)) (hvalid : ∀ z∈U,P.validAt z ∧ Q.validAt z)
-    (heq : ∀ z (_hz : z∈U) (hp : P.validAt z) (hq : Q.validAt z) (t : UnitTime),
+    (heq : ∀ z, z∈U → ∀ (hp : P.validAt z) (hq : Q.validAt z) (t : UnitTime),
        -(7/8:ℝ) ≤ (t:ℝ) → (t:ℝ)< -(1/8:ℝ) → (P.valueAt z hp).value t=(Q.valueAt z hq).value t)
     (z : Fin r → ℝ) (hz : z∈U) (j : Fin (p.J+1)) (t : ℝ) (ht : t∈Icc (-(3/4):ℝ) (-(1/4))) :
     chartGlobalField P.labels (P.cutMap z) p.r p.L p.n p.CG p.ηstar p.J p.r_pos p.eta_pos p.lambda_pos p.balls j t =
@@ -239,7 +239,7 @@ theorem globalField_plot_local (p : CurvatureParameters G) {r : ℕ} (P Q : Char
 omit [Group G] in
 theorem globalFieldDerivative_plot_local (p : CurvatureParameters G) {r : ℕ} (P Q : ChartPlot G r)
     (U : Set (Fin r → ℝ)) (hU : IsOpen U) (hvalid : ∀ z∈U,P.validAt z ∧ Q.validAt z)
-    (heq : ∀ z (_hz : z∈U) (hp : P.validAt z) (hq : Q.validAt z) (t : UnitTime),
+    (heq : ∀ z, z∈U → ∀ (hp : P.validAt z) (hq : Q.validAt z) (t : UnitTime),
        -(7/8:ℝ) ≤ (t:ℝ) → (t:ℝ)< -(1/8:ℝ) → (P.valueAt z hp).value t=(Q.valueAt z hq).value t)
     (z : Fin r → ℝ) (hz : z∈U) (a : Fin r→ℝ) (j : Fin (p.J+1)) (t : ℝ) (ht : t∈Icc (-(3/4):ℝ) (-(1/4))) (g : G) :
     chartGlobalDirectionalDerivative P.labels (P.cutMap z) (fderiv ℝ P.cutMap z a) p.r p.L p.n p.CG p.ηstar p.J p.r_pos p.eta_pos p.lambda_pos p.balls j t g =

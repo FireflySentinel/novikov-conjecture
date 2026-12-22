@@ -34,7 +34,7 @@ theorem WeaklyContractible.isZero_of_compactSpace [CompactSpace G]
     {N : KK.Obj.{u} 𝕜 G} (h : WeaklyContractible N) : IsZero N := by
   let K : Subgroup G := ⊤
   have hK : IsCompact (K : Set G) := isCompact_univ
-  letI : LocallyCompactSpace K := hK.isClosed.locallyCompactSpace
+  let : LocallyCompactSpace K := hK.isClosed.locallyCompactSpace
   let p : G →* K := {
     toFun := fun g => ⟨g,Subgroup.mem_top g⟩
     map_one' := rfl

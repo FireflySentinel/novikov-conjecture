@@ -121,14 +121,14 @@ theorem mixedColumn_projection (p q : A) (hp : p*p=p) (hq : q*q=q) (hpq : p*q=0)
     simp [Column.proj,Column.col,Column.row,vecMulVec,hdef,hleft,hright,hd,
       mixedShift_products n p q hp hq hpq hqp]
 
-theorem leftCompress_mixed (m : ℕ) (hm : 0 < m)
+theorem leftCompress_mixed (m : ℕ)
     (p q : A) (hp : p*p=p) (hq : q*q=q) (hpq : p*q=0) (hqp : q*p=0) :
     leftCompress m (Column.proj (mixedShift (m+m) p q) (mixedShift (m+m) q p))=
       diagonal ![first m q,0,1-first m p] := by
   rw [mixedColumn_projection (m+m) p q hp hq hpq hqp]
   ext i j : 1
   fin_cases i <;> fin_cases j <;>
-    simp [leftCompress,first_submatrix,last_submatrix m hm,one_submatrix,Matrix.submatrix_sub,Matrix.submatrix_add]
+    simp [leftCompress,first_submatrix,last_submatrix m,one_submatrix,Matrix.submatrix_sub,Matrix.submatrix_add]
 
 end MixedShift
 
@@ -147,11 +147,11 @@ theorem finite_mixed (n : ℕ) (p q : A) : finite n (mixedMonomial p q)=mixedShi
   rw [he]
   abel
 
-theorem compressedColumn_mixed {m : ℕ} (hm : 0 < m)
+theorem compressedColumn_mixed {m : ℕ}
     (p q : A) (hp : p*p=p) (hq : q*q=q) (hpq : p*q=0) (hqp : q*p=0) :
     compressedColumn m (mixedMonomial p q) (mixedMonomial q p)=diagonal ![first m q,0,1-first m p] := by
   rw [compressedColumn,finite_mixed,finite_mixed]
-  exact leftCompress_mixed m hm p q hp hq hpq hqp
+  exact leftCompress_mixed m p q hp hq hpq hqp
 
 variable [StarRing A] [StarModule ℝ A]
 
@@ -167,13 +167,13 @@ def endpointMixed (m : ℕ) (p q J : A) (hp : p*p=p) (hq : q*q=q) (hJ : star J=J
       · exact first_complement_orth m p J hpJ)
 
 omit [StarModule ℝ A] in
-theorem correctedColumn_mixed {m : ℕ} (hm : 0 < m)
+theorem correctedColumn_mixed {m : ℕ}
     (p q J : A) (hp : p*p=p) (hq : q*q=q) (hpq : p*q=0) (hqp : q*p=0)
     (hJ : star J=J) (hJJ : J*J=1) (hpJ : star p*J=J*p) (hqJ : star q*J=J*q) :
     correctedColumn m (mixedMonomial p q) (mixedMonomial q p)=
       (endpointMixed m p q J hp hq hJ hJJ hpJ hqJ).projection := by
   unfold correctedColumn
-  rw [compressedColumn_mixed hm p q hp hq hpq hqp]
+  rw [compressedColumn_mixed p q hp hq hpq hqp]
   change idemFix (endpointMixed m p q J hp hq hJ hJJ hpJ hqJ).projection=_
   exact idemFix_of_idem (endpointMixed m p q J hp hq hJ hJJ hpJ hqJ).projection_sq
 
@@ -245,12 +245,12 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [NormedAlgebra ℝ A] 
     [StarRing A] [StarModule ℂ A] [StarModule ℝ A] [ContinuousStar A]
 
 omit [NormedAlgebra ℝ A] [StarModule ℝ A] in
-theorem sharpLaurent_mixed (p q J : A) (hJ : star J=J) (hJJ : J*J=1)
+theorem sharpLaurent_mixed (p q J : A) (hJJ : J*J=1)
     (hpJ : star p*J=J*p) (hqJ : star q*J=J*q) :
     sharpLaurent J (mixedMonomial p q)=mixedMonomial q p := by
   unfold mixedMonomial
-  rw [map_sub,map_add,sharpLaurent_monomial J p hJ hJJ hpJ,
-    sharpLaurent_monomial J q hJ hJJ hqJ,sharpLaurent_one J hJJ,neg_neg,add_comm]
+  rw [map_sub,map_add,sharpLaurent_monomial J p hJJ hpJ,
+    sharpLaurent_monomial J q hJJ hqJ,sharpLaurent_one J hJJ,neg_neg,add_comm]
 
 omit [NormedAlgebra ℂ A] [StarModule ℂ A] [ContinuousStar A] [NormedAlgebra ℝ A] [StarRing A] [StarModule ℝ A] in
 theorem mixedMonomial_mul_inverse (p q : A) (hp : p*p=p) (hq : q*q=q) (hpq : p*q=0) (hqp : q*p=0) :
@@ -272,7 +272,7 @@ omit [NormedAlgebra ℂ A] [StarModule ℂ A] in
 theorem mixed_witt_eq_of_laurent_homotopy {m r : ℕ} (hm₀ : 0 < m)
     (a b : I → Laurent A) (ha : Continuous a) (hb : Continuous b)
     (hm : 4*r ≤ m) (hra : ∀ z, radius (a z) r) (hrb : ∀ z, radius (b z) r)
-    {M ε : ℝ} (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M) (hε : 0 ≤ ε)
+    {M ε : ℝ} (hM : 0 ≤ M) (hOne : ‖(1:A)‖ ≤ M)
     (hna : ∀ z, ‖a z‖ ≤ M) (hnb : ∀ z, ‖b z‖ ≤ M)
     (hab : ∀ z, ‖a z*b z-1‖ ≤ ε) (hba : ∀ z, ‖b z*a z-1‖ ≤ ε)
     (hsmall : 4*(ε*indexErrorConstant M)^2<1)
@@ -285,16 +285,16 @@ theorem mixed_witt_eq_of_laurent_homotopy {m r : ℕ} (hm₀ : 0 < m)
     Witt.ofData (oneDimForm p J hp hJ hJJ hpJ)=Witt.ofData (oneDimForm q J hq hJ hJJ hqJ) := by
   let P := fun z => HermitianFormData.projectionForm (correctedColumn m (a z) (b z))
     (Cut.signedPairing (diag m J))
-    (correctedColumn_idem hm (hra z) (hrb z) hM hOne hε (hna z) (hnb z) (hab z) (hba z) hsmall)
+    (correctedColumn_idem hm (hra z) (hrb z) hM hOne (hna z) (hnb z) (hab z) (hba z) hsmall)
     (Cut.signedPairing_star _ (diag_star m J hJ))
     (Cut.signedPairing_sq _ (diag_sq m J hJJ))
     (correctedColumn_orthogonal m (a z) (b z) J hJ (hAdj z) (hAdj' z))
   have h : Witt.ofData (P 0)=Witt.ofData (P 1) :=
-    correctedColumn_class_constant a b ha hb hm hra hrb hM hOne hε hna hnb hab hba hsmall
+    correctedColumn_class_constant a b ha hb hm hra hrb hM hOne hna hnb hab hba hsmall
       J hJ hJJ hAdj hAdj' 0 1
   have h₀ : (P 0).projection=(endpointMixed m p q J hp hq hJ hJJ hpJ hqJ).projection := by
     change correctedColumn m (a 0) (b 0)=_
-    rw [ha₀,hb₀,correctedColumn_mixed hm₀ p q J hp hq hpq hqp hJ hJJ hpJ hqJ]
+    rw [ha₀,hb₀,correctedColumn_mixed p q J hp hq hpq hqp hJ hJJ hpJ hqJ]
   have h₁ : (P 1).projection=(endpointReference m J hJ hJJ).projection := by
     change correctedColumn m (a 1) (b 1)=_
     rw [ha₁,hb₁,correctedColumn_one]
@@ -364,7 +364,7 @@ theorem witt_eq_mixed_of_unitaryLaurent_path (J p₀ q₀ : A) (hJ : star J=J) (
     rw [h₀,trunc_eq_of_radius (radius_mono_approx (radius_mixedMonomial p₀ q₀) (le_max_left _ _))]
   have hv₀ : v 0=mixedMonomial q₀ p₀ := by
     dsimp [v]
-    rw [h₀,sharpLaurent_mixed p₀ q₀ J hJ hJJ hpJ hqJ]
+    rw [h₀,sharpLaurent_mixed p₀ q₀ J hJJ hpJ hqJ]
   have hb₀ : b 0=mixedMonomial q₀ p₀ := by
     dsimp [b]
     rw [hv₀,trunc_eq_of_radius (radius_mono_approx (radius_mixedMonomial q₀ p₀) (le_max_left _ _))]
@@ -419,7 +419,7 @@ theorem witt_eq_mixed_of_unitaryLaurent_path (J p₀ q₀ : A) (hJ : star J=J) (
       _ = ε := by unfold ε; ring
   exact mixed_witt_eq_of_laurent_homotopy (m := 4*R+1) (by omega) a b ha hb
     (by omega) (fun z => radius_trunc R (u z)) (fun z => radius_trunc R (v z))
-    hM hOne hε haM hbM hab hba hsmall p₀ q₀ J hp hq₀ hpq hqp hJ hJJ hpJ hqJ hAdj hAdj' ha₀ hb₀ ha₁ hb₁
+    hM hOne haM hbM hab hba hsmall p₀ q₀ J hp hq₀ hpq hqp hJ hJJ hpJ hqJ hAdj hAdj' ha₀ hb₀ ha₁ hb₁
 
 theorem witt_eq_mixed_of_approximate_unitary_path (J p₀ q₀ : A) (hJ : star J=J) (hJJ : J*J=1)
     (hp : p₀*p₀=p₀) (hq₀ : q₀*q₀=q₀) (hpq : p₀*q₀=0) (hqp : q₀*p₀=0)
@@ -443,7 +443,7 @@ theorem witt_eq_mixed_of_approximate_unitary_path (J p₀ q₀ : A) (hJ : star J
   have hu₀ : u 0=mixedMonomial p₀ q₀ := by
     dsimp [u]
     rw [h₀,polarLaurent_of_unitary]
-    rw [sharpLaurent_mixed p₀ q₀ J hJ hJJ hpJ hqJ]
+    rw [sharpLaurent_mixed p₀ q₀ J hJJ hpJ hqJ]
     exact mixedMonomial_mul_inverse q₀ p₀ hq₀ hp hqp hpq
   have hu₁ : u 1=1 := by
     dsimp [u]

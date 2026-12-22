@@ -51,6 +51,7 @@ local notation "DC" => HilbertModule.adjointable (MC)
 local notation "J" => HilbertModule.compactClosedStarIdeal (MC)
 local notation "q" => realCalkinHom I.E
 
+omit [T2Space G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem choose_and_finish (hc : IsSA c) (hd : IsSA d) (hb : IsSA b) (hv : IsSA v) (hw : IsSA w) (hf : IsSA f)
     (hcC : Continuous fun g : G => c.E.translate g c.operator) (hdC : Continuous fun g : G => d.E.translate g d.operator)
     (hbC : Continuous fun g : G => b.E.translate g b.operator) (hvC : Continuous fun g : G => v.E.translate g v.operator)
@@ -120,6 +121,7 @@ theorem choose_and_finish (hc : IsSA c) (hd : IsSA d) (hb : IsSA b) (hv : IsSA v
 
 end SkandalisLinkingInput
 
+omit [T2Space G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem exists_skandalisOperator_continuous {c : Uniqueness.Cyc.{w} α β}
     {d : Uniqueness.Cyc.{w} β γ} {b : Uniqueness.Cyc.{w} γ δ} {w : Uniqueness.Cyc.{w} β δ}
     {f : Uniqueness.Cyc.{w} α δ} {v : Uniqueness.Cyc.{w} α γ}

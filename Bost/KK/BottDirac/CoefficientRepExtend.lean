@@ -36,11 +36,14 @@ theorem coefficientTensor_dense :
   exact denseRange_c0CoefficientTensor
 
 
+theorem completedMultiplierLinear_norm (z : SA ⊗[𝕜] B) :
+    ‖completedMultiplierLinear (𝕜:=𝕜) B z‖ ≤ ‖c0CoefficientTensor (𝕜:=𝕜) (X:=Euc) (V:=B) z‖ :=
+  completedMultiplier_norm (𝕜:=𝕜) B z
+
 def coefficientRepData : DenseLinearExtensionData (K:=𝕜) (E:=SA ⊗[𝕜] B) (A:=W) (D:=((L).V →L[𝕜] (L).V))
     (c0CoefficientTensor (𝕜:=𝕜) (X:=Euc) (V:=B)) (completedMultiplierLinear (𝕜:=𝕜) B) :=
-  denseLinearExtensionData (K:=𝕜) (E:=SA ⊗[𝕜] B) (A:=W) (D:=((L).V →L[𝕜] (L).V))
-    (c0CoefficientTensor (𝕜:=𝕜) (X:=Euc) (V:=B)) (completedMultiplierLinear (𝕜:=𝕜) B)
-    (coefficientTensor_dense (𝕜:=𝕜) B) (fun z => completedMultiplier_norm (𝕜:=𝕜) B z)
+  denseLinearExtensionData _ _ (coefficientTensor_dense (𝕜:=𝕜) B)
+    (completedMultiplierLinear_norm (𝕜:=𝕜) B)
 
 def coefficientRepCLM : W →L[𝕜] ((L).V →L[𝕜] (L).V) :=
   (coefficientRepData (𝕜:=𝕜) B).map

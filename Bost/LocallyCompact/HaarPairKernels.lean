@@ -62,7 +62,7 @@ theorem haarWeightedBilinear_congr (L : ContinuousLength G) (Φ : (G × G) × (V
 
 omit [CompleteSpace Z] in
 theorem haarWeightedBilinear_integrable_bound (L : ContinuousLength G)
-    (Φ : (G × G) × (V × W) → Z) (hΦ : Continuous Φ) {C : ℝ} (_hC : 0 ≤ C)
+    (Φ : (G × G) × (V × W) → Z) (hΦ : Continuous Φ) {C : ℝ}
     (hBound : ∀ g k x y, ‖Φ ((g, k), (x, y))‖ ≤ C * (‖x‖ * ‖y‖))
     {x : G → V} {y : G → W} (hx : Integrable x μ) (hy : Integrable y μ) :
     Integrable (haarWeightedPairKernel L Φ x y) (μ.prod μ) ∧
@@ -137,7 +137,7 @@ theorem haarPairLeft_integrable_bound [NormedSpace ℝ E.Left] (L : ContinuousLe
     Integrable (haarWeightedBilinear μ L (haarPairLeftProduct E β) b x) μ ∧
       (∫ h, ‖haarWeightedBilinear μ L (haarPairLeftProduct E β) b x h‖ ∂μ) ≤
         ‖E.left‖ * ((∫ g, ‖b g‖ ∂μ) * (∫ g, ‖x g‖ ∂μ)) := by
-  exact (haarWeightedBilinear_integrable_bound μ L _ (continuous_haarPairLeftProduct E) (norm_nonneg _)
+  exact (haarWeightedBilinear_integrable_bound μ L _ (continuous_haarPairLeftProduct E) (C := ‖E.left‖)
     (fun g k a v => by
       calc
         ‖E.left (β (g * k)⁻¹ a) v‖ ≤ ‖E.left (β (g * k)⁻¹ a)‖ * ‖v‖ := le_opNorm _ _
@@ -150,7 +150,7 @@ theorem haarPairRight_integrable_bound [NormedSpace ℝ E.Right] (L : Continuous
     Integrable (haarWeightedBilinear μ L (haarPairRightProduct E β) x b) μ ∧
       (∫ h, ‖haarWeightedBilinear μ L (haarPairRightProduct E β) x b h‖ ∂μ) ≤
         ‖E.right‖ * ((∫ g, ‖x g‖ ∂μ) * (∫ g, ‖b g‖ ∂μ)) := by
-  exact (haarWeightedBilinear_integrable_bound μ L _ (continuous_haarPairRightProduct E) (norm_nonneg _)
+  exact (haarWeightedBilinear_integrable_bound μ L _ (continuous_haarPairRightProduct E) (C := ‖E.right‖)
     (fun g k v a => by
       calc
         ‖E.right (β g a) v‖ ≤ ‖E.right (β g a)‖ * ‖v‖ := le_opNorm _ _
@@ -162,7 +162,7 @@ theorem haarPair_integrable_bound [NormedSpace ℝ B] [CompleteSpace B] (L : Con
     Integrable (haarWeightedBilinear μ L (haarPairProduct E β) x y) μ ∧
       (∫ h, ‖haarWeightedBilinear μ L (haarPairProduct E β) x y h‖ ∂μ) ≤
         (∫ g, ‖x g‖ ∂μ) * (∫ g, ‖y g‖ ∂μ) := by
-  obtain ⟨_, hi, h⟩ := haarWeightedBilinear_integrable_bound μ L _ (continuous_haarPairProduct E) zero_le_one
+  obtain ⟨_, hi, h⟩ := haarWeightedBilinear_integrable_bound μ L _ (continuous_haarPairProduct E) (C := 1)
     (fun g _ a v => by
       change ‖β g (E.pairing a v)‖ ≤ 1 * (‖a‖ * ‖v‖)
       rw [β.norm_apply, one_mul]

@@ -142,7 +142,7 @@ theorem regular_singleWord_augmentedDerivative_bound (R : RegularPathConnection 
     have hM : 0 ≤ M := by unfold M; positivity
     have hmono (q : List ℤ) (hq : q.length=r.length) : monomialSupBound (localDerivs q (absFactors*absTerminal) w) z.monomial.card M := by
       intro J hJ
-      have hh := localDerivs_mul_bound q absFactors absTerminal hsF hsT w J A B hA hB
+      have hh := localDerivs_mul_bound q absFactors absTerminal hsF hsT w J A B hA
         (fun t ht=>hFactor t (by omega)) (fun t ht=>hTerminal t (by omega))
       exact hh.trans (by unfold M; rw [hJ]; gcongr; all_goals norm_num; all_goals omega)
     have hshear := cumulativeShears_derivs_coefficient_bound n m r (absFactors*absTerminal) (hsF.mul hsT) hdep v z.monomial.card M hM hmono

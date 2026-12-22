@@ -16,7 +16,7 @@ section Algebra
 variable {D : Type*} [NormedRing D]
 
 theorem projectedUnitary_mul (u v p : D) (hp : p*p=p)
-    (_hu : Commute u p) (hv : Commute v p) :
+    (hv : Commute v p) :
     projectedUnitary u p*projectedUnitary v p=projectedUnitary (u*v) p := by
   have hpq : p*(1-p)=0 := by rw [mul_sub,mul_one,hp,sub_self]
   have hqp : (1-p)*p=0 := by rw [sub_mul,one_mul,hp,sub_self]
@@ -38,7 +38,7 @@ variable {Z D : Type*} [TopologicalSpace Z] [CompactSpace Z]
     [NormedRing D] [NormedAlgebra ℝ D] [CompleteSpace D] [StarRing D] [StarModule ℝ D] [ContinuousStar D]
 
 theorem projectedUnitary_path_compare (P : D) (hP : P*P=P)
-    (J : D) (hJ : star J=J) (hJJ : J*J=1) (hPJ : star P*J=J*P)
+    (J : D) (hPJ : star P*J=J*P)
     (f : C(I × (I × Z),D)) (hf : ∀ w,f w*f w=f w)
     (hfJ : ∀ w,star (f w)*J=J*f w)
     (hbottom : ∀ s z,f (s,0,z)=P) (htop : ∀ s z,f (s,1,z)=P)
@@ -106,7 +106,7 @@ theorem projectedUnitary_path_compare (P : D) (hP : P*P=P)
   have hCD (z : Z) : C₁ z*D₁ z=1 ∧ D₁ z*C₁ z=1 :=
     projectedUnitary_inverse _ _ _ hP (hUV₁ (1,z)).1 (hUV₁ (1,z)).2 (hcP z)
   have hCJ (z : Z) : star (C₁ z)*J=J*D₁ z :=
-    projectedUnitary_orthogonal _ _ _ _ hP hJ hJJ hPJ
+    projectedUnitary_orthogonal _ _ _ _ hPJ
       (hUV₁ (1,z)).1 (hUV₁ (1,z)).2 (hcP z) (hUJ₁ (1,z))
   let U : C(I × Z,D) := ⟨fun w => projectedUnitary (u w) P,
     ((u.continuous.mul continuous_const).add continuous_const).sub continuous_const⟩
@@ -115,7 +115,7 @@ theorem projectedUnitary_path_compare (P : D) (hP : P*P=P)
   have hUV (w : I × Z) : U w*V w=1 ∧ V w*U w=1 :=
     projectedUnitary_inverse _ _ _ hP (huv w).1 (huv w).2 (huP w)
   have hUJ (w : I × Z) : star (U w)*J=J*V w :=
-    projectedUnitary_orthogonal _ _ _ _ hP hJ hJJ hPJ (huv w).1 (huv w).2 (huP w) (huJ w)
+    projectedUnitary_orthogonal _ _ _ _ hPJ (huv w).1 (huv w).2 (huP w) (huJ w)
   let T : C(I × Z,D) := ⟨fun w => C₁ w.2*U w,(C₁.continuous.comp continuous_snd).mul U.continuous⟩
   let S : C(I × Z,D) := ⟨fun w => V w*D₁ w.2,V.continuous.mul (D₁.continuous.comp continuous_snd)⟩
   refine ⟨T,S,?_,?_,?_,?_⟩
@@ -144,7 +144,7 @@ theorem projectedUnitary_path_compare (P : D) (hP : P*P=P)
     change Commute (V₁ (1,z)*W (1,1,z)*U₀ (1,z)) P at hcomm
     rw [hw,mul_one] at hcomm
     change projectedUnitary (U₁ (1,z)) P*projectedUnitary (V₁ (1,z)*W (1,1,z)*U₀ (1,z)) P=_
-    rw [hw,mul_one,projectedUnitary_mul _ _ _ hP (hcP z) hcomm,← mul_assoc,(hUV₁ (1,z)).1,one_mul]
+    rw [hw,mul_one,projectedUnitary_mul _ _ _ hP hcomm,← mul_assoc,(hUV₁ (1,z)).1,one_mul]
 
 end Compare
 

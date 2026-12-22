@@ -581,12 +581,17 @@ theorem shiftStab_add (a b : ℤ) : shiftStab S (a + b) = shiftStab S a ⋙ shif
     Functor.assoc (shiftPre S a) (toStab S) (shiftStab S b), toStab_comp_shiftStab]
   rfl
 
-attribute [local simp] eqToHom_map in
+@[reducible] def shiftCoreOfEq {C : Type*} [Category C] {M : Type*} [AddMonoid M] (F : M → C ⥤ C)
+    (h₀ : F 0 = 𝟭 C) (h : ∀ a b, F (a + b) = F a ⋙ F b) : ShiftMkCore C M where
+  F := F
+  zero := eqToIso h₀
+  add a b := eqToIso (h a b)
+  assoc_hom_app a b c X := by simp [eqToHom_map]
+  zero_add_hom_app a X := by simp [eqToHom_map]
+  add_zero_hom_app a X := by simp
+
 instance : HasShift (Stab S) ℤ :=
-  hasShiftMk (Stab S) ℤ
-    { F := shiftStab S
-      zero := eqToIso (shiftStab_zero S)
-      add := fun a b => eqToIso (shiftStab_add S a b) }
+  hasShiftMk (Stab S) ℤ (shiftCoreOfEq (shiftStab S) (shiftStab_zero S) (shiftStab_add S))
 
 theorem shiftFunctor_eq (c : ℤ) : shiftFunctor (Stab S) c = shiftStab S c := rfl
 

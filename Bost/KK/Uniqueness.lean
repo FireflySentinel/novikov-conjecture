@@ -49,7 +49,7 @@ def SAHomotopic (α : IsometricAction 𝕜 G A) (β : IsometricAction 𝕜 G B)
     (x y : {c : Cyc.{w} α β // IsSA c}) : Prop :=
   Nonempty (ContinuousKasparovHomotopy x.1 y.1)
 
-omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem exists_isKasparovProduct_cycle (c : Cyc.{w} α β) (d : Cyc.{w} β γ) (hc : IsSA c)
     (hd : IsSA d) : ∃ e : Cyc.{w} α γ, IsKP c d e :=
   Bost.KK.Existence.exists_generalKasparovProduct d c hd hc
@@ -67,7 +67,7 @@ theorem cl_eq_of_positiveAnticommutator (e : Cyc.{w} α γ) (he : IsSA e)
   obtain ⟨h⟩ := exists_positiveOperatorHomotopy e he F hF hFs hpos
   exact Quotient.sound (Relation.EqvGen.rel _ _ ⟨h⟩)
 
-omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem exists_positive_bridge {c : Cyc.{w} α β} {d : Cyc.{w} β γ} {e : Cyc.{w} α γ}
     {T : c.E.hilbert.V →L[𝕜] (d.E.hilbert.V →L[𝕜] e.E.hilbert.V)} (hc : IsSA c) (hd : IsSA d)
     (he : IsSA e) (hT : ProductWith c.toKasparovCycle d.toKasparovCycle e.toKasparovCycle T)
@@ -79,7 +79,7 @@ theorem exists_positive_bridge {c : Cyc.{w} α β} {d : Cyc.{w} β γ} {e : Cyc.
         PositiveAnticommutator e F.val.val F'.val.val :=
   Bost.KK.Existence.exists_generalPositiveBridge d c e T hd hc he hT F hFs hFT
 
-omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem cl_eq_withOperator {c : Cyc.{w} α β} {d : Cyc.{w} β γ} {e : Cyc.{w} α γ}
     {T : c.E.hilbert.V →L[𝕜] (d.E.hilbert.V →L[𝕜] e.E.hilbert.V)} (hc : IsSA c) (hd : IsSA d)
     (he : IsSA e) (hT : ProductWith c.toKasparovCycle d.toKasparovCycle e.toKasparovCycle T)
@@ -94,7 +94,7 @@ theorem cl_eq_withOperator {c : Cyc.{w} α β} {d : Cyc.{w} β γ} {e : Cyc.{w} 
     (⟨F'.val, F'.property⟩ : (withOperator e F hF).toKasparovCycle.Operator) hF' hF's h₁
   exact k₀.trans k₁.symm
 
-omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem cl_eq_of_isKasparovProduct_same {c : Cyc.{w} α β} {d : Cyc.{w} β γ} {e e' : Cyc.{w} α γ}
     (h : IsKP c d e) (h' : IsKP c d e') : cl e = cl e' := by
   obtain ⟨hc, hd, he, T, hT⟩ := h
@@ -131,7 +131,7 @@ omit [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [StarModule
 theorem exists_isSA_rep (c : Cyc.{w} α β) : ∃ d : Cyc.{w} α β, cl d = cl c ∧ IsSA d :=
   ⟨saCycle c, cl_saCycle c, saCycle_isSA c⟩
 
-omit [β.StronglyContinuous] [γ.StronglyContinuous] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] in
+omit [β.StronglyContinuous] [γ.StronglyContinuous] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem exists_path_product_left
     {P : ContinuousKasparovCycle.{_, 0, _, _, w} α (sectionAction (J := I) β)} (hP : IsSA P)
     (d : Cyc.{w} β γ) (hd : IsSA d) :
@@ -166,7 +166,7 @@ theorem exists_product_evaluation_right {c : Cyc.{w} α β}
       Nonempty (KasparovFiberEvaluation eI.toKasparovCycle t e.toKasparovCycle) :=
   ⟨Fiber.fiberCycle eI t, Fiber.fiberProductRight ev h hd, ⟨Fiber.fiberEvaluation eI t⟩⟩
 
-omit [β.StronglyContinuous] [γ.StronglyContinuous] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] in
+omit [β.StronglyContinuous] [γ.StronglyContinuous] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem exists_homotopic_products_left {c c' : Cyc.{w} α β} (hc : IsSA c) (hc' : IsSA c')
     (h : ContinuousKasparovHomotopy c c') (d : Cyc.{w} β γ) (hd : IsSA d) :
     ∃ e e' : Cyc.{w} α γ, IsKP c d e ∧ IsKP c' d e' ∧ cl e = cl e' := by
@@ -177,7 +177,7 @@ theorem exists_homotopic_products_left {c c' : Cyc.{w} α β} (hc : IsSA c) (hc'
   rw [saCycle_eq c' hc'] at he₁
   exact ⟨e₀, e₁, he₀, he₁, Quotient.sound (Relation.EqvGen.rel _ _ ⟨⟨eI, ev₀, ev₁⟩⟩)⟩
 
-omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [γ.StronglyContinuous] [β.StronglyContinuous] in
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [γ.StronglyContinuous] [β.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem exists_homotopic_products_right {d d' : Cyc.{w} β γ} (hd : IsSA d) (hd' : IsSA d')
     (h : ContinuousKasparovHomotopy d d') (c : Cyc.{w} α β) (hc : IsSA c) :
     ∃ e e' : Cyc.{w} α γ, IsKP c d e ∧ IsKP c d' e' ∧ cl e = cl e' := by
@@ -196,7 +196,7 @@ theorem exists_homotopic_products_right {d d' : Cyc.{w} β γ} (hd : IsSA d) (hd
   rw [saCycle_eq d' hd'] at he₁
   exact ⟨e₀, e₁, he₀, he₁, Quotient.sound (Relation.EqvGen.rel _ _ ⟨⟨eI, ev₀, ev₁⟩⟩)⟩
 
-omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem left_invariance {d : Cyc.{w} β γ} (hd : IsSA d) {x y : {c : Cyc.{w} α β // IsSA c}}
     (hxy : Relation.EqvGen (SAHomotopic α β) x y) :
     ∀ e e' : Cyc.{w} α γ, IsKP x.1 d e → IsKP y.1 d e' → cl e = cl e' := by
@@ -217,7 +217,7 @@ theorem left_invariance {d : Cyc.{w} β γ} (hd : IsSA d) {x y : {c : Cyc.{w} α
     obtain ⟨e'', he''⟩ := exists_isKasparovProduct_cycle y.1 d y.2 hd
     exact (ih e e'' he he'').trans (ih' e'' e' he'' he')
 
-omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem right_invariance {c : Cyc.{w} α β} (hc : IsSA c) {x y : {d : Cyc.{w} β γ // IsSA d}}
     (hxy : Relation.EqvGen (SAHomotopic β γ) x y) :
     ∀ e e' : Cyc.{w} α γ, IsKP c x.1 e → IsKP c y.1 e' → cl e = cl e' := by
@@ -238,7 +238,7 @@ theorem right_invariance {c : Cyc.{w} α β} (hc : IsSA c) {x y : {d : Cyc.{w} �
     obtain ⟨e'', he''⟩ := exists_isKasparovProduct_cycle c y.1 hc y.2
     exact (ih e e'' he he'').trans (ih' e'' e' he'' he')
 
-omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [Fact (IsCStar 𝕜 A)] [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem cl_eq_of_isKasparovProduct {c c' : Cyc.{w} α β} {d d' : Cyc.{w} β γ}
     {e e' : Cyc.{w} α γ} (hc : cl c = cl c') (hd : cl d = cl d') (h : IsKP c d e)
     (h' : IsKP c' d' e') : cl e = cl e' := by

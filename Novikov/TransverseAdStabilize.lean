@@ -27,8 +27,8 @@ theorem ThomSpace.vector_stabilize (t : ThomSpace q k Y) :
       · rw [frameMap_mul]
         rfl
     · have e₁ : ThomSpace.vector (ThomSpace.stabilize q k Y
-          (ThomSpace.mk (Sum.inr u))) = 0 := if_pos trivial
-      have e₂ : ThomSpace.vector (ThomSpace.mk (Sum.inr u) : ThomSpace q k Y) = 0 := if_pos trivial
+          (ThomSpace.mk (Sum.inr u))) = 0 := ite_eq_left trivial
+      have e₂ : ThomSpace.vector (ThomSpace.mk (Sum.inr u) : ThomSpace q k Y) = 0 := ite_eq_left trivial
       exact e₁.trans ((map_zero (stableVector q)).symm.trans (congrArg (stableVector q) e₂.symm))
 
 theorem ThomSpace.projection_stabilize (t : ThomSpace q k Y) :
@@ -52,9 +52,9 @@ theorem ThomSpace.projection_stabilize (t : ThomSpace q k Y) :
         rw [transpose_mul, frameMap_mul, frameMap_mul]
         rfl
     · have e₁ : ThomSpace.projection (ThomSpace.stabilize q k Y
-          (ThomSpace.mk (Sum.inr u))) = 0 := if_pos trivial
+          (ThomSpace.mk (Sum.inr u))) = 0 := ite_eq_left trivial
       have e₂ : ThomSpace.projection (ThomSpace.mk (Sum.inr u) : ThomSpace q k Y) = 0 :=
-        if_pos trivial
+        ite_eq_left trivial
       exact e₁.trans (zero.trans (congrArg (fun P : EuclideanSpace ℝ (Fin q) →L[ℝ]
           EuclideanSpace ℝ (Fin q) => (stableVector q).comp
             (P.comp (frameMap (stabilizationFrame q).1.transpose))) e₂.symm))

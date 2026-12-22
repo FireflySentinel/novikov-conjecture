@@ -157,7 +157,7 @@ theorem liftMatrix_defect (g : G) (a : B) :
 
 include hc in
 theorem liftMatrix_orbit_continuous (a : B) : Continuous fun g => translateAction c g (liftMatrix c a) := by
-  letI : (Matrix2.obj X).alg.action.StronglyContinuous := (Matrix2.obj X).continuous
+  let : (Matrix2.obj X).alg.action.StronglyContinuous := (Matrix2.obj X).continuous
   have hdef : Continuous fun g => translateAction c g (liftMatrix c a)-liftMatrix c ((Matrix2.obj X).alg.action g a) := by
     suffices h : Continuous fun (g : G) => ∑ i : Fin 2, ∑ j : Fin 2,
       (if i=j then 0 else liftedProjection c i*rightDefect c g (X.alg.action g (Matrix2.entry X a i j))) from
@@ -167,8 +167,8 @@ theorem liftMatrix_orbit_continuous (a : B) : Continuous fun g => translateActio
     apply continuous_finsetSum
     intro j _
     by_cases hij : i=j
-    · simp only [hij,ite_eq_left rfl]; exact continuous_const
-    · simp only [hij,ite_eq_right]
+    · simp only [hij]; exact continuous_const
+    · simp only [hij]
       exact continuous_const.mul ((rightDefect_uncurry c hc).comp (continuous_id.prodMk
         (IsometricAction.StronglyContinuous.continuous_orbit (α := X.alg.action) (Matrix2.entry X a i j))))
   exact (hdef.add ((liftMatrix c).continuous.comp (IsometricAction.StronglyContinuous.continuous_orbit

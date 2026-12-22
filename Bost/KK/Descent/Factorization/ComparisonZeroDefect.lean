@@ -32,6 +32,7 @@ local instance comparisonZeroDefectCStar : Fact (IsCStar 𝕜 Y.alg.carrier) := 
 
 set_option backward.isDefEq.respectTransparency true
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonZero_defect (a : X.alg.carrier) (g : G) :
     ((TripleModule.equiv c.E).translate g (comparisonOp c)-comparisonOp c)*
       comparisonAdjRep c hc ((cycleDiag c hc 0).toHom a)=0 := by

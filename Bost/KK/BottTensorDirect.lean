@@ -37,7 +37,7 @@ local instance : CStarRing (L).adjointable := adjointableCStarRing L
 local instance : CompleteSpace (U).adjointable := adjointableCompleteSpace U
 local instance : CompleteSpace (L).adjointable := adjointableCompleteSpace L
 
-omit [CompleteSpace H] in
+omit [CompleteSpace H] [IsScalarTower 𝕜 N N] [SMulCommClass 𝕜 N N] [CompleteSpace N] [Fact (IsCStar 𝕜 N)] in
 theorem pair_adjoint_of_tmul (f g : H ⊗[𝕜] M.V →ₗ[𝕜] H ⊗[𝕜] M.V)
     (h : ∀ v n w m, HilbertTensor.pairSL M H (f (v ⊗ₜ n)) (w ⊗ₜ m) =
       HilbertTensor.pairSL M H (v ⊗ₜ n) (g (w ⊗ₜ m))) (x y : H ⊗[𝕜] M.V) :

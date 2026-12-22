@@ -179,7 +179,7 @@ theorem classEnd_at_sample
     change r*(g*r)=p
     rw [← Matrix.mul_assoc, hrgr]
   have hq : q*q=q := gramRangeProjection_sq p Jp J i r hrp hrg
-  have hqJ : qᴴ*J=J*q := gramRangeProjection_orthogonal Jp J hJp hJp₂ hJ hJJ i r hrJ
+  have hqJ : qᴴ*J=J*q := gramRangeProjection_orthogonal Jp J hJp hJp₂ hJ i r hrJ
   have hfixa : idemFix a = q :=
     gramRangeCorrection_of_summable p Jp J i hp hJp₂ hpJ hip hclose hgfix hsa hsg
   have heq : idemFix (E tflat) = (flatProjectionData q J hq hJ hJJ hqJ).projection := by
@@ -311,7 +311,7 @@ theorem classEnd_of_column
   have hJ (n : ℕ) : (J n)ᴴ=J n := Cut.pair_star _ hJp
   have hJJ (n : ℕ) : J n*J n=1 := Cut.pair_sq _ hJp₂
   have hip (n : ℕ) : I n*scalarUnit p=I n :=
-    flatColumn_corner (zero n) (w n) Jp p (c n) hJp hpJ (hpc n)
+    flatColumn_corner (zero n) (w n) Jp p (c n) hpJ (hpc n)
   have hm := flatColumn_gram_tendsto X zero w hw deg hz Jp p hp hJp hJp₂ hpJ c hzero hmoment
   exact classEnd_of_gram_convergence (scalarUnit p) (scalarUnit Jp) hp' hJp' hJp₂' hpJ'
     (fun n => X n × X n) J hJ hJJ I hip E tflat hE hm

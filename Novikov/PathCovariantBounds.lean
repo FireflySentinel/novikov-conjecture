@@ -13,7 +13,7 @@ open Gr Function
 open scoped ContDiff BigOperators
 
 theorem coordinateDerivatives_product_bound_onAxes (l : List ℤ) (f g : (ℤ→ℝ)→ℝ) (hf : Gr.CD ∞ f) (hg : Gr.CD ∞ g)
-    (S : Finset ℤ) (hl : ∀ i∈l,i∈S) (v : ℤ→ℝ) (A B : ℝ) (hA : 0 ≤ A) (_hB : 0 ≤ B)
+    (S : Finset ℤ) (hl : ∀ i∈l,i∈S) (v : ℤ→ℝ) (A B : ℝ) (hA : 0 ≤ A)
     (h : ∀ r : List ℤ, r.length ≤ l.length → (∀ i∈r,i∈S) →
       |formCoordinateDerivs r f v| ≤ A ∧ |formCoordinateDerivs r g v| ≤ B) :
     |formCoordinateDerivs l (fun w=>f w*g w) v| ≤ (2:ℝ)^l.length*A*B := by
@@ -49,7 +49,7 @@ theorem coordinateDerivatives_product_bound_onAxes (l : List ℤ) (f g : (ℤ→
     · exact hf.mul (hg.pd (by simp) i)
 
 theorem localDerivs_mul_bound_subset (r : List ℤ) (f g : LocalForm) (hf : Gr.GCD ∞ f) (hg : Gr.GCD ∞ g)
-    (S : Finset ℤ) (hr : ∀ i∈r,i∈S) (v : ℤ→ℝ) (I : Finset ℤ) (A B : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (S : Finset ℤ) (hr : ∀ i∈r,i∈S) (v : ℤ→ℝ) (I : Finset ℤ) (A B : ℝ) (hA : 0 ≤ A)
     (ha : ∀ q : List ℤ, q.length ≤ r.length → (∀ i∈q,i∈S) → ∀ J⊆I, |localDerivs q f v J| ≤ A)
     (hb : ∀ q : List ℤ, q.length ≤ r.length → (∀ i∈q,i∈S) → ∀ J⊆I, |localDerivs q g v J| ≤ B) :
     |localDerivs r (f*g) v I| ≤ (2:ℝ)^I.card * (2:ℝ)^r.length*A*B := by
@@ -66,7 +66,7 @@ theorem localDerivs_mul_bound_subset (r : List ℤ) (f g : LocalForm) (hf : Gr.G
         apply Finset.sum_le_sum
         intro J hJ
         rw [abs_mul,show |sig J|=1 by simp [sig],one_mul]
-        exact coordinateDerivatives_product_bound_onAxes r _ _ (hf J) (hg (I\J)) S hr v A B hA hB (by
+        exact coordinateDerivatives_product_bound_onAxes r _ _ (hf J) (hg (I\J)) S hr v A B hA (by
           intro q hq hs
           rw [← localDerivs_coeff,← localDerivs_coeff]
           exact ⟨ha q hq hs J (Finset.mem_powerset.mp hJ),hb q hq hs _ Finset.sdiff_subset⟩)
@@ -75,7 +75,7 @@ theorem localDerivs_mul_bound_subset (r : List ℤ) (f g : LocalForm) (hf : Gr.G
     exact (Gr.CD.const _).mul ((hf J).mul (hg _))
 
 theorem localDerivs_d_bound (r : List ℤ) (f : LocalForm) (hf : Gr.GCD ∞ f) (v : ℤ→ℝ)
-    (I : Finset ℤ) (M : ℝ) (_hM : 0 ≤ M)
+    (I : Finset ℤ) (M : ℝ)
     (h : ∀ i∈I, |localDerivs (r++[i]) f v (I.erase i)| ≤ M) :
     |localDerivs r (Gr.d f) v I| ≤ (I.card:ℝ)*M := by
   rw [localDerivs_coeff]
@@ -139,7 +139,7 @@ theorem covariant_iterate_derivative_bound (a f : LocalForm) (ha : Gr.GCD ∞ a)
     let M' := E^t*M
     have hM' : 0 ≤ M' := by unfold M'; positivity
     have hg : Gr.GCD ∞ g := covariant_iterate_smooth a f ha hf t
-    have hD := localDerivs_d_bound r g hg v I M' hM' (by
+    have hD := localDerivs_d_bound r g hg v I M' (by
       intro i hi
       exact ih (r++[i]) (by simp; omega) (by
         intro j hj
@@ -147,7 +147,7 @@ theorem covariant_iterate_derivative_bound (a f : LocalForm) (ha : Gr.GCD ∞ a)
         rcases hj with hj|rfl
         · exact hrS j hj
         · exact hI hi) _ ((Finset.erase_subset _ _).trans hI))
-    have hMul := localDerivs_mul_bound_subset r a g ha hg S hrS v I B M' hB hM' (by
+    have hMul := localDerivs_mul_bound_subset r a g ha hg S hrS v I B M' hB (by
       intro q hq hs J hJ
       exact hθ q (by omega) hs J (hJ.trans hI)) (by
       intro q hq hs J hJ

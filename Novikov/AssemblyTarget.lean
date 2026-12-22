@@ -26,13 +26,13 @@ theorem projectiveLiftExactFamily :
 theorem TrivialOnFinite.projectiveLift {X : Obj.{0} ℂ G} (h : TrivialOnFinite X)
     (j : ℤ) : Subsingleton ((projectiveLift (G := G) j).obj X) := by
   by_cases hj : j % 2 = 0
-  · rw [Novikov.KK.projectiveLift,if_pos hj]
+  · rw [Novikov.KK.projectiveLift,ite_eq_left hj]
     change Subsingleton (ULift.{1} ((Novikov.KK.F0Lift (G := G)).obj X))
-    haveI := h.F0Lift
+    have := h.F0Lift
     infer_instance
-  · rw [Novikov.KK.projectiveLift,if_neg hj]
+  · rw [Novikov.KK.projectiveLift,ite_eq_right hj]
     change Subsingleton (ULift.{1} ((Novikov.KK.F0Lift (G := G)).obj (X.suspN 1)))
-    haveI := h.suspendedF0Lift 1
+    have := h.suspendedF0Lift 1
     infer_instance
 
 end Novikov.KK

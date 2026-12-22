@@ -84,7 +84,7 @@ theorem wordFiber_noDifferential_summable {m : ℕ} (R : RegularPathConnection G
   have hc : SyntaxBound c q.word := by unfold SyntaxBound c; omega
   obtain ⟨L,hL,hbound⟩ := regular_noDifferential_fixedCoefficient_bound R x y T hT c
   obtain ⟨hs,he⟩ := evaluateIntegratedWord_groupInterchange_summable_of_bound (R.connection τ) α p q x y h T _
-    (fixedCoefficientMajorant_nonneg L (by linarith) _ _ _) hcont hsupp (hbound τ m q hc hd)
+    hcont hsupp (hbound τ m q hc hd)
   exact ⟨hs.of_norm,he⟩
 
 theorem cutoffWordFiber_noDifferential_summable {m : ℕ} (R : RegularPathConnection G) (τ : Set.Icc (0:ℝ) 1)

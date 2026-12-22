@@ -240,12 +240,12 @@ def innerSupported (J : R) (hJ : star J=J) (hJJ : J*J=1)
       unitary := (supportedSphereTransport e L he hLL heL p hJJ a).unitary
       bottom := (supportedSphereTransport e L he hLL heL p hJJ a).bottom }
 
-def innerSourcePair (J : R) (hJ : star J=J) (hJJ : J*J=1)
+def innerSourcePair (J : R)
     (p : C(Sphere,R)) (hp : p*p=p) (hpJ : star p*constantStar Sphere R J=constantStar Sphere R J*p)
     (a : CylinderTransport (p OnePoint.infty) J (sphereCylinder p))
      : RelativePair (ContinuousMap.const LoopCircle J) :=
   a.clutch (congrArg (fun f : A=>f OnePoint.infty) hp)
-    (congrArg (fun f : A=>f OnePoint.infty) hpJ) hJ hJJ (sphereCylinder_top p)
+    (congrArg (fun f : A=>f OnePoint.infty) hpJ) (sphereCylinder_top p)
 
 omit [NormedAlgebra ℝ R] [CompleteSpace R] [StarModule ℝ R] [SMulCommClass ℝ ℂ R] in
 theorem innerSupported_clutch (J : R) (hJ : star J=J) (hJJ : J*J=1)
@@ -255,7 +255,7 @@ theorem innerSupported_clutch (J : R) (hJ : star J=J) (hJJ : J*J=1)
     (a : CylinderTransport (p OnePoint.infty) J (sphereCylinder p))
      (y : LoopCircle) :
     (innerSupported J hJ hJJ p hp hpJ e L he hL hLL heL a).clutch.u y=
-      supportedConstantRing («A»:=R) e he ((innerSourcePair J hJ hJJ p hp hpJ a).u y,1) := by
+      supportedConstantRing («A»:=R) e he ((innerSourcePair J p hp hpJ a).u y,1) := by
   rw [SphericalForm.clutch_u]
   change projectedUnitary (supportedConstantRing e he (a.U (1,y),1)) (supportedSphereFamily e he p OnePoint.infty)=_
   rw [supportedSphereFamily_apply]

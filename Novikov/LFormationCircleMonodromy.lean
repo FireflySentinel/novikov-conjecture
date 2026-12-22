@@ -63,14 +63,14 @@ theorem reference_idem (hp : p*p=p) : p 0*p 0=p 0 :=
   congrArg (fun f : C(LoopCircle,A) => f 0) hp
 
 def monodromy (a : CircleProjectionTransport p J) (hp : p*p=p)
-    (hJ : star J=J) (hJJ : J*J=1) (hpJ : star (p 0)*J=J*p 0) : RelativePair J := by
+    (hpJ : star (p 0)*J=J*p 0) : RelativePair J := by
   let z := projectedUnitary (a.U 1) (p 0)
   let w := projectedUnitary (a.V 1) (p 0)
   have hP := reference_idem hp
   have hUV := a.inverse 1
   have hc := a.endpoint_commute
   have hz := projectedUnitary_inverse (a.U 1) (a.V 1) (p 0) hP hUV.1 hUV.2 hc
-  have hJ' := projectedUnitary_orthogonal (a.U 1) (a.V 1) (p 0) J hP hJ hJJ hpJ
+  have hJ' := projectedUnitary_orthogonal (a.U 1) (a.V 1) (p 0) J hpJ
     hUV.1 hUV.2 hc (a.unitary 1)
   change star z*J=J*w at hJ'
   refine ⟨(z,w),hz.1,hz.2,?_⟩

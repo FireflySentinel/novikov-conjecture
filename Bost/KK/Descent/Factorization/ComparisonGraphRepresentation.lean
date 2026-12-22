@@ -19,6 +19,7 @@ variable {𝕜 : Type} [RCLike 𝕜] {B : Type*} [NonUnitalNormedRing B] [StarRi
 def tripleGraphRep : S →⋆ₙₐ[𝕜] ↥((Group.sumModule N (Group.sumModule N N)).adjointable) :=
   (tripleMatrixHom N).comp (f.comp (NonUnitalStarSubalgebraClass.subtype S))
 
+omit [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] in
 theorem tripleGraphRep_apply (a : S) : tripleGraphRep N S f a=TripleModule.matrix N (f a.val) := rfl
 
 theorem tripleGraphRep_norm [CStarRing ↥S] [CompleteSpace ↥S] (a : S) : ‖tripleGraphRep N S f a‖≤‖a‖ :=

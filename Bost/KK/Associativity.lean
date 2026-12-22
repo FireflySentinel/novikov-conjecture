@@ -30,6 +30,9 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G] [TopologicalSpace G] 
   [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar]
   [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous]
 
+omit [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A]
+  [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar]
+  [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem exists_assoc {c : Uniqueness.Cyc.{w} α β}
     {d : Uniqueness.Cyc.{w} β γ} {b : Uniqueness.Cyc.{w} γ δ} {w : Uniqueness.Cyc.{w} β δ}
     {f : Uniqueness.Cyc.{w} α δ} {v : Uniqueness.Cyc.{w} α γ}

@@ -39,11 +39,11 @@ theorem separable_module (B : Obj.{u} 𝕜 G) (M : HilbertModule.{_,_,u} 𝕜 B.
 
 theorem Matching.generated (H : Matching P M N R) (hM : M.CountablyGenerated)
     (hN : N.CountablyGenerated) : H.moduleObj.CountablyGenerated := by
-  letI := separable_module B M hM
-  letI := separable_module C N hN
-  letI := UniformSpace.secondCountable_of_separable M.V
-  letI := UniformSpace.secondCountable_of_separable N.V
-  letI : SeparableSpace H.moduleObj.V := inferInstanceAs (SeparableSpace H.vectors)
+  let := separable_module B M hM
+  let := separable_module C N hN
+  let := UniformSpace.secondCountable_of_separable M.V
+  let := UniformSpace.secondCountable_of_separable N.V
+  let : SeparableSpace H.moduleObj.V := inferInstanceAs (SeparableSpace H.vectors)
   obtain ⟨W,hW,hd⟩ := exists_countable_dense H.moduleObj.V
   apply H.moduleObj.countablyGenerated_of_countable_span hW
   · intro x hx

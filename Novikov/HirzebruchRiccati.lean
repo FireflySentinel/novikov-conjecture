@@ -141,7 +141,7 @@ lemma hirzebruchDualSeries_recurrence (n : ℕ) :
 
 def signedHirzebruchCoeff (f : PowerSeries ℚ) (n : ℕ) : ℚ := (-1 : ℚ)^n * coeff (n+1) f
 
-lemma signedHirzebruchCoeff_recurrence (f : PowerSeries ℚ) (a : ℚ) (n : ℕ) (_hn : 0<n)
+lemma signedHirzebruchCoeff_recurrence (f : PowerSeries ℚ) (a : ℚ) (n : ℕ)
     (h : a * coeff (n+1) f = - ∑ i ∈ Finset.range n, coeff (i+1) f * coeff (n-i) f) :
     a * signedHirzebruchCoeff f n =
       ∑ i ∈ Finset.range n, signedHirzebruchCoeff f i * signedHirzebruchCoeff f (n-i-1) := by
@@ -161,14 +161,14 @@ lemma signedHirzebruchQSeries_recurrence (n : ℕ) (hn : 0<n) :
     ((2:ℚ)*n+3) * signedHirzebruchCoeff hirzebruchQSeries n =
       ∑ i ∈ Finset.range n, signedHirzebruchCoeff hirzebruchQSeries i *
         signedHirzebruchCoeff hirzebruchQSeries (n-i-1) := by
-  apply signedHirzebruchCoeff_recurrence _ _ n hn
+  apply signedHirzebruchCoeff_recurrence _ _ n
   rw [hirzebruchQSeries_recurrence,ite_eq_right hn.ne',zero_sub]
 
 lemma signedHirzebruchDualSeries_recurrence (n : ℕ) (hn : 0<n) :
     ((2:ℚ)*n+1) * signedHirzebruchCoeff hirzebruchDualSeries n =
       ∑ i ∈ Finset.range n, signedHirzebruchCoeff hirzebruchDualSeries i *
         signedHirzebruchCoeff hirzebruchDualSeries (n-i-1) := by
-  apply signedHirzebruchCoeff_recurrence _ _ n hn
+  apply signedHirzebruchCoeff_recurrence _ _ n
   rw [hirzebruchDualSeries_recurrence,ite_eq_right hn.ne',zero_sub]
 
 theorem signedHirzebruchCoeff_pos_lt (n : ℕ) :

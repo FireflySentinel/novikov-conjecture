@@ -59,7 +59,7 @@ include hH horth hw hwfix in
 theorem corner_eq_of_stabilized_iso
     (his : IsIso (F.map (X:=compactObj N) (Y:=compactObj (L)) (s).corner)) :
     F.map (X:=compactObj E) (Y:=compactObj N) i.corner=F.map j.corner := by
-  letI := his
+  let := his
   have horth' : @Inner.inner 𝕜 V.H _ w v=0 := by rw [← inner_conj_symm,horth,map_zero]
   have h := orthogonal_corner_eq hH (i.comp s) (j.comp t) (fun x => by
     change i.adjoint (HilbertTensor.annihilate N V v hv (HilbertTensor.tmul N.hilbert V.H w (j.map x)))=0

@@ -178,28 +178,26 @@ theorem supportedConstantRing_projected (e : Matrix d d CK) (he : e*e=e) (u P : 
   exact Prod.ext rfl (by simp)
 
 omit [NormedAlgebra ℝ A] [CompleteSpace A] [StarModule ℝ A] [SMulCommClass ℝ ℂ A] in
-theorem supportedCylinderTransport_clutch_u (e L : Matrix d d CK) (he : e*e=e) (hL : Lᴴ=L)
+theorem supportedCylinderTransport_clutch_u (e L : Matrix d d CK) (he : e*e=e)
     (hLL : L*L=1) (heL : eᴴ*L=L*e) {P J : A} {F : C(I×LoopCircle,A)}
-    (hP : P*P=P) (hPJ : star P*J=J*P) (hJ : star J=J) (hJJ : J*J=1)
+    (hP : P*P=P) (hPJ : star P*J=J*P) (hJJ : J*J=1)
     (a : CylinderTransport P J F) (ht : ∀ z,F (1,z)=P) (z : LoopCircle) :
     ((supportedCylinderTransport e L he hLL heL hJJ a).clutch
       (supportedProjection_sq e he P hP) (supportedProjection_orthogonal e L heL P J hPJ)
-      (supportedPairing_star L hL J hJ) (supportedPairing_sq L hLL J hJJ)
       (supportedCylinderTransport_top e he ht)).u z =
-    supportedConstantRing e he ((a.clutch hP hPJ hJ hJJ ht).u z,1) := by
+    supportedConstantRing e he ((a.clutch hP hPJ ht).u z,1) := by
   rw [CylinderTransport.clutch_u,CylinderTransport.clutch_u]
   exact supportedConstantRing_projected e he _ _
 
 omit [NormedAlgebra ℝ A] [CompleteSpace A] [StarModule ℝ A] [SMulCommClass ℝ ℂ A] in
-theorem supportedCylinderTransport_clutch_v (e L : Matrix d d CK) (he : e*e=e) (hL : Lᴴ=L)
+theorem supportedCylinderTransport_clutch_v (e L : Matrix d d CK) (he : e*e=e)
     (hLL : L*L=1) (heL : eᴴ*L=L*e) {P J : A} {F : C(I×LoopCircle,A)}
-    (hP : P*P=P) (hPJ : star P*J=J*P) (hJ : star J=J) (hJJ : J*J=1)
+    (hP : P*P=P) (hPJ : star P*J=J*P) (hJJ : J*J=1)
     (a : CylinderTransport P J F) (ht : ∀ z,F (1,z)=P) (z : LoopCircle) :
     ((supportedCylinderTransport e L he hLL heL hJJ a).clutch
       (supportedProjection_sq e he P hP) (supportedProjection_orthogonal e L heL P J hPJ)
-      (supportedPairing_star L hL J hJ) (supportedPairing_sq L hLL J hJJ)
       (supportedCylinderTransport_top e he ht)).v z =
-    supportedConstantRing e he ((a.clutch hP hPJ hJ hJJ ht).v z,1) := by
+    supportedConstantRing e he ((a.clutch hP hPJ ht).v z,1) := by
   change projectedUnitary (supportedConstantRing e he (a.V (1,z),1)) (scalarCoefficient e (sphereConstantRing (Y:=Y) P)) =
     supportedConstantRing e he (projectedUnitary (a.V (1,z)) P,1)
   exact supportedConstantRing_projected e he _ _

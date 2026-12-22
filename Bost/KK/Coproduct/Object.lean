@@ -22,7 +22,7 @@ variable {𝕜 : Type} [RCLike 𝕜] {ι : Type} {A : ι → Type u}
 local notation "C" => c0CoefficientSum (𝕜 := 𝕜) (A := A)
 local notation "D" => coefficients (𝕜 := 𝕜) (A := A)
 
-omit [∀ (i : ι), CStarRing (A i)] [∀ (i : ι), StarModule 𝕜 (A i)] [∀ (i : ι), CompleteSpace (A i)] [(i : ι) → StarRing (A i)] in
+omit [∀ (i : ι), CStarRing (A i)] [∀ (i : ι), StarModule 𝕜 (A i)] [∀ (i : ι), CompleteSpace (A i)] [(i : ι) → StarRing (A i)] [∀ (i : ι), IsScalarTower 𝕜 (A i) (A i)] [∀ (i : ι), SMulCommClass 𝕜 (A i) (A i)] in
 theorem separable [Countable ι] [∀ i, SeparableSpace (A i)] :
     SeparableSpace ↥C := by
   let S : ι → Set ↥C := fun i => Set.range (c0CoefficientSingle (𝕜 := 𝕜) (A := A) i)

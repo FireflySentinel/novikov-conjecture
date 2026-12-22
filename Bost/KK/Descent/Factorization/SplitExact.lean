@@ -33,6 +33,7 @@ local notation "TT" => sumModule (ambientModule p) (ambientModule p)
 def sumInclusion : (S).V →L[𝕜] (TT).V :=
   (prodToSum N N).comp (sumToProd M M)
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem sumInclusion_surjective : Function.Surjective (sumInclusion p) :=
   fun z => ⟨sumMk M M z.1 z.2,SumSpace.ext rfl rfl⟩
 
@@ -113,6 +114,7 @@ section Retraction
 variable (s : EquivHom Y X) (hs : ∀ b, p.toHom (s.toHom b) = b)
 
 include hs in
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem split_diff (a : X.alg.carrier) :
     (EquivHom.id X).toHom a - (p.comp s).toHom a ∈ sub p := by
   rw [mem_sub,map_sub]
@@ -126,7 +128,7 @@ theorem splitRetract_incl : splitRetract p s hs ≫ ofHom (incl p) = 𝟙 X - of
 theorem incl_splitRetract : ofHom (incl p) ≫ splitRetract p s hs = 𝟙 (Kernel.obj p) := by
   let c := kernelSelfCycle p (EquivHom.id X) (p.comp s) (split_diff p s hs)
   have hsa : star c.operator = c.operator := swapAdj_star (selfModule p)
-  obtain ⟨d,hd,hD⟩ := exists_isKasparovProduct_homCycle X.admissible.2.1 (kernelIsCStar p)
+  obtain ⟨d,hd,hD⟩ := exists_isKasparovProduct_homCycle X.admissible.2.1
     (kernelIsCStar p) (incl p).toHom (incl p).norm_le (incl p).equivariant c hsa
   have he : ofHom (incl p) = cls (homCycle X.admissible.2.1 (incl p).toHom (incl p).norm_le (incl p).equivariant) :=
     ofHom_eq_of_isHomomorphismCycle (incl p) _ (isHomomorphismCycle_homCycle X.admissible.2.1 _ _ _)

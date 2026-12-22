@@ -178,7 +178,7 @@ lemma logarithmicAverage_le_one (C t : ℝ) (h : A) {N : ℕ} (hN : 0<N) :
     _ = 1 := by simp [← Nat.cast_smul_eq_nsmul ℝ,smul_smul,hn.ne']
 
 lemma logarithmicAverage_conjugate_le (C t : ℝ) (hC : 0 ≤ C) (ht : 0 ≤ t)
-    {h : A} (hh : 0 ≤ h) {N : ℕ} (_hN : 0<N) (u : unitary A)
+    {h : A} (hh : 0 ≤ h) {N : ℕ} (u : unitary A)
     (hdom : conjugate u h ≤ C • h) :
     conjugate u (logarithmicAverage C t h N) ≤
       logarithmicAverage C t h N + (N:ℝ)⁻¹ • (1:A) := by
@@ -210,13 +210,13 @@ lemma logarithmicAverage_conjugate_le (C t : ℝ) (hC : 0 ≤ C) (ht : 0 ≤ t)
     _ = _ := by rw [smul_add]
 
 lemma logarithmicAverage_commutator_bound (C t : ℝ) (hC : 0≤C) (ht : 0≤t)
-    {h : A} (hh : 0≤h) {N : ℕ} (hN : 0<N) (u : unitary A)
+    {h : A} (hh : 0≤h) {N : ℕ} (u : unitary A)
     (hdom : conjugate u h ≤ C • h) (hdomstar : conjugate (star u) h ≤ C • h) :
     ‖(u:A)*logarithmicAverage C t h N-logarithmicAverage C t h N*(u:A)‖ ≤ (N:ℝ)⁻¹ := by
   let e := logarithmicAverage C t h N
   have he : 0≤e := logarithmicAverage_nonneg C t h N
-  have hup := logarithmicAverage_conjugate_le C t hC ht hh hN u hdom
-  have hlo := conjugate_mono u (logarithmicAverage_conjugate_le C t hC ht hh hN (star u) hdomstar)
+  have hup := logarithmicAverage_conjugate_le C t hC ht hh (N := N) u hdom
+  have hlo := conjugate_mono u (logarithmicAverage_conjugate_le C t hC ht hh (N := N) (star u) hdomstar)
   rw [conjugate_star_cancel,map_add,map_smul,conjugate_one] at hlo
   have hb : ‖conjugate u e-e‖ ≤ (N:ℝ)⁻¹ :=
     selfadjoint_norm_le_of_order_bounds ((IsSelfAdjoint.of_nonneg (conjugate_nonneg u he)).sub (.of_nonneg he))
@@ -307,7 +307,7 @@ theorem exists_logarithmic_contraction (J : NonUnitalStarSubalgebra ℂ A)
       e₀ = resolvent h₀ := (resolvent_inverseResolvent he₀ he₀n).symm
       _ ≤ resolvent h := resolvent_mono (inverseResolvent_nonneg e₀) hh hh₀h
   · intro u hu
-    exact logarithmicAverage_commutator_bound C 1 (zero_le_one.trans hC) zero_le_one hh hN u
+    exact logarithmicAverage_commutator_bound C 1 (zero_le_one.trans hC) zero_le_one hh u
       (hhdom u hu) (hhdom (star u) (hKstar u hu))
 
 end Quasicentral

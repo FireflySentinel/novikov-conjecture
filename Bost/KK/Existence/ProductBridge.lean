@@ -129,7 +129,7 @@ theorem productBridge_unsmoothed_connection (Q : (T).adjointable)
   exact (c.E.hilbert.mixedCompactOperators (T)).add_mem (hConnS x)
     (productBridge_creation_compact c d μ b hb hc _)
 
-omit [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [β.StronglyContinuous] [γ.StronglyContinuous] [T2Space G] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem productBridge_normContinuous (Q : Bool → (T).adjointable) (hQS : ∀ i, star (Q i)=Q i)
     (hQO : ∀ i, Continuous fun g : G => (ET).translate g (Q i))
     (hOdd : ∀ i, (Γ)*Q i=-(Q i*(Γ)))
@@ -307,7 +307,7 @@ theorem productBridge_push_positive (R : (T).adjointable)
 
 end Transport
 
-omit [β.StronglyContinuous] [γ.StronglyContinuous] in
+omit [β.StronglyContinuous] [γ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] [α.PreservesStar] [β.PreservesStar] in
 theorem exists_generalPositiveBridge
     (Y : d.E.hilbert.V →L[𝕜] (c.E.hilbert.V →L[𝕜] e.E.hilbert.V))
     (hc : star c.operator=c.operator) (hd : star d.operator=d.operator) (he : star e.operator=e.operator)

@@ -48,6 +48,7 @@ omit [Fact (IsCStar 𝕜 B)] in
 theorem rawMultiplier_tmul (f : A) (b : B) (v : H) (a : B) :
     rawMultiplier B (f ⊗ₜ b) (v ⊗ₜ a) = (rep 𝕜 f.toBCF v) ⊗ₜ (b*a) := rfl
 
+omit [Fact (IsCStar 𝕜 B)] in
 theorem rawMultiplier_ae (z : A ⊗[𝕜] B) (x : H ⊗[𝕜] B) (i : BottClifford.Spin) :
     (spinRaw B i (rawMultiplier B z x) : Euc → B) =ᵐ[volume]
       fun t => c0CoefficientTensor z t * spinRaw B i x t := by

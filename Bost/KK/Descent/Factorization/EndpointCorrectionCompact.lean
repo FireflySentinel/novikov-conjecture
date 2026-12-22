@@ -37,6 +37,7 @@ private theorem correction_matrix_zero {R : Type*} [Ring R] [StarRing R] (p q a 
   fin_cases i <;> fin_cases j <;>
     simp [comparisonOperator,comparisonRep,Matrix.mul_apply,Fin.sum_univ_three,hp,← mul_assoc,hpq]
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonOneCorrection_right (a : X.alg.carrier) :
     (comparisonOneCorrection c).val*(comparisonAdjRep c hc ((cycleDiag c hc 1).toHom a)).val ∈ (W).compactOperators := by
   let T := comparisonOperator P 0
@@ -61,6 +62,7 @@ private theorem correction_matrix_zero_left {R : Type*} [Ring R] [StarRing R] (p
   fin_cases i <;> fin_cases j <;>
     simp [comparisonRep,comparisonOperator,Matrix.mul_apply,Fin.sum_univ_three,hp,h]
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem comparisonOneCorrection_left (a : X.alg.carrier) :
     (comparisonAdjRep c hc ((cycleDiag c hc 1).toHom a)).val*(comparisonOneCorrection c).val ∈ (W).compactOperators := by
   let T := comparisonOperator P 0

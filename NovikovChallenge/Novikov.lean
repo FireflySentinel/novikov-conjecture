@@ -1,6 +1,6 @@
 module
 
-public import NovikovDefinitions.SmoothHirzebruchClass
+public import NovikovDefinitions.TopologicalHirzebruchClass
 
 @[expose] public section
 
@@ -10,20 +10,19 @@ namespace Novikov
 
 theorem novikov (G : Type) [Group G] (d : ℕ)
     (M M' : ClosedOrientedManifold d)
-    (hM : PontryaginDef.IsSmoothAtlas M) (hM' : PontryaginDef.IsSmoothAtlas M')
     (ψ : ContinuousMap.HomotopyEquiv M'.space M.space)
     (hψ : OrientationPreserving M M' ψ)
     (f : M.space ⟶ classifyingSpace G)
     (i : ℕ) (hi : 4 * i ≤ d)
     (x : rationalCohomology (classifyingSpace G) (d - 4 * i)) :
-    (∃! L, PontryaginDef.IsSmoothHirzebruchLClass M i L) ∧
-    (∃! L', PontryaginDef.IsSmoothHirzebruchLClass M' i L') ∧
-    ∀ L L', PontryaginDef.IsSmoothHirzebruchLClass M i L →
-      PontryaginDef.IsSmoothHirzebruchLClass M' i L' →
+    (∃! L, PontryaginDef.IsHirzebruchLClass M i L) ∧
+    (∃! L', PontryaginDef.IsHirzebruchLClass M' i L') ∧
+    ∀ L L', PontryaginDef.IsHirzebruchLClass M i L →
+      PontryaginDef.IsHirzebruchLClass M' i L' →
       cupCharacteristicNumber M' (TopCat.ofHom ψ.toFun ≫ f) (d - 4 * i) (4 * i)
-        (degree_split hi) x L' =
+        (Nat.sub_add_cancel hi) x L' =
       cupCharacteristicNumber M f (d - 4 * i) (4 * i)
-        (degree_split hi) x L := by
+        (Nat.sub_add_cancel hi) x L := by
   sorry
 
 end Novikov

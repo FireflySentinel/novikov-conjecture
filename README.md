@@ -24,12 +24,10 @@ The Lean formalization of the Novikov conjecture is complete. The [Comparator co
 
 | Theorem | Result | Lean declaration |
 | --- | --- | --- |
-| [1.1](NovikovChallenge/Novikov.lean#L11) | The Novikov conjecture for closed oriented smooth manifolds | [`novikov`](Novikov/NovikovTheorem.lean#L90) |
+| [1.1](NovikovChallenge/Novikov.lean#L11) | The Novikov conjecture for closed oriented topological manifolds | [`novikov`](Novikov/TopologicalNovikov/Theorem.lean#L102) |
 | [1.2](NovikovChallenge/Assembly.lean#L9) | Rational projective $L$-theory of $\ell^1 G$ via assembly over finite subgroups | [`assembly`](Novikov/AssemblyFinal.lean#L39) |
 | [1.3](NovikovChallenge/Vanishing.lean#L12) | Vanishing of $\mathbf L_{\mathbb Q}(\ell^1(G,A))$ from its vanishing for all finite subgroups | [`vanishing`](Novikov/VanishingParity.lean#L105) |
 | [1.4](NovikovChallenge/HermitianTransfer.lean#L14) | Hermitian transfer | [`hermitianTransfer`](Novikov/HermitianTransfer.lean#L20) |
-
-Theorem 1.1 is the Novikov conjecture in its original form, for closed oriented smooth manifolds. A strengthening of Theorem 1.1 to topological manifolds is being added; it uses foundational theory of topological manifolds, such as Kirby–Siebenmann theory and topological transversality, that Mathlib does not yet provide, and will be finished by Wednesday.
 
 ## Building and comparing the proofs
 

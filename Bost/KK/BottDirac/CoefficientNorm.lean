@@ -32,7 +32,7 @@ def spinRaw (i : ι) : H ⊗[𝕜] B →ₗ[𝕜] Lp B 2 (volume : Measure Euc) 
   (rawTensorLin M volume).comp
     (TensorProduct.map (PiLp.proj 2 (fun _ : ι => EucL2 𝕜) i).toLinearMap LinearMap.id)
 
-omit [Fintype ι] in
+omit [Fintype ι] [StarModule 𝕜 B] [Fact (IsCStar 𝕜 B)] in
 theorem spinRaw_tmul (i : ι) (v : H) (b : B) :
     spinRaw B i (v ⊗ₜ b) = scalarRaw M volume b (v i) := rfl
 

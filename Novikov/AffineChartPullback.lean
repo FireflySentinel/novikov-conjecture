@@ -144,7 +144,7 @@ def AffineCompatible (f : ChartFamily G) : Prop :=
   ∀ (n k : ℕ) (labels : Fin (n+1)→G) (labels' : Fin (k+1)→G) (e : Fin k ↪o Fin n)
     (U : Set (Fin n→ℝ)), IsOpen U →
     (∀ v ∈ U, validCutCoordinates v) →
-    (∀ v (_hv : v ∈ U) (h : validCutCoordinates v) (h' : validCutCoordinates (v ∘ e)),
+    (∀ v, v ∈ U → ∀ (h : validCutCoordinates v) (h' : validCutCoordinates (v ∘ e)),
       (cutsToChart labels v h).path = (cutsToChart labels' (v ∘ e) h').path) →
     ∀ v ∈ U, f n labels (cutCoordinates v) = Gr.pull (cutReindex e) (f k labels') (cutCoordinates v)
 
@@ -287,7 +287,7 @@ theorem AffineCompatible.appendValue {f : ChartFamily G} (hf : AffineCompatible 
     (labels : Fin (n+1)→G) (labels' : Fin (k+1)→G) (e : Fin k ↪o Fin n)
     (U : Set (Fin n→ℝ)) (hU : IsOpen U)
     (hvalid : ∀ v ∈ U, validCutCoordinates v)
-    (he : ∀ v (_hv : v ∈ U) (h : validCutCoordinates v) (h' : validCutCoordinates (v ∘ e)),
+    (he : ∀ v, v ∈ U → ∀ (h : validCutCoordinates v) (h' : validCutCoordinates (v ∘ e)),
       (cutsToChart labels v h).path = (cutsToChart labels' (v ∘ e) h').path)
     (v : Fin n→ℝ) (hv : v∈U) (u : ℝ≥0) (a : G) :
     f (n+1) (Fin.snoc labels a) (cutCoordinates (appendCuts v u)) =
@@ -398,7 +398,7 @@ theorem cutReindex_motionHom (F : Gr ℝ) (hf : supportedOn (chartAxes (k+1)) F)
 variable {G : Type*} [Group G]
 variable (labels : Fin (n+1)→G) (labels' : Fin (k+1)→G)
     (U : Set (Fin n→ℝ)) (hU : IsOpen U) (hvalid : ∀ v ∈ U, validCutCoordinates v)
-    (he : ∀ v (_hv : v ∈ U) (h : validCutCoordinates v) (h' : validCutCoordinates (v ∘ e)),
+    (he : ∀ v, v ∈ U → ∀ (h : validCutCoordinates v) (h' : validCutCoordinates (v ∘ e)),
       (cutsToChart labels v h).path = (cutsToChart labels' (v ∘ e) h').path)
     (v : Fin n→ℝ) (hv : v∈U)
 

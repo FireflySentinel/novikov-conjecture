@@ -95,7 +95,7 @@ theorem norm_pow_apply_le {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E
       _ ≤ ‖L‖ ^ m * (‖L‖ * ‖e‖) := mul_le_mul_of_nonneg_left (L.le_opNorm e) (by positivity)
       _ = ‖L‖ ^ m * ‖L‖ * ‖e‖ := by ring
 
-theorem le_of_pow_two_pow_bound {a b k s : ℝ} (_ha : 0 ≤ a) (hb : 0 < b) (hk : 0 ≤ k)
+theorem le_of_pow_two_pow_bound {a b k s : ℝ} (hb : 0 < b) (hk : 0 ≤ k)
     (h : ∀ n : ℕ, a ^ 2 ^ n * b ≤ b ^ 2 ^ n * (k ^ 2 ^ n * s)) : a ≤ k * b := by
   by_contra hlt
   push Not at hlt
@@ -268,7 +268,7 @@ theorem norm_le_of_intertwine {Y Y' : N.V →L[𝕜] N.V} (hY : N.IsAdjoint Y Y'
     rcases (norm_nonneg v).eq_or_lt with hb | hb
     · have hv0 : v = 0 := norm_eq_zero.mp hb.symm
       simp [hv0]
-    · refine le_of_pow_two_pow_bound (s := s) (norm_nonneg _) hb (norm_nonneg _) fun n => ?_
+    · refine le_of_pow_two_pow_bound (s := s) hb (norm_nonneg _) fun n => ?_
       exact (pow_two_pow_le hA v n).trans (mul_le_mul_of_nonneg_left (hs _) (by positivity))
   have hall : ∀ v, ‖(Y' * Y) v‖ ≤ ‖K' * K‖ * ‖v‖ := by
     intro v

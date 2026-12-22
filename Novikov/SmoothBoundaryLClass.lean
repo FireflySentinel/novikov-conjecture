@@ -1,5 +1,6 @@
 module
 
+public import NovikovDefinitions.SmoothHirzebruchClass
 public import Novikov.PontryaginTangentComparison
 public import Novikov.SymmetricSignatureAssemblyPreimage
 public import Novikov.AssemblyInjectivity

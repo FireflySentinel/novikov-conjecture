@@ -33,6 +33,7 @@ local notation "HE" => HilbertTensor.equivariant (regularHilbert (𝕜:=𝕜) K)
 
 set_option backward.isDefEq.respectTransparency false
 
+omit [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G] in
 theorem scalarRaw_action (g : G) (v : H) (a : (M).V) :
     actionRaw E μ g (scalarRaw M μ a v)=scalarRaw M μ (E.act g a) (scalarShift K g v) := by
   apply Lp.ext
@@ -68,6 +69,7 @@ def fromTensorIso : (P).toModule.V ≃ₗᵢ[𝕜] (Q).toModule.V :=
   LinearIsometryEquiv.ofSurjective { (fromTensor M μ).toLinearMap with norm_map' := fromTensor_norm M μ }
     (fromTensor_surjective M μ)
 
+omit [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G] in
 theorem fromTensorIso_apply (x : (P).toModule.V) : fromTensorIso E K x=fromTensor M μ x := rfl
 
 def fromTensorEmbedding : ModuleEmbedding (HE) (equiv E μ) where

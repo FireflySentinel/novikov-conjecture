@@ -117,13 +117,13 @@ theorem exists_finiteIndex_eq_of_unitaryLaurent_path (J : A) (hJ : star J=J) (hJ
   have hm : 4*R ≤ m := by dsimp [m]; omega
   let F (z : I) := HermitianFormData.projectionForm (correctedColumn m (a z) (b z))
     (Cut.signedPairing (diag m J))
-    (correctedColumn_idem hm (radius_trunc R (u z)) (radius_trunc R (v z)) hM hOne hε
+    (correctedColumn_idem hm (radius_trunc R (u z)) (radius_trunc R (v z)) hM hOne
       (haM z) (hbM z) (hab z) (hba z) hsmall)
     (Cut.signedPairing_star _ (diag_star m J hJ)) (Cut.signedPairing_sq _ (diag_sq m J hJJ))
     (correctedColumn_orthogonal m (a z) (b z) J hJ (hAdj z) (hAdj' z))
   have heq : Witt.ofData (F 0)=Witt.ofData (F 1) :=
     correctedColumn_class_constant a b ha hb hm (fun z => radius_trunc R (u z))
-      (fun z => radius_trunc R (v z)) hM hOne hε haM hbM hab hba hsmall J hJ hJJ hAdj hAdj' 0 1
+      (fun z => radius_trunc R (v z)) hM hOne haM hbM hab hba hsmall J hJ hJJ hAdj hAdj' 0 1
   have hF₀ : (F 0).projection=correctedColumn m a₀ (sharpLaurent J a₀) := by
     change correctedColumn m (a 0) (b 0)=_
     rw [ha₀,hb₀]
@@ -227,13 +227,13 @@ theorem exists_truncatedIndex_eq_of_unitaryLaurent_path (J : A) (hJ : star J=J) 
   have hm : 4*R ≤ m := by dsimp [m]; omega
   let F (z : I) := HermitianFormData.projectionForm (correctedColumn m (a z) (b z))
     (Cut.signedPairing (diag m J))
-    (correctedColumn_idem hm (radius_trunc R (u z)) (radius_trunc R (v z)) hM hOne hε
+    (correctedColumn_idem hm (radius_trunc R (u z)) (radius_trunc R (v z)) hM hOne
       (haM z) (hbM z) (hab z) (hba z) hsmall)
     (Cut.signedPairing_star _ (diag_star m J hJ)) (Cut.signedPairing_sq _ (diag_sq m J hJJ))
     (correctedColumn_orthogonal m (a z) (b z) J hJ (hAdj z) (hAdj' z))
   have heq : Witt.ofData (F 0)=Witt.ofData (F 1) :=
     correctedColumn_class_constant a b ha hb hm (fun z => radius_trunc R (u z))
-      (fun z => radius_trunc R (v z)) hM hOne hε haM hbM hab hba hsmall J hJ hJJ hAdj hAdj' 0 1
+      (fun z => radius_trunc R (v z)) hM hOne haM hbM hab hba hsmall J hJ hJJ hAdj hAdj' 0 1
   exact ⟨R,m,le_max_left _ _,hm,by dsimp [m]; omega,F 0,F 1,rfl,rfl,rfl,rfl,rfl,rfl,heq⟩
 
 end Novikov.BottIndex

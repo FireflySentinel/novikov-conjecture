@@ -17,7 +17,7 @@ variable {G A : Type*} [Group G] [Countable G] [NormedRing A] [NormedAlgebra ℂ
 theorem evaluateIntegratedWord_groupInterchange_summable_of_bound {m : ℕ} (C : ChartConnection G)
     (α : Bost.IsometricAction ℂ G A) (p : Bost.CrossedProduct α)
     (q : IntegratedWord m) (x y : ChartTestValue G) (h : G)
-    (T B : ℝ) (hB : 0≤B) (hcont : ContinuousOn q.multiplier (orthant m))
+    (T B : ℝ) (hcont : ContinuousOn q.multiplier (orthant m))
     (hsupp : ∀ u∈orthant m, T < totalTime u → q.multiplier u=0)
     (hb : ∀ u∈timeSimplex m T, ∀ g, |evaluatedScalar C q u g x y| ≤ B) :
     Summable (fun g : Fin (m+1)→G => ‖∫ u in orthant m, ((q.multiplier u:ℝ):ℂ) • evaluateTerm C α p q u g x y h‖) ∧
@@ -71,7 +71,7 @@ theorem evaluateIntegratedWord_groupInterchange_summable_of_bound {m : ℕ} (C :
         apply setIntegral_congr_fun (measurableSet_timeSimplex m T)
         intro u hu
         change _ = ∑' g : Fin (m+1)→G, ((q.multiplier u:ℝ):ℂ) • evaluateTerm C α p q u g x y h
-        rw [(evaluateTerm_summable C α p q x y h u B hB (hb u hu)).1.of_norm.tsum_const_smul]
+        rw [(evaluateTerm_summable C α p q x y h u B (hb u hu)).1.of_norm.tsum_const_smul]
   constructor
   · apply Summable.of_nonneg_of_le (fun _=>norm_nonneg _) _ hsum
     intro g
@@ -86,12 +86,12 @@ theorem evaluateIntegratedWord_groupInterchange_summable_of_bound {m : ℕ} (C :
 theorem evaluateIntegratedWord_groupInterchange_of_bound {m : ℕ} (C : ChartConnection G)
     (α : Bost.IsometricAction ℂ G A) (p : Bost.CrossedProduct α)
     (q : IntegratedWord m) (x y : ChartTestValue G) (h : G)
-    (T B : ℝ) (hB : 0≤B) (hcont : ContinuousOn q.multiplier (orthant m))
+    (T B : ℝ) (hcont : ContinuousOn q.multiplier (orthant m))
     (hsupp : ∀ u∈orthant m, T < totalTime u → q.multiplier u=0)
     (hb : ∀ u∈timeSimplex m T, ∀ g, |evaluatedScalar C q u g x y| ≤ B) :
     evaluateIntegratedWord C α p q x y h =
       ∑' g : Fin (m+1)→G, ∫ u in orthant m, ((q.multiplier u:ℝ):ℂ) • evaluateTerm C α p q u g x y h :=
-  (evaluateIntegratedWord_groupInterchange_summable_of_bound C α p q x y h T B hB hcont hsupp hb).2
+  (evaluateIntegratedWord_groupInterchange_summable_of_bound C α p q x y h T B hcont hsupp hb).2
 
 theorem evaluateIntegratedWord_groupInterchange {m : ℕ} (R : RegularPathConnection G) (τ : Set.Icc (0:ℝ) 1)
     (α : Bost.IsometricAction ℂ G A) (p : Bost.CrossedProduct α)
@@ -103,6 +103,6 @@ theorem evaluateIntegratedWord_groupInterchange {m : ℕ} (R : RegularPathConnec
       ∑' g : Fin (m+1)→G, ∫ u in orthant m, ((q.multiplier u:ℝ):ℂ) • evaluateTerm (R.connection τ) α p q u g x y h := by
   obtain ⟨L,hL,hb⟩ := regular_noDifferential_fixedCoefficient_bound R x y T hT c
   exact evaluateIntegratedWord_groupInterchange_of_bound (R.connection τ) α p q x y h T _
-    (fixedCoefficientMajorant_nonneg _ (by linarith) _ _ _) hcont hsupp (hb τ m q hq hd)
+    hcont hsupp (hb τ m q hq hd)
 
 end Novikov.PathCalculus

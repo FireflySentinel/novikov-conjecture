@@ -6,6 +6,8 @@ public import Bost.Criterion.Universal.CompactStabilizationBase
 open scoped InnerProductSpace TensorProduct Topology
 open ContinuousLinearMap TopologicalSpace
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Bost.Criterion.Universal.CompactStabilization
 
 open Analytic Statement KK KK.Factorization KK.Uniqueness RealCStar

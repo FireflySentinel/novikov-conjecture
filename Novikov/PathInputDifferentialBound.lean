@@ -23,7 +23,7 @@ def chartZeroCoefficientBound (f : ChartFamily G) : Prop :=
 
 omit [Group G] in
 theorem chartFamily_terminal_coeff_bound (f : ChartFamily G) (hAxes : chartFiniteAxes f) (hBound : chartZeroCoefficientBound f) :
-    ∃ C : ℝ, 1 ≤ C  ∧  ∀ n m (_hm : 0 < m) (labels : Fin (n+m+1) → G)
+    ∃ C : ℝ, 1 ≤ C  ∧  ∀ (n m : ℕ), 0 < m → ∀ (labels : Fin (n+m+1) → G)
       (v : Fin (n+m) → ℝ), validCutCoordinates v → ∀ I,
       |absoluteMotionHom n m (f (n+m) labels (cutCoordinates v)) I|  ≤ 
         (1+(n:ℝ)+m) * C^(n+m+1) := by
@@ -49,7 +49,7 @@ theorem chartFamily_terminal_coeff_bound (f : ChartFamily G) (hAxes : chartFinit
 
 omit [Group G] in
 theorem chartFamily_absoluteTerminal_bound (f : ChartFamily G) (hAxes : chartFiniteAxes f) (hDep : chartFiniteDependence f) (hBound : chartZeroCoefficientBound f) :
-    ∃ C : ℝ, 1 ≤ C  ∧  ∀ n m (_hm : 0 < m) (labels : Fin (n+m+1) → G) (v : ℤ→ℝ),
+    ∃ C : ℝ, 1 ≤ C  ∧  ∀ (n m : ℕ), 0 < m → ∀ (labels : Fin (n+m+1) → G) (v : ℤ→ℝ),
       absoluteChronological n m v → ∀ I,
         |absoluteTimeForm n m (concatMotionPullback n m (f (n+m) labels)) v I|  ≤ 
           (1+(n:ℝ)+m)*C^(n+m+1) := by
@@ -153,7 +153,7 @@ theorem regular_singleWord_fixedCoefficient_bound_chart (R : RegularPathConnecti
   have hb : monomialSupBound (absoluteTimeForm n m (factors * bodyPullbackList (deferredBodies steps) F) w) q.monomial.card M := by
     intro J hJ
     rw [absoluteTimeForm_mul]
-    exact (abs_mul_coeff_le _ _ J A B hA hB hfactor hterminal).trans_eq (by unfold M; rw [hJ])
+    exact (abs_mul_coeff_le _ _ J A B hA hfactor hterminal).trans_eq (by unfold M; rw [hJ])
   have hrel := relativeTime_coefficient_bound n m q.monomial.card q.cuts (factors * bodyPullbackList (deferredBodies steps) F) M hM hb
   have hsize := (extractQuery_properties _ _ _ _ hq).2
   have hmcount : verticalCount (wordExtractions steps)  ≤  m := by

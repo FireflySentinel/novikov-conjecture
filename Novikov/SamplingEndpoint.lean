@@ -244,7 +244,7 @@ omit [ContinuousStar A] [StarModule ℝ A] [Nonempty ι] [NormOneClass A] [Nonem
 theorem gramRangeCorrection
     (p Jp : Matrix ι ι A) (Jq : Matrix κ κ A) (i : Matrix κ ι A)
     (hp : p*p=p) (hJp : Jpᴴ=Jp) (hJp₂ : Jp*Jp=1) (hpJ : pᴴ*Jp=Jp*p)
-    (hJq : Jqᴴ=Jq) (_hJq₂ : Jq*Jq=1) (hip : i*p=i) :
+    (hJq : Jqᴴ=Jq) (hip : i*p=i) :
     let j := HermitianFormData.adjointBetween Jp Jq i
     let g := j*i
     let a := i*j

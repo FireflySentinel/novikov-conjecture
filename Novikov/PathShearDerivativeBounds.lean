@@ -143,7 +143,7 @@ theorem cumulativeShears_derivs_coefficient_bound (n m : ℕ) (r : List ℤ) (f 
     rw [localDerivs_coeff]
     change |formCoordinateDerivs r ((fun w=>f w I) ∘ linearCoordinates S a) v|≤_
     apply linearCoordinates_derivs_bound S S a (fun i _ j _=>cumulativeLinearEntry_bound n m i j) _
-      (hf I) (fun x y hxy=>congrArg (fun F : Gr ℝ=>F I) (hdep x y hxy)) v r D hD
+      (hf I) (fun x y hxy=>congrArg (fun F : Gr ℝ=>F I) (hdep x y hxy)) v r D
     intro q hq
     have hd : DependsOnAxes S (formCoordinateDerivs q (fun w=>f w I)) :=
       formCoordinateDerivs_dependsOn S q _ (fun x y hxy=>congrArg (fun F : Gr ℝ=>F I) (hdep x y hxy))

@@ -29,13 +29,13 @@ theorem weightedBody_smooth (C : ChartConnection G) (n : ℕ) (labels : Fin (n+1
   · exact Gr.GCD.scalar hρ
   · exact hy.mul (Gr.GCD.scalar hρ)
 
-theorem regular_weightedBody_deriv_bound (R : RegularPathConnection G) (T : ℝ) (hT : 0 ≤ T) (s : ℕ) :
+theorem regular_weightedBody_deriv_bound (R : RegularPathConnection G) (T : ℝ) (s : ℕ) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ τ n labels (v : Fin n→ℝ), validCutCoordinates v →
       ∀ u : ℝ≥0, (u:ℝ) ≤ T → ∀ k I (l : List ℤ), l.length ≤ s →
       let f := (weightedBody (chartAxes n) (n:ℤ) ((R.connection τ).coeff (n+1) (Fin.snoc labels 1)) k).coefficient
       let w := update (cutCoordinates v) (n:ℤ) (u:ℝ)
       |formCoordinateDerivs l (fun z=>f z I) w|  ≤  D := by
-  obtain ⟨A,B,hA,hB,h⟩ := regular_interval_derivative_bounds R T hT s
+  obtain ⟨A,B,hA,hB,h⟩ := regular_interval_derivative_bounds R T s
   let D := max B ((2:ℝ)^s*A*B)
   refine ⟨D,hB.trans (le_max_left _ _),?_⟩
   intro τ n labels v hv u hu k I l hl
@@ -57,7 +57,7 @@ theorem regular_weightedBody_deriv_bound (R : RegularPathConnection G) (T : ℝ)
       exact hB.trans (le_max_left _ _)
   have hm : |formCoordinateDerivs l (fun z=>(y z*Gr.scalar (ρ z)) I) w| ≤ D := by
     simp only [Gr.mul_scalar_apply]
-    have hb := coordinateDerivatives_product_bound l (fun z=>y z I) ρ (hy I) hρ w A B hA hB (by
+    have hb := coordinateDerivatives_product_bound l (fun z=>y z I) ρ (hy I) hρ w A B hA (by
       intro r hr
       exact ⟨(h τ n labels v hv u hu I r (hr.trans hl)).2.2,(h τ n labels v hv u hu I r (hr.trans hl)).2.1⟩)
     exact hb.trans ((show (2:ℝ)^l.length*A*B  ≤  (2:ℝ)^s*A*B by gcongr; norm_num).trans (le_max_right _ _))
@@ -89,7 +89,7 @@ theorem prefixAbsolute_derivative_bound (n r m N : ℕ) (hr : r ≤ m) (f : Loca
     rw [localDerivs_coeff]
     exact linearCoordinates_derivs_bound (chartAxes N) (chartAxes (n+m)) (prefixTimeMatrix n r)
        (fun i _ j _=>prefixTimeMatrix_bound _ _ _ _) (fun w=>f w I) (hf I)
-       (fun x y h=>congrArg (fun z : Gr ℝ=>z I) (hdep x y h)) v l D hD (hb I) |>.trans_eq (by rw [chartAxes_card])
+       (fun x y h=>congrArg (fun z : Gr ℝ=>z I) (hdep x y h)) v l D (hb I) |>.trans_eq (by rw [chartAxes_card])
   have he (I : Finset ℤ) : (fun w=>absoluteTimeForm n m (concatMotionPullback n r f) w I) =
       fun w=>absoluteMotionHom n r (g w) I := by
     funext w

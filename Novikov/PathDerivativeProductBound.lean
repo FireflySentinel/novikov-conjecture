@@ -77,7 +77,7 @@ theorem regular_traceProduct_absolute_derivative_bound (R : RegularPathConnectio
           (l.length:ℝ)^q.length*(1+((p.n+intervalNumber l:ℕ):ℝ))^(2*q.length)*
           (D^(l.length+traceFactorWeight l)*(1+(traceFactorWeight l:ℝ))^((3/4:ℝ)*traceFactorWeight l)) := by
   obtain ⟨D₀,hD₀,h₀⟩ := regular_trace_absolute_factors_bound R T hT
-  obtain ⟨D₁,hD₁,h₁⟩ := regular_trace_absolute_derivative_bound R T hT s
+  obtain ⟨D₁,hD₁,h₁⟩ := regular_trace_absolute_derivative_bound R T s
   let D := max D₀ D₁
   refine ⟨D,hD₀.trans (le_max_left _ _),?_⟩
   intro τ p l v hv ht I q hq

@@ -36,17 +36,21 @@ def translated (L : (M).V →L[𝕜] (Q).V) (g : G) : (M).V →L[𝕜] (Q).V :=
   (N.act g).toLinearIsometry.toContinuousLinearMap.comp
     (L.comp (E.act g⁻¹).toLinearIsometry.toContinuousLinearMap)
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [PseudoMetrizableSpace G] [E.StronglyContinuous] [N.StronglyContinuous] in
 @[simp] theorem translated_apply (g : G) (x : (M).V) :
     translated E N A g x=N.act g (A (E.act g⁻¹ x)) := rfl
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [MeasurableSpace G] [BorelSpace G] [SecondCountableTopology G] [T2Space G] [PseudoMetrizableSpace G] in
 theorem translated_continuous : Continuous fun z : G × (M).V => translated E N A z.1 z.2 :=
   N.continuous_act.comp (continuous_fst.prodMk (A.continuous.comp
     (E.continuous_act.comp (continuous_fst.inv.prodMk continuous_snd))))
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [PseudoMetrizableSpace G] [E.StronglyContinuous] [N.StronglyContinuous] in
 theorem translated_equivariant (g t : G) (x : (M).V) :
     translated E N A t (E.act g x)=N.act g (translated E N A (g⁻¹*t) x) := by
   rw [translated_apply,translated_apply,← N.act_mul,← E.act_mul,mul_inv_rev,inv_inv, mul_inv_cancel_left]
 
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [PseudoMetrizableSpace G] [E.StronglyContinuous] [N.StronglyContinuous] in
 theorem translated_norm_le (hA : ‖A‖≤1) (g : G) : ‖translated E N A g‖≤1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
   intro x
@@ -60,6 +64,7 @@ variable (A : E.hilbert.V →L[𝕜] N.hilbert.V) (S : N.hilbert.V →L[𝕜] E.
   (hi : Function.LeftInverse S A)
 
 include ha hi in
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [PseudoMetrizableSpace G] [E.StronglyContinuous] [N.StronglyContinuous] in
 theorem embedding_norm_le : ‖A‖≤1 ∧ ‖S‖≤1 := by
   have hn (x : (M).V) : ‖A x‖=‖x‖ := by
     have h := congrArg norm (ha x (A x))
@@ -78,6 +83,7 @@ theorem embedding_norm_le : ‖A‖≤1 ∧ ‖S‖≤1 := by
   · exact (mul_le_mul_iff_right₀ hp).mp (by simpa only [mul_comm] using h)
 
 include ha in
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [PseudoMetrizableSpace G] [E.StronglyContinuous] [N.StronglyContinuous] in
 theorem translated_adjoint (g : G) (x : (M).V) (y : (Q).V) :
     (Q).inner (translated E N A g x) y=(M).inner x (translated N E S g y) := by
   simp only [translated_apply]
@@ -87,6 +93,7 @@ theorem translated_adjoint (g : G) (x : (M).V) (y : (Q).V) :
     _ = _ := by rw [← E.act_inner,E.act_inv]
 
 include hi in
+omit [StarModule 𝕜 B] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [Fact (IsCStar 𝕜 B)] [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [IsTopologicalGroup G] [SecondCountableTopology G] [T2Space G] [PseudoMetrizableSpace G] [E.StronglyContinuous] [N.StronglyContinuous] in
 theorem translated_inverse (g : G) : Function.LeftInverse (translated N E S g) (translated E N A g) := by
   intro x
   simp only [translated_apply,show N.act g⁻¹ (N.act g (A (E.act g⁻¹ x)))=A (E.act g⁻¹ x) by
@@ -106,13 +113,16 @@ def regularized : (U).toModule.V →L[𝕜] (V).toModule.V :=
 def regularizedAdjoint : (V).toModule.V →L[𝕜] (U).toModule.V :=
   familyExtended Q M μ ts cs hS (familyAdjoint_pair_bound M Q ta ts (translated_adjoint E N A S ha) (translated_inverse E N A S hi))
 
+omit [μ.IsMulLeftInvariant] [T2Space G] in
 theorem regularized_adjoint (x : (U).toModule.V) (y : (V).toModule.V) :
     (V).toModule.inner (regularized E N μ A S ha hi x) y=(U).toModule.inner x (regularizedAdjoint E N μ A S ha hi y) :=
   familyExtended_adjoint M Q μ ta ca hA ts cs hS (translated_adjoint E N A S ha) _ _ x y
 
+omit [μ.IsMulLeftInvariant] [T2Space G] in
 theorem regularized_inverse : Function.LeftInverse (regularizedAdjoint E N μ A S ha hi) (regularized E N μ A S ha hi) :=
   familyExtended_inverse M Q μ ta ca hA ts cs hS (translated_inverse E N A S hi) _ _
 
+omit [T2Space G] in
 theorem regularized_equivariant (g : G) (x : (U).toModule.V) :
     regularized E N μ A S ha hi (actionCLM E μ g x)=actionCLM N μ g (regularized E N μ A S ha hi x) := by
   refine isClosed_property (U).denseRange_embed (isClosed_eq

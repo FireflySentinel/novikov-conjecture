@@ -32,7 +32,7 @@ theorem chartAxes_card (n : ℕ) : (chartAxes n).card = n := by simp [chartAxes,
 variable {G : Type*} [Group G]
 
 theorem testForm_terminal_coeff_bound (f : TestForm G) :
-    ∃ C : ℝ, 1 ≤ C  ∧  ∀ n m (_hm : 0 < m) (labels : Fin (n+m+1) → G)
+    ∃ C : ℝ, 1 ≤ C  ∧  ∀ (n m : ℕ), 0 < m → ∀ (labels : Fin (n+m+1) → G)
       (v : Fin (n+m) → ℝ), validCutCoordinates v → ∀ I,
       |absoluteMotionHom n m (f.charts (n+m) labels (cutCoordinates v)) I|  ≤ 
         (1+(n:ℝ)+m) * C^(n+m+1) := by
@@ -110,7 +110,7 @@ theorem absoluteMotionCuts_valid (n m : ℕ) (hm : 0 < m) (v : ℤ → ℝ) (hv 
         exact hv.2.2.2 _ _ (by omega) (by omega) (by omega)
 
 theorem testForm_absoluteTerminal_bound (f : TestForm G) :
-    ∃ C : ℝ, 1 ≤ C  ∧  ∀ n m (_hm : 0 < m) (labels : Fin (n+m+1) → G) (v : ℤ→ℝ),
+    ∃ C : ℝ, 1 ≤ C  ∧  ∀ (n m : ℕ), 0 < m → ∀ (labels : Fin (n+m+1) → G) (v : ℤ→ℝ),
       absoluteChronological n m v → ∀ I,
         |absoluteTimeForm n m (concatMotionPullback n m (f.charts (n+m) labels)) v I|  ≤ 
           (1+(n:ℝ)+m)*C^(n+m+1) := by

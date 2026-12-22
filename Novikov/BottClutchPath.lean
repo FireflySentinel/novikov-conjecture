@@ -24,19 +24,19 @@ theorem clutchPair_u (P J : D) (hP : P*P=P) (hPJ : star P*J=J*P)
     (U V : C(I × LoopCircle,D))
     (hUV : ∀ w,U w*V w=1 ∧ V w*U w=1)
     (hUP : ∀ z,Commute (U (1,z)) P) (hUJ : ∀ w,star (U w)*J*U w=J)
-    (hJ : star J=J) (hJJ : J*J=1) (z : LoopCircle) :
-    (clutchPair P J hP hPJ U V hUV hUP hUJ hJ hJJ).u z=projectedUnitary (U (1,z)) P := rfl
+    (z : LoopCircle) :
+    (clutchPair P J hP hPJ U V hUV hUP hUJ).u z=projectedUnitary (U (1,z)) P := rfl
 
 omit [NormedAlgebra ℝ D] [CompleteSpace D] [StarModule ℝ D] in
 theorem clutchPair_v (P J : D) (hP : P*P=P) (hPJ : star P*J=J*P)
     (U V : C(I × LoopCircle,D))
     (hUV : ∀ w,U w*V w=1 ∧ V w*U w=1)
     (hUP : ∀ z,Commute (U (1,z)) P) (hUJ : ∀ w,star (U w)*J*U w=J)
-    (hJ : star J=J) (hJJ : J*J=1) (z : LoopCircle) :
-    (clutchPair P J hP hPJ U V hUV hUP hUJ hJ hJJ).v z=projectedUnitary (V (1,z)) P := rfl
+    (z : LoopCircle) :
+    (clutchPair P J hP hPJ U V hUV hUP hUJ).v z=projectedUnitary (V (1,z)) P := rfl
 
 theorem clutchPair_path_compare (P : D) (hP : P*P=P)
-    (J : D) (hJ : star J=J) (hJJ : J*J=1) (hPJ : star P*J=J*P)
+    (J : D) (hPJ : star P*J=J*P)
     (f : C(I × (I × LoopCircle),D)) (hf : ∀ w,f w*f w=f w)
     (hfJ : ∀ w,star (f w)*J=J*f w)
     (hbottom : ∀ s z,f (s,0,z)=P) (htop : ∀ s z,f (s,1,z)=P)
@@ -49,9 +49,9 @@ theorem clutchPair_path_compare (P : D) (hP : P*P=P)
     (hUJ₁ : ∀ w,star (U₁ w)*J*U₁ w=J)
     (hU₀₀ : ∀ z,U₀ (0,z)=1) (hU₁₀ : ∀ z,U₁ (0,z)=1)
     (hU₀P : ∀ z,Commute (U₀ (1,z)) P) (hU₁P : ∀ z,Commute (U₁ (1,z)) P) :
-    Nonempty (Path (clutchPair P J hP hPJ U₁ V₁ hUV₁ hU₁P hUJ₁ hJ hJJ)
-      (clutchPair P J hP hPJ U₀ V₀ hUV₀ hU₀P hUJ₀ hJ hJJ)) := by
-  obtain ⟨T,S,hTS,hTJ,hT₀,hT₁⟩ := projectedUnitary_path_compare P hP J hJ hJJ hPJ f hf hfJ
+    Nonempty (Path (clutchPair P J hP hPJ U₁ V₁ hUV₁ hU₁P hUJ₁)
+      (clutchPair P J hP hPJ U₀ V₀ hUV₀ hU₀P hUJ₀)) := by
+  obtain ⟨T,S,hTS,hTJ,hT₀,hT₁⟩ := projectedUnitary_path_compare P hP J hPJ f hf hfJ
     hbottom htop U₀ V₀ U₁ V₁ hUV₀ hUV₁ hU₀ hU₁ hUJ₀ hUJ₁ hU₀₀ hU₁₀
   let c (t : I) : RelativePair (ContinuousMap.const LoopCircle J) :=
     ⟨(T.curry t,S.curry t),by
@@ -67,10 +67,10 @@ theorem clutchPair_path_compare (P : D) (hP : P*P=P)
   refine ⟨{ toFun := c, continuous_toFun := hc,source' := ?_,target' := ?_ }⟩
   · apply RelativePair.ext_u
     ext z
-    exact (hT₀ z).trans (clutchPair_u P J hP hPJ U₁ V₁ hUV₁ hU₁P hUJ₁ hJ hJJ z).symm
+    exact (hT₀ z).trans (clutchPair_u P J hP hPJ U₁ V₁ hUV₁ hU₁P hUJ₁ z).symm
   · apply RelativePair.ext_u
     ext z
-    exact (hT₁ z).trans (clutchPair_u P J hP hPJ U₀ V₀ hUV₀ hU₀P hUJ₀ hJ hJJ z).symm
+    exact (hT₁ z).trans (clutchPair_u P J hP hPJ U₀ V₀ hUV₀ hU₀P hUJ₀ z).symm
 
 end Path
 

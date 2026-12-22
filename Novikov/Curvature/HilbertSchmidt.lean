@@ -198,7 +198,7 @@ theorem sum_sq_le (h : HSq B q) (hq : 0 ≤ q) {k : ℕ} {e : Fin k → E}
   · rw [← h6]; exact hq
   · nlinarith
 
-theorem decomp_of_frame_bound (_hq : 0 ≤ q)
+theorem decomp_of_frame_bound
     (h : ∀ (k : ℕ) (e : Fin k → E),
       (∀ p q, p ≠ q → ⟪e p, e q⟫ = 0) → (∀ p, ⟪e p, e p⟫ ≤ 1) →
       ∑ p, ∑ r, B (e p) (e r) ^ 2 ≤ q) {k : ℕ} (x : Fin k → E) : ∃ u e : Fin k → E,
@@ -246,7 +246,7 @@ theorem decomp_of_frame_bound (_hq : 0 ≤ q)
 theorem decomp (h : HSq B q) (hq : 0 ≤ q) {k : ℕ} (x : Fin k → E) : ∃ u e : Fin k → E,
     (∀ i j, B (x i) (x j) = ∑ p, ⟪u p, x i⟫ * ⟪e p, x j⟫) ∧
       ∑ p, ‖u p‖ * ‖e p‖ ≤ √k * √q :=
-  decomp_of_frame_bound hq (fun _ _ h0 h1 => h.sum_sq_le hq h0 h1) x
+  decomp_of_frame_bound (fun _ _ h0 h1 => h.sum_sq_le hq h0 h1) x
 
 theorem of_orthogonal {Λ : Type*} [Fintype Λ] {F : Λ → Type*} [∀ a, NormedAddCommGroup (F a)]
     [∀ a, InnerProductSpace ℝ (F a)] (π : ∀ a, E →ₗ[ℝ] F a)

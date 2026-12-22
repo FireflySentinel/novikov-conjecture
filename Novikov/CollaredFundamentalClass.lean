@@ -10,6 +10,7 @@ namespace Novikov
 noncomputable section
 
 open _root_.CategoryTheory _root_.CategoryTheory.Limits _root_.Set
+open scoped _root_.Topology
 open OAI.Topology.SingularHomology OAI.AlgebraicGeometry.CycleClass.Geometric
 
 def absoluteChainsIso (X : TopCat.{0}) :
@@ -124,28 +125,69 @@ theorem orientedChainCoordinate_class (x : M) :
       (key (chartIso d (chartAt (Fin d → ℝ) x) x (mem_chart_source (Fin d → ℝ) x) d)
         (RealLocalHomology.Cycles.topIso d) (1 : ℤ))
 
+def CompatibleLocalClasses (o : ∀ x : M, Relative.Homology ℤ ({x}ᶜ : Set M) d) : Prop :=
+  ∀ x : M, ∃ V ∈ 𝓝 x, ∀ C ⊆ V, IsCompact C → ∃ b : Relative.Homology ℤ Cᶜ d, ∀ y (hy : y ∈ C),
+    (Relative.inducedMap ℤ Cᶜ ({y}ᶜ : Set M) (ContinuousMap.id M)
+      (fun z hz (h : z = y) => hz (by rw [h]; exact hy))).homologyMap d b = o y
+
+omit [T2Space M] [ChartedSpace (Fin d → ℝ) M] in
+theorem relativeEquivChains_toPoint (K : Set M) (x : M) (hx : x ∈ K)
+    (c : LocalHomology.Cycles.relativeSingularHomology (TopCat.of M) Kᶜ d) :
+    (Relative.inducedMap ℤ Kᶜ ({x}ᶜ : Set M) (ContinuousMap.id M)
+        (fun y hy (h : y = x) => hy (by rw [h]; exact hx))).homologyMap d
+          (relativeEquivChains (TopCat.of M) Kᶜ d c) =
+      relativeEquivChains (TopCat.of M) ({x}ᶜ : Set M) d
+        (LocalHomologyPresheaf.Cycles.localHomologyToPoint (TopCat.of M) K x hx d c) :=
+  (relativeEquivChains_natural (𝟙 (TopCat.of M)) _ d c).symm
+
+theorem existsUnique_chainClass_of_compatible
+    (o : ∀ x : M, Relative.Homology ℤ ({x}ᶜ : Set M) d) (ho : CompatibleLocalClasses d o)
+    (K : Set M) (hK : IsCompact K) :
+    ∃! b : Relative.Homology ℤ Kᶜ d, ∀ x (hx : x ∈ K),
+      (Relative.inducedMap ℤ Kᶜ ({x}ᶜ : Set M) (ContinuousMap.id M)
+        (fun y hy (h : y = x) => hy (by rw [h]; exact hx))).homologyMap d b = o x := by
+  have hμ : ∀ x : M, ∃ V ∈ 𝓝 x, ∀ C ⊆ V, IsCompact C →
+      ∃ a : HomologyWithSupports.Cycles.singularHomologyWithSupport (TopCat.of M) C d,
+        ∀ y (hy : y ∈ C),
+          LocalHomologyPresheaf.Cycles.localHomologyToPoint (TopCat.of M) C y hy d a =
+            (relativeEquivChains (TopCat.of M) ({y}ᶜ : Set M) d).symm (o y) := by
+    intro x
+    obtain ⟨V, hV, h⟩ := ho x
+    refine ⟨V, hV, fun C hCV hC => ?_⟩
+    obtain ⟨b, hb⟩ := h C hCV hC
+    refine ⟨(relativeEquivChains (TopCat.of M) Cᶜ d).symm b, fun y hy => ?_⟩
+    apply (relativeEquivChains (TopCat.of M) ({y}ᶜ : Set M) d).injective
+    rw [LinearEquiv.apply_symm_apply, ← hb y hy]
+    refine (relativeEquivChains_toPoint d C y hy _).symm.trans ?_
+    rw [LinearEquiv.apply_symm_apply]
+  obtain ⟨a, ha, huniq⟩ := existsUnique_fundamentalClass_of_compatible d
+    (fun x => (relativeEquivChains (TopCat.of M) ({x}ᶜ : Set M) d).symm (o x)) hμ K hK
+  refine ⟨relativeEquivChains (TopCat.of M) Kᶜ d a, fun x hx => ?_, fun b hb => ?_⟩
+  · rw [relativeEquivChains_toPoint d K x hx a, ha x hx, LinearEquiv.apply_symm_apply]
+  · obtain ⟨c, rfl⟩ := (relativeEquivChains (TopCat.of M) Kᶜ d).surjective b
+    refine congrArg _ (huniq c fun x hx => ?_)
+    apply (relativeEquivChains (TopCat.of M) ({x}ᶜ : Set M) d).injective
+    rw [LinearEquiv.apply_symm_apply, ← hb x hx]
+    exact (relativeEquivChains_toPoint d K x hx c).symm
+
+theorem compatibleLocalClasses_oriented (hpos : PositivelyOriented d M) :
+    CompatibleLocalClasses d (orientedChainClass d (M := M)) := by
+  intro x
+  obtain ⟨V, hV, hVc⟩ := (ChartedSpace.locallyCompactSpace (Fin d → ℝ) M).local_compact_nhds x
+    univ Filter.univ_mem
+  refine ⟨V, hV, fun C _ hC => ?_⟩
+  obtain ⟨a, ha, -⟩ := existsUnique_orientedFundamentalClass d (M := M) hpos C hC
+  refine ⟨relativeEquivChains (TopCat.of M) Cᶜ d a, fun y hy => ?_⟩
+  rw [relativeEquivChains_toPoint d C y hy a, ha y hy]
+  rfl
+
 theorem existsUnique_chainFundamentalClass (hpos : PositivelyOriented d M)
     (K : Set M) (hK : IsCompact K) :
     ∃! b : Relative.Homology ℤ Kᶜ d, ∀ x (hx : x ∈ K),
       (Relative.inducedMap ℤ Kᶜ ({x}ᶜ : Set M) (ContinuousMap.id M)
         (fun y hy (h : y = x) => hy (by rw [h]; exact hx))).homologyMap d b =
-        orientedChainClass d x := by
-  obtain ⟨a, ha, huniq⟩ := existsUnique_orientedFundamentalClass d (M := M) hpos K hK
-  have key (c : LocalHomology.Cycles.relativeSingularHomology (TopCat.of M) Kᶜ d)
-      (x : M) (hx : x ∈ K) :
-      (Relative.inducedMap ℤ Kᶜ ({x}ᶜ : Set M) (ContinuousMap.id M)
-          (fun y hy (h : y = x) => hy (by rw [h]; exact hx))).homologyMap d
-            (relativeEquivChains (TopCat.of M) Kᶜ d c) =
-        relativeEquivChains (TopCat.of M) ({x}ᶜ : Set M) d
-          (LocalHomologyPresheaf.Cycles.localHomologyToPoint (TopCat.of M) K x hx d c) :=
-    (relativeEquivChains_natural (𝟙 (TopCat.of M)) _ d c).symm
-  refine ⟨relativeEquivChains (TopCat.of M) Kᶜ d a, fun x hx => ?_, fun b hb => ?_⟩
-  · rw [key a x hx, ha x hx]
-    rfl
-  · obtain ⟨c, rfl⟩ := (relativeEquivChains (TopCat.of M) Kᶜ d).surjective b
-    refine congrArg _ (huniq c fun x hx => ?_)
-    apply (relativeEquivChains (TopCat.of M) ({x}ᶜ : Set M) d).injective
-    exact (key c x hx).symm.trans (hb x hx)
+        orientedChainClass d x :=
+  existsUnique_chainClass_of_compatible d _ (compatibleLocalClasses_oriented d hpos) K hK
 
 end Interior
 
@@ -233,14 +275,16 @@ theorem quasiIso_lowSet {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
 variable [T2Space W] [CompactSpace W]
 
 include K in
-theorem exists_collaredRelativeClass (hA : IsClosed A) (n : ℕ)
-    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (hpos : PositivelyOriented (n+1) (↥(Aᶜ))) :
+theorem exists_collaredRelativeClass_of_compatible (hA : IsClosed A) (n : ℕ)
+    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))]
+    (o : ∀ x : ↥(Aᶜ), Relative.Homology ℤ ({x}ᶜ : Set (↥(Aᶜ))) (n+1))
+    (ho : CompatibleLocalClasses (n+1) o) :
     ∃ β : Relative.Homology ℤ A (n+1), ∀ (x : W) (hx : x ∉ A),
       (Relative.inducedMap ℤ A ({x}ᶜ : Set W) (ContinuousMap.id W)
           (fun y hy (h : y = x) => hx (by rw [← h]; exact hy))).homologyMap (n+1) β =
         (Relative.inducedMap ℤ ({⟨x, hx⟩}ᶜ : Set (↥(Aᶜ))) ({x}ᶜ : Set W) (Chains.inclusion Aᶜ)
           (fun _ hy h => hy (Subtype.ext (Set.mem_singleton_iff.mp h)))).homologyMap (n+1)
-            (orientedChainClass (n+1) (⟨x, hx⟩ : ↥(Aᶜ))) := by
+            (o ⟨x, hx⟩) := by
   let f : C(↥(Aᶜ), W) := Chains.inclusion Aᶜ
   let L (ε : ℝ) : Set (↥(Aᶜ)) := f ⁻¹' K.lowSet ε
   have hcompact (ε : ℝ) (hε : 0 < ε) : IsCompact (L ε)ᶜ := by
@@ -258,28 +302,28 @@ theorem exists_collaredRelativeClass (hA : IsClosed A) (n : ℕ)
       ∀ x (hx : x ∉ L ε),
         (Relative.inducedMap ℤ (L ε) ({x}ᶜ : Set (↥(Aᶜ))) (ContinuousMap.id _)
           (fun y hy (h : y = x) => hx (by rw [← h]; exact hy))).homologyMap (n+1) b =
-            orientedChainClass (n+1) x := by
+            o x := by
     obtain ⟨V, hV⟩ : ∃ V : Set (↥(Aᶜ)), L ε = Vᶜ := ⟨(L ε)ᶜ, (compl_compl _).symm⟩
     have hVc : IsCompact V := by
       have h := hcompact ε hε
       rwa [hV, compl_compl] at h
-    obtain ⟨b, hb, -⟩ := existsUnique_chainFundamentalClass (n+1) hpos V hVc
+    obtain ⟨b, hb, -⟩ := existsUnique_chainClass_of_compatible (n+1) o ho V hVc
     rw [hV]
     exact ⟨b, fun x hx => hb x (not_not.mp hx)⟩
   have huniq (ε : ℝ) (hε : 0 < ε) (b b' : Relative.Homology ℤ (L ε) (n+1))
       (hb : ∀ x (hx : x ∉ L ε),
         (Relative.inducedMap ℤ (L ε) ({x}ᶜ : Set (↥(Aᶜ))) (ContinuousMap.id _)
           (fun y hy (h : y = x) => hx (by rw [← h]; exact hy))).homologyMap (n+1) b =
-            orientedChainClass (n+1) x)
+            o x)
       (hb' : ∀ x (hx : x ∉ L ε),
         (Relative.inducedMap ℤ (L ε) ({x}ᶜ : Set (↥(Aᶜ))) (ContinuousMap.id _)
           (fun y hy (h : y = x) => hx (by rw [← h]; exact hy))).homologyMap (n+1) b' =
-            orientedChainClass (n+1) x) : b = b' := by
+            o x) : b = b' := by
     obtain ⟨V, hV⟩ : ∃ V : Set (↥(Aᶜ)), L ε = Vᶜ := ⟨(L ε)ᶜ, (compl_compl _).symm⟩
     have hVc : IsCompact V := by
       have h := hcompact ε hε
       rwa [hV, compl_compl] at h
-    have h := existsUnique_chainFundamentalClass (n+1) hpos V hVc
+    have h := existsUnique_chainClass_of_compatible (n+1) o ho V hVc
     revert b b'
     rw [hV]
     intro b b' hb hb'
@@ -357,16 +401,30 @@ theorem exists_collaredRelativeClass (hA : IsClosed A) (n : ℕ)
       (show MapsTo f ({(⟨x, hx⟩ : ↥(Aᶜ))}ᶜ) ({x}ᶜ : Set W) from
         fun _ hy h => hy (Subtype.ext (Set.mem_singleton_iff.mp h))) (n+1) _).symm
 
-def interiorClass (n : ℕ) [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (x : W) (hx : x ∉ A) :
+include K in
+theorem exists_collaredRelativeClass (hA : IsClosed A) (n : ℕ)
+    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (hpos : PositivelyOriented (n+1) (↥(Aᶜ))) :
+    ∃ β : Relative.Homology ℤ A (n+1), ∀ (x : W) (hx : x ∉ A),
+      (Relative.inducedMap ℤ A ({x}ᶜ : Set W) (ContinuousMap.id W)
+          (fun y hy (h : y = x) => hx (by rw [← h]; exact hy))).homologyMap (n+1) β =
+        (Relative.inducedMap ℤ ({⟨x, hx⟩}ᶜ : Set (↥(Aᶜ))) ({x}ᶜ : Set W) (Chains.inclusion Aᶜ)
+          (fun _ hy h => hy (Subtype.ext (Set.mem_singleton_iff.mp h)))).homologyMap (n+1)
+            (orientedChainClass (n+1) (⟨x, hx⟩ : ↥(Aᶜ))) :=
+  K.exists_collaredRelativeClass_of_compatible hA n _ (compatibleLocalClasses_oriented (n+1) hpos)
+
+def pushedClass (n : ℕ) (x : W) (hx : x ∉ A)
+    (b : Relative.Homology ℤ ({(⟨x, hx⟩ : ↥(Aᶜ))}ᶜ : Set (↥(Aᶜ))) (n+1)) :
     Relative.Homology ℤ ({x}ᶜ : Set W) (n+1) :=
   (Relative.inducedMap ℤ ({(⟨x, hx⟩ : ↥(Aᶜ))}ᶜ : Set (↥(Aᶜ))) ({x}ᶜ : Set W)
-    (Chains.inclusion Aᶜ) (fun _ hy h => hy (Subtype.ext (Set.mem_singleton_iff.mp h)))).homologyMap (n+1)
-      (orientedChainClass (n+1) (⟨x, hx⟩ : ↥(Aᶜ)))
+    (Chains.inclusion Aᶜ) (fun _ hy h => hy (Subtype.ext (Set.mem_singleton_iff.mp h)))).homologyMap
+      (n+1) b
 
 omit [CompactSpace W] in
-theorem interiorClass_generator (hA : IsClosed A) (n : ℕ)
-    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (x : W) (hx : x ∉ A) :
-    ∃ e : Relative.Homology ℤ ({x}ᶜ : Set W) (n+1) ≃ₗ[ℤ] ℤ, e (interiorClass n x hx) = 1 := by
+theorem pushedClass_generator (hA : IsClosed A) (n : ℕ) (x : W) (hx : x ∉ A)
+    (b : Relative.Homology ℤ ({(⟨x, hx⟩ : ↥(Aᶜ))}ᶜ : Set (↥(Aᶜ))) (n+1))
+    (hb : ∃ e : Relative.Homology ℤ ({(⟨x, hx⟩ : ↥(Aᶜ))}ᶜ : Set (↥(Aᶜ))) (n+1) ≃ₗ[ℤ] ℤ,
+      e b = 1) :
+    ∃ e : Relative.Homology ℤ ({x}ᶜ : Set W) (n+1) ≃ₗ[ℤ] ℤ, e (pushedClass n x hx b) = 1 := by
   let x' : ↥(Aᶜ) := ⟨x, hx⟩
   have hmaps : MapsTo (Chains.inclusion Aᶜ) ({x'}ᶜ : Set (↥(Aᶜ))) ({x}ᶜ : Set W) :=
     fun _ hy h => hy (Subtype.ext (Set.mem_singleton_iff.mp h))
@@ -382,19 +440,37 @@ theorem interiorClass_generator (hA : IsClosed A) (n : ℕ)
   let σ := (Relative.inducedMap ℤ ({x'}ᶜ : Set (↥(Aᶜ))) ({x}ᶜ : Set W) (Chains.inclusion Aᶜ)
     hmaps).homologyEquiv (relativeExcision_of_preimage _ hpre _ isOpen_compl_singleton
       hA.isOpen_compl.isOpenEmbedding_subtypeVal hcov) (n+1)
-  refine ⟨σ.symm.trans (orientedChainCoordinate (n+1) x'), ?_⟩
-  change orientedChainCoordinate (n+1) x' (σ.symm (σ (orientedChainClass (n+1) x'))) = 1
+  obtain ⟨e, he⟩ := hb
+  refine ⟨σ.symm.trans e, ?_⟩
+  change e (σ.symm (σ b)) = 1
   rw [σ.symm_apply_apply]
-  exact orientedChainCoordinate_class (n+1) x'
+  exact he
+
+def interiorClass (n : ℕ) [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (x : W) (hx : x ∉ A) :
+    Relative.Homology ℤ ({x}ᶜ : Set W) (n+1) :=
+  (Relative.inducedMap ℤ ({(⟨x, hx⟩ : ↥(Aᶜ))}ᶜ : Set (↥(Aᶜ))) ({x}ᶜ : Set W)
+    (Chains.inclusion Aᶜ) (fun _ hy h => hy (Subtype.ext (Set.mem_singleton_iff.mp h)))).homologyMap (n+1)
+      (orientedChainClass (n+1) (⟨x, hx⟩ : ↥(Aᶜ)))
+
+omit [CompactSpace W] in
+theorem interiorClass_generator (hA : IsClosed A) (n : ℕ)
+    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (x : W) (hx : x ∉ A) :
+    ∃ e : Relative.Homology ℤ ({x}ᶜ : Set W) (n+1) ≃ₗ[ℤ] ℤ, e (interiorClass n x hx) = 1 :=
+  pushedClass_generator hA n x hx _
+    ⟨orientedChainCoordinate (n+1) (⟨x, hx⟩ : ↥(Aᶜ)), orientedChainCoordinate_class (n+1) _⟩
 
 include K in
-theorem exists_collaredFundamentalCycle (hA : IsClosed A) (n : ℕ)
-    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (hpos : PositivelyOriented (n+1) (↥(Aᶜ))) :
+theorem exists_collaredFundamentalCycle_of_compatible (hA : IsClosed A) (n : ℕ)
+    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))]
+    (o : ∀ x : ↥(Aᶜ), Relative.Homology ℤ ({x}ᶜ : Set (↥(Aᶜ))) (n+1))
+    (ho : CompatibleLocalClasses (n+1) o)
+    (hgen : ∀ x : ↥(Aᶜ), ∃ e : Relative.Homology ℤ ({x}ᶜ : Set (↥(Aᶜ))) (n+1) ≃ₗ[ℤ] ℤ,
+      e (o x) = 1) :
     ∃ D : CollaredFundamentalCycle (W:=W) (A:=A) n, ∀ (x : W) (hx : x ∉ A),
       integralRelativeChainClass D.chain ({x}ᶜ : Set W)
         (integralRelativeChainClass_cycle D.chain D.edge D.edge_eq x hx) =
-          interiorClass n x hx := by
-  obtain ⟨β, hβ⟩ := K.exists_collaredRelativeClass hA n hpos
+          pushedClass n x hx (o ⟨x, hx⟩) := by
+  obtain ⟨β, hβ⟩ := K.exists_collaredRelativeClass_of_compatible hA n o ho
   obtain ⟨q, hq, hqβ⟩ := (Relative.complex ℤ A).exists_representative (n+1) β
   obtain ⟨c, hc⟩ := (Chains.supportedComplex ℤ A).shortExact.surjective (n+1) q
   have hcyc : Chains.boundary ℤ n c ∈ Chains.supportedIn ℤ A n := by
@@ -408,7 +484,7 @@ theorem exists_collaredFundamentalCycle (hA : IsClosed A) (n : ℕ)
   obtain ⟨z, -, hz⟩ := hcyc
   have hclass : ∀ (x : W) (hx : x ∉ A),
       integralRelativeChainClass c ({x}ᶜ : Set W)
-        (integralRelativeChainClass_cycle c z hz.symm x hx) = interiorClass n x hx := by
+        (integralRelativeChainClass_cycle c z hz.symm x hx) = pushedClass n x hx (o ⟨x, hx⟩) := by
     intro x hx
     refine Eq.trans ?_ (hβ x hx)
     rw [← hqβ, ChainMap.homologyMap_cycleClass]
@@ -420,8 +496,19 @@ theorem exists_collaredFundamentalCycle (hA : IsClosed A) (n : ℕ)
       (Chains.push ℤ (ContinuousMap.id W) (n+1) c)
     exact congrArg _ (push_id ℤ (n+1) c).symm
   refine ⟨⟨hA, c, z, hz.symm, fun x hx => ?_⟩, hclass⟩
-  obtain ⟨e, he⟩ := interiorClass_generator hA n x hx
+  obtain ⟨e, he⟩ := pushedClass_generator hA n x hx _ (hgen _)
   exact ⟨e, (congrArg e (hclass x hx)).trans he⟩
+
+include K in
+theorem exists_collaredFundamentalCycle (hA : IsClosed A) (n : ℕ)
+    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (hpos : PositivelyOriented (n+1) (↥(Aᶜ))) :
+    ∃ D : CollaredFundamentalCycle (W:=W) (A:=A) n, ∀ (x : W) (hx : x ∉ A),
+      integralRelativeChainClass D.chain ({x}ᶜ : Set W)
+        (integralRelativeChainClass_cycle D.chain D.edge D.edge_eq x hx) =
+          interiorClass n x hx :=
+  K.exists_collaredFundamentalCycle_of_compatible hA n _
+    (compatibleLocalClasses_oriented (n+1) hpos)
+    (fun x => ⟨orientedChainCoordinate (n+1) x, orientedChainCoordinate_class (n+1) x⟩)
 
 end ManifoldCollar
 

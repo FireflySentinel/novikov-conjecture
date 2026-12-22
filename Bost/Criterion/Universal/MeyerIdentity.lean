@@ -63,6 +63,7 @@ theorem selfCycle_added_corner : (s).cornerData.corner=Matrix2.corner X 1 :=
   EquivHom.ext fun _ => rfl
 
 include hH in
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] in
 theorem cycleValue_identity :
     cycleValue hM hE (d) (addEvenStandard_SA _ (selfCycle_SA X)) (s)=𝟙 (F.obj X) := by
   have h := cycleValue_compact hH hM hE (d) (addEvenStandard_SA _ (selfCycle_SA X)) (s)

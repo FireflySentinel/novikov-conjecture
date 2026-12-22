@@ -53,10 +53,10 @@ theorem sphereTower_uniform_norm_error
     let M := argumentBound L C (qn vn)
     let M' := argumentBound L C Vn
     have hL : 1 ≤ L := one_le_pow₀ (by norm_num)
-    have hVn : 0 ≤ Vn := normGrowth_nonneg hC hV n
-    have hEn : 0 ≤ En := mul_nonneg (errorMultiplier_nonneg hC hV n) hE
+    have hVn : 0 ≤ Vn := normGrowth_nonneg (C := C) hV n
+    have hEn : 0 ≤ En := mul_nonneg (errorMultiplier_nonneg (C := C) (V := V) n) hE
     have ⟨hvn,hen⟩ : qn vn ≤ Vn ∧ qn (vn*vn-vn) ≤ En := ih (by omega) xn
-    have hM : M ≤ M' := argumentBound_mono (by linarith) hC (apply_nonneg qn _) hvn
+    have hM : M ≤ M' := argumentBound_mono (by linarith) hC hvn
     have hM0 : 0 ≤ M := argumentBound_nonneg (by linarith) hC (apply_nonneg qn _)
     have hqnReal := copySeminorm_smul_le q hreal n
     have hqnComplex := copySeminorm_smul_le q hcomplex n
@@ -94,7 +94,7 @@ theorem sphereTower_uniform_norm_error
         change qn' (Matrix.comp _ _ _ _ _ (Column.third _) * Matrix.comp _ _ _ _ _ (Column.third _) -
           Matrix.comp _ _ _ _ _ (Column.third _)) ≤ _
         rw [hIdem,sub_self,map_zero]
-        exact mul_nonneg (errorMultiplier_nonneg hC hV _) hE
+        exact mul_nonneg (errorMultiplier_nonneg (C := C) (V := V) _) hE
     | coe p =>
       let D := cutoffChi zn 0 (delta m) 0 p.2
       let H := cutoffEta zn 0 (delta m) 0 p.2
@@ -118,14 +118,14 @@ theorem sphereTower_uniform_norm_error
       constructor
       · change qn' (Matrix.comp _ _ _ _ _ F) ≤ _
         rw [copySeminorm_comp]
-        exact hF.trans (stepBound_mono (by linarith) hM0 hM)
+        exact hF.trans (stepBound_mono hM0 hM)
       · let f := Matrix.compRingEquiv (Fin 3) (IndexCopies ι n) B
         change qn' (f F*f F-f F) ≤ _
         rw [← map_mul,← map_sub]
         change qn' (Matrix.comp _ _ _ _ _ (F*F-F)) ≤ _
         rw [copySeminorm_comp]
         have hfact := stepErrorFactor_mono (by linarith : 0 ≤ L) hM0 hM
-        have hfact0 := stepErrorFactor_nonneg (by linarith : 0 ≤ L) hM0
+        have hfact0 := stepErrorFactor_nonneg (M := M) (by linarith : 0 ≤ L)
         refine hFerror.trans ((mul_le_mul hfact hen (apply_nonneg qn _) (hfact0.trans hfact)).trans_eq ?_)
         change stepErrorFactor L M' * En = (stepErrorFactor L M' * errorMultiplier C V n) * E
         unfold En

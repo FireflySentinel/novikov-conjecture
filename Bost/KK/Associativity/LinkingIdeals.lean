@@ -67,6 +67,7 @@ local notation "DC" => HilbertModule.adjointable (MC)
 local notation "J" => HilbertModule.compactClosedStarIdeal (MC)
 local notation "q" => realCalkinHom I.E
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem X_normalizer (hc : IsSA c) :
     (q) I.X ∈ I.K₁.normalizer ∧ (q) I.X ∈ I.K₀.normalizer := by
   have h₁ (x : v.E.hilbert.V) : (q) I.X*(q) (I.T₁ x) ∈ I.K₁.submodule := by
@@ -86,6 +87,7 @@ theorem X_normalizer (hc : IsSA c) :
     rw [hs.star_eq]
     exact h₀ x
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem Y_normalizer (hv : IsSA v) (hd : IsSA d) :
     (q) I.Y ∈ I.K₁.normalizer ∧ (q) I.Y ∈ I.K₀.normalizer := by
   have h₁ (x : v.E.hilbert.V) : (q) I.Y*(q) (I.T₁ x) ∈ I.K₁.submodule := by
@@ -108,6 +110,7 @@ theorem Y_normalizer (hv : IsSA v) (hd : IsSA d) :
     rw [hs.star_eq]
     exact h₀ x
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem Z_normalizer (hf : IsSA f) (hw : IsSA w) (hb : IsSA b) :
     (q) I.Z ∈ I.K₁.normalizer ∧ (q) I.Z ∈ I.K₀.normalizer := by
   have h₁ (x : v.E.hilbert.V) : (q) I.Z*(q) (I.T₁ x) ∈ I.K₁.submodule := by
@@ -127,6 +130,7 @@ theorem Z_normalizer (hf : IsSA f) (hw : IsSA w) (hb : IsSA b) :
     rw [hs.star_eq]
     exact h₀ x
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem π_normalizer (a : A) : (q) (I.π a) ∈ I.K₁.normalizer ∧ (q) (I.π a) ∈ I.K₀.normalizer := by
   have h₁ (a : A) (x : v.E.hilbert.V) : (q) (I.π a)*(q) (I.T₁ x) ∈ I.K₁.submodule := by
     rw [← realCalkinHom_mul I.E,I.π_T₁]
@@ -144,6 +148,7 @@ theorem π_normalizer (a : A) : (q) (I.π a) ∈ I.K₁.normalizer ∧ (q) (I.π
     rw [← realCalkinHom_star I.E,I.π_star]
     exact h₀ (star a) x
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem Γ_normalizer : (q) I.Γ ∈ I.K₁.normalizer ∧ (q) I.Γ ∈ I.K₀.normalizer := by
   have h₁ (x : v.E.hilbert.V) : (q) I.Γ*(q) (I.T₁ x) ∈ I.K₁.submodule := by
     rw [← realCalkinHom_mul I.E,I.Γ_T₁,realCalkinHom_mul I.E]
@@ -162,6 +167,7 @@ theorem Γ_normalizer : (q) I.Γ ∈ I.K₁.normalizer ∧ (q) I.Γ ∈ I.K₀.n
     rw [hs.star_eq]
     exact h₀ x
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem e₀_normalizer : (q) I.e₀ ∈ I.K₁.normalizer ∧ (q) I.e₀ ∈ I.K₀.normalizer := by
   have h₁ (x : v.E.hilbert.V) : (q) I.e₀*(q) (I.T₁ x) ∈ I.K₁.submodule := by
     rw [← realCalkinHom_mul I.E,I.e₀_T₁]
@@ -180,6 +186,7 @@ theorem e₀_normalizer : (q) I.e₀ ∈ I.K₁.normalizer ∧ (q) I.e₀ ∈ I.
     rw [hs.star_eq]
     exact h₀ x
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem T₀_square_normalizer (x : c.E.hilbert.V) :
     (q) (I.T₀ x*star (I.T₀ x)) ∈ I.K₁.normalizer := by
   have h₁ (y : v.E.hilbert.V) : (q) (I.T₀ x*star (I.T₀ x))*(q) (I.T₁ y) ∈ I.K₁.submodule := by
@@ -198,6 +205,7 @@ omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountable
     [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [Fact (IsCStar 𝕜 B)]
     [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous]
     [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
+omit [CStarRing A] [StarModule 𝕜 A] in
 theorem T₁_neg (x : v.E.hilbert.V) : I.T₁ (-x)=-I.T₁ x := by
   apply Subtype.ext
   ext z
@@ -208,6 +216,7 @@ theorem T₁_neg (x : v.E.hilbert.V) : I.T₁ (-x)=-I.T₁ x := by
     · change 0=-(0:(N).V); simp
   · change 0=-(0:(P).V); simp
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [Fact (IsCStar 𝕜 B)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] [CStarRing A] [StarModule 𝕜 A] in
 theorem anti_annihilates_T₁ (x : v.E.hilbert.V) :
     ((q) I.Y*(q) I.Z+(q) I.Z*(q) I.Y)*(q) (I.T₁ x)=0 := by
   let t (x : v.E.hilbert.V) := (q) (I.T₁ x)
@@ -233,6 +242,7 @@ omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountable
     [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [Fact (IsCStar 𝕜 C)]
     [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous]
     [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
+omit [CStarRing A] [StarModule 𝕜 A] in
 theorem T₀_anti_right (x : c.E.hilbert.V) :
     I.T₀ x*(I.Y*I.Z+I.Z*I.Y)= I.T₀ x*I.W := by
   apply Subtype.ext
@@ -245,6 +255,7 @@ theorem T₀_anti_right (x : c.E.hilbert.V) :
     · rfl
   · rfl
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem anti_intertwining_defect (hf : IsSA f) (hw : IsSA w) (hb : IsSA b) (x : c.E.hilbert.V) :
     ((q) I.Y*(q) I.Z+(q) I.Z*(q) I.Y)*(q) (I.T₀ x)-(q) (I.T₀ x)*(q) I.W ∈ I.K₁.submodule := by
   let y := c.grading.val x

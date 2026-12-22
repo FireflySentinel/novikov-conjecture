@@ -97,6 +97,7 @@ variable {𝕜 : Type} [RCLike 𝕜] {G B : Type*} [Group G] [TopologicalSpace G
   (hP : ∀ g, E.translate g P = P)
 
 include hP in
+omit [TopologicalSpace G] in
 theorem fixed_commutes (g : G) (x : E.hilbert.V) : P.val (E.act g x) = E.act g (P.val x) := by
   have h := congrArg (fun (T : E.hilbert.adjointable) => T.val (E.act g x)) (hP g)
   change E.act g (P.val (E.act g⁻¹ (E.act g x))) = P.val (E.act g x) at h

@@ -39,7 +39,7 @@ theorem integral_estimate {x : G → V} {y : G → W} (hx : Integrable x μ) (hy
       Integrable (haarWeightedBilinear μ L F.eval x y) μ ∧
       (∫ h, ‖haarWeightedBilinear μ L F.eval x y h‖ ∂μ) ≤
         F.bound * ((∫ g, ‖x g‖ ∂μ) * (∫ k, ‖y k‖ ∂μ)) :=
-  haarWeightedBilinear_integrable_bound μ L F.eval F.continuous_eval F.bound_nonneg F.norm_action_le hx hy
+  haarWeightedBilinear_integrable_bound μ L F.eval F.continuous_eval F.norm_action_le hx hy
 
 def onL1 (x : Lp V 1 μ) (y : Lp W 1 μ) : Lp Z 1 μ :=
   (memLp_one_iff_integrable.mpr (F.integral_estimate μ L (L1.integrable_coeFn x) (L1.integrable_coeFn y)).2.1).toLp

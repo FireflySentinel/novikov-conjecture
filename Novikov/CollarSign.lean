@@ -972,160 +972,164 @@ theorem relativeEquivChains_chartLocalClass {M : Type} [TopologicalSpace M] [T1S
   refine (relativeEquivChains_eq_local _ _ _ _).trans ?_
   exact (RealLocalHomology.Cycles.localEquivRelative (TopCat.of (Fin d → ℝ)) 0 d).apply_symm_apply _
 
+theorem exists_nhds_pointClass_eq_zero_iff {M : Type} [TopologicalSpace M] [T2Space M] (n : ℕ)
+    [ChartedSpace (Fin n → ℝ) M] (u : Chains ℤ M n)
+    (hu : u ∈ (singularComplex ℤ M).cycles n) (x0 : M) :
+    ∃ N ∈ 𝓝 x0, ∀ y ∈ N, (pointClass n u hu y = 0 ↔ pointClass n u hu x0 = 0) := by
+  let c := chartAt (Fin n → ℝ) x0
+  have h0 : c x0 ∈ c.target := c.map_source (mem_chart_source _ x0)
+  obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.mp c.open_target _ h0
+  let b := OpenPartialHomeomorph.univBall (c x0) ρ
+  have hb (v : Fin n → ℝ) : b v ∈ c.target := by
+    apply hball
+    rw [← OpenPartialHomeomorph.univBall_target (c x0) hρ]
+    exact b.map_source (by rw [OpenPartialHomeomorph.univBall_source]; exact mem_univ _)
+  have hbe : Topology.IsOpenEmbedding b :=
+    b.isOpenEmbedding (OpenPartialHomeomorph.univBall_source _ _)
+  have hge : Topology.IsOpenEmbedding (c.symm ∘ b) := by
+    have h1 : Topology.IsOpenEmbedding (fun v => (⟨b v, hb v⟩ : c.target)) := by
+      refine (c.open_target.isOpenEmbedding_subtypeVal.of_comp_iff _).mp ?_
+      exact hbe
+    have h2 : Topology.IsOpenEmbedding (fun w : c.target => c.symm w) :=
+      c.symm.isOpenEmbedding_restrict
+    exact h2.comp h1
+  let g : C(Fin n → ℝ, M) := ⟨c.symm ∘ b, hge.continuous⟩
+  have hg : Topology.IsOpenEmbedding g := hge
+  have hg0 : g 0 = x0 := by
+    change c.symm (b 0) = x0
+    rw [OpenPartialHomeomorph.univBall_apply_zero]
+    exact c.left_inv (mem_chart_source _ x0)
+  let B : Set (Fin n → ℝ) := Metric.closedBall 0 1
+  have hgB : IsClosed (g '' B) := ((isCompact_closedBall _ _).image g.continuous).isClosed
+  have hBm : MapsTo g Bᶜ (g '' B)ᶜ := fun v hv ⟨w, hw, hwv⟩ => hv (hg.injective hwv ▸ hw)
+  have hpre : Bᶜ = g ⁻¹' (g '' B)ᶜ := by rw [preimage_compl, hg.injective.preimage_image]
+  have hcov : range g ∪ (g '' B)ᶜ = univ := by
+    refine eq_univ_of_forall fun y => ?_
+    by_cases hy : y ∈ g '' B
+    · exact Or.inl (image_subset_range _ _ hy)
+    · exact Or.inr hy
+  have hex := relativeExcision_of_preimage g hpre hBm hgB.isOpen_compl hg hcov
+  obtain ⟨β, hβ⟩ := (hex n).2
+    ((Chains.supportedComplex ℤ ((g '' B)ᶜ : Set M)).projection.homologyMap n
+      ((singularComplex ℤ M).cycleClass u hu))
+  have hres (v : Fin n → ℝ) (hv : v ∈ B) :
+      pointClass n u hu (g v) = 0 ↔
+        (Relative.inducedMap ℤ Bᶜ ({0}ᶜ : Set (Fin n → ℝ))
+          ⟨fun w => w - 0, continuous_id.sub continuous_const⟩
+          (fun w hw e => hw (by
+            rw [show w = 0 from sub_eq_zero.mp e]
+            exact Metric.mem_closedBall_self zero_le_one))).homologyMap n β = 0 := by
+    have hBv : Bᶜ ⊆ ({v}ᶜ : Set (Fin n → ℝ)) := fun w hw e => hw (by
+      rw [show w = v from e]
+      exact hv)
+    have hsub : MapsTo (ContinuousMap.id (Fin n → ℝ)) Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) :=
+      fun w hw => hBv hw
+    have hgv : MapsTo g ({v}ᶜ : Set (Fin n → ℝ)) ({g v}ᶜ : Set M) := mapsTo_compl_point g hg.injective v
+    have hMv : MapsTo (ContinuousMap.id M) (g '' B)ᶜ ({g v}ᶜ : Set M) :=
+      fun y hy (e : y = g v) => hy ⟨v, hv, e.symm⟩
+    have e1 : pointClass n u hu (g v) =
+        (Relative.inducedMap ℤ (g '' B)ᶜ ({g v}ᶜ : Set M) (ContinuousMap.id M) hMv).homologyMap n
+          ((Chains.supportedComplex ℤ ((g '' B)ᶜ : Set M)).projection.homologyMap n
+            ((singularComplex ℤ M).cycleClass u hu)) := by
+      unfold pointClass
+      erw [ChainMap.homologyMap_cycleClass, ChainMap.homologyMap_cycleClass]
+      refine congrArg ((Relative.complex ℤ ({g v}ᶜ : Set M)).quotientMap n) (Subtype.ext ?_)
+      change (Chains.supportedComplex ℤ ({g v}ᶜ : Set M)).projection.f n u =
+        (Chains.supportedComplex ℤ ({g v}ᶜ : Set M)).projection.f n
+          (Chains.push ℤ (ContinuousMap.id M) n u)
+      rw [push_id]
+    have e2 : pointClass n u hu (g v) =
+        (Relative.inducedMap ℤ ({v}ᶜ : Set (Fin n → ℝ)) ({g v}ᶜ : Set M) g hgv).homologyMap n
+          ((Relative.inducedMap ℤ Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) (ContinuousMap.id _)
+            hsub).homologyMap n β) := by
+      rw [e1, ← hβ]
+      rw [relativeInducedMap_comp, relativeInducedMap_comp]
+      rfl
+    have hinj : Function.Injective
+        ((Relative.inducedMap ℤ ({v}ᶜ : Set (Fin n → ℝ)) ({g v}ᶜ : Set M) g hgv).homologyMap n) := by
+      have hpv : ({v}ᶜ : Set (Fin n → ℝ)) = g ⁻¹' ({g v}ᶜ : Set M) := by
+        ext w
+        exact ⟨fun hw => hgv hw, fun hw e => hw (congrArg g e)⟩
+      have hcv : range g ∪ ({g v}ᶜ : Set M) = univ := by
+        refine eq_univ_of_forall fun y => ?_
+        by_cases hy : y = g v
+        · exact Or.inl ⟨v, hy.symm⟩
+        · exact Or.inr hy
+      exact (relativeExcision_of_preimage g hpv hgv isOpen_compl_singleton hg hcv n).1
+    let τ : C(Fin n → ℝ, Fin n → ℝ) := ⟨fun w => w + v, continuous_id.add continuous_const⟩
+    have hτ : MapsTo τ ({0}ᶜ : Set (Fin n → ℝ)) ({v}ᶜ : Set (Fin n → ℝ)) :=
+      fun w hw e => hw (show w = 0 from add_right_cancel (b := v)
+        ((show w + v = v from e).trans (zero_add v).symm))
+    let ρ : C(Fin n → ℝ, Fin n → ℝ) := ⟨fun w => w - v, continuous_id.sub continuous_const⟩
+    have hρ : MapsTo ρ ({v}ᶜ : Set (Fin n → ℝ)) ({0}ᶜ : Set (Fin n → ℝ)) :=
+      fun w hw e => hw (show w = v from sub_eq_zero.mp e)
+    have hBρ : MapsTo ρ Bᶜ ({0}ᶜ : Set (Fin n → ℝ)) := fun w hw => hρ (hBv hw)
+    have hfac (γ : Relative.Homology ℤ Bᶜ n) :
+        (Relative.inducedMap ℤ Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) (ContinuousMap.id _)
+          hsub).homologyMap n γ =
+        (Relative.inducedMap ℤ ({0}ᶜ : Set (Fin n → ℝ)) ({v}ᶜ : Set (Fin n → ℝ)) τ
+          hτ).homologyMap n
+            ((Relative.inducedMap ℤ Bᶜ ({0}ᶜ : Set (Fin n → ℝ)) ρ hBρ).homologyMap n γ) := by
+      have aux (q : C(Fin n → ℝ, Fin n → ℝ)) (hq : MapsTo q Bᶜ ({v}ᶜ : Set (Fin n → ℝ)))
+          (e : q = ContinuousMap.id _) :
+          (Relative.inducedMap ℤ Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) (ContinuousMap.id _)
+            hsub).homologyMap n γ =
+            (Relative.inducedMap ℤ Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) q hq).homologyMap n γ := by
+        subst e
+        rfl
+      rw [relativeInducedMap_comp]
+      exact aux _ _ (ContinuousMap.ext fun w => sub_add_cancel w v)
+    have hτi : Function.Injective
+        ((Relative.inducedMap ℤ ({0}ᶜ : Set (Fin n → ℝ)) ({v}ᶜ : Set (Fin n → ℝ)) τ
+          hτ).homologyMap n) := by
+      have hpτ : ({0}ᶜ : Set (Fin n → ℝ)) = τ ⁻¹' ({v}ᶜ : Set (Fin n → ℝ)) := by
+        ext w
+        exact ⟨fun hw => hτ hw, fun hw e => hw (show w + v = v by
+          rw [show w = 0 from e, zero_add])⟩
+      have hτe : Topology.IsOpenEmbedding τ := (Homeomorph.addRight v).isOpenEmbedding
+      have hcτ : range τ ∪ ({v}ᶜ : Set (Fin n → ℝ)) = univ := by
+        refine eq_univ_of_forall fun y => Or.inl ⟨y - v, ?_⟩
+        exact sub_add_cancel y v
+      exact (relativeExcision_of_preimage τ hpτ hτ isOpen_compl_singleton hτe hcτ n).1
+    have hhom : (Relative.inducedMap ℤ Bᶜ ({0}ᶜ : Set (Fin n → ℝ)) ρ hBρ).homologyMap n β =
+        (Relative.inducedMap ℤ Bᶜ ({0}ᶜ : Set (Fin n → ℝ))
+          ⟨fun w => w - 0, continuous_id.sub continuous_const⟩
+          (fun w hw e => hw (by
+            rw [show w = 0 from sub_eq_zero.mp e]
+            exact Metric.mem_closedBall_self zero_le_one))).homologyMap n β := by
+      refine relative_homologyMap_eq_of_homotopy
+        { toFun := fun q => q.2 - (1 - (q.1 : ℝ)) • v
+          continuous_toFun := continuous_snd.sub ((continuous_const.sub
+            (continuous_subtype_val.comp continuous_fst)).smul continuous_const)
+          map_zero_left := fun w => by
+            change w - (1 - 0 : ℝ) • v = w - v
+            rw [sub_zero, one_smul]
+          map_one_left := fun w => by
+            change w - (1 - 1 : ℝ) • v = w - 0
+            rw [sub_self, zero_smul] } Bᶜ ({0}ᶜ : Set (Fin n → ℝ)) _ _ (fun t w hw e => hw ?_) n β
+      have e' : w = (1 - (t : ℝ)) • v := sub_eq_zero.mp e
+      rw [e']
+      refine mem_closedBall_zero_iff.mpr ?_
+      have ht : 0 ≤ 1 - (t : ℝ) := by linarith [t.2.2]
+      have hv1 : ‖v‖ ≤ 1 := mem_closedBall_zero_iff.mp hv
+      rw [norm_smul, Real.norm_of_nonneg ht]
+      exact (mul_le_mul (show 1 - (t : ℝ) ≤ 1 by linarith [t.2.1]) hv1 (norm_nonneg _)
+        zero_le_one).trans_eq (one_mul 1)
+    rw [e2, map_eq_zero_iff _ hinj, hfac, map_eq_zero_iff _ hτi, hhom]
+  refine ⟨g '' Metric.ball 0 1, ?_, ?_⟩
+  · rw [← hg0]
+    exact hg.isOpenMap.image_mem_nhds (Metric.ball_mem_nhds _ one_pos)
+  · rintro y ⟨v, hv, rfl⟩
+    have h1 := hres v (Metric.ball_subset_closedBall hv)
+    have h2 := hres 0 (Metric.mem_closedBall_self zero_le_one)
+    rw [hg0] at h2
+    exact h1.trans h2.symm
+
 theorem pointClass_eq_zero_of_dense {M : Type} [TopologicalSpace M] [T2Space M] (n : ℕ)
     [ChartedSpace (Fin n → ℝ) M] (u : Chains ℤ M n)
     (hu : u ∈ (singularComplex ℤ M).cycles n) (S : Set M) (hS : Dense S)
     (h : ∀ x ∈ S, pointClass n u hu x = 0) (x : M) : pointClass n u hu x = 0 := by
-  have local_const (x0 : M) : ∃ N ∈ 𝓝 x0, ∀ y ∈ N,
-      (pointClass n u hu y = 0 ↔ pointClass n u hu x0 = 0) := by
-    let c := chartAt (Fin n → ℝ) x0
-    have h0 : c x0 ∈ c.target := c.map_source (mem_chart_source _ x0)
-    obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.mp c.open_target _ h0
-    let b := OpenPartialHomeomorph.univBall (c x0) ρ
-    have hb (v : Fin n → ℝ) : b v ∈ c.target := by
-      apply hball
-      rw [← OpenPartialHomeomorph.univBall_target (c x0) hρ]
-      exact b.map_source (by rw [OpenPartialHomeomorph.univBall_source]; exact mem_univ _)
-    have hbe : Topology.IsOpenEmbedding b :=
-      b.isOpenEmbedding (OpenPartialHomeomorph.univBall_source _ _)
-    have hge : Topology.IsOpenEmbedding (c.symm ∘ b) := by
-      have h1 : Topology.IsOpenEmbedding (fun v => (⟨b v, hb v⟩ : c.target)) := by
-        refine (c.open_target.isOpenEmbedding_subtypeVal.of_comp_iff _).mp ?_
-        exact hbe
-      have h2 : Topology.IsOpenEmbedding (fun w : c.target => c.symm w) :=
-        c.symm.isOpenEmbedding_restrict
-      exact h2.comp h1
-    let g : C(Fin n → ℝ, M) := ⟨c.symm ∘ b, hge.continuous⟩
-    have hg : Topology.IsOpenEmbedding g := hge
-    have hg0 : g 0 = x0 := by
-      change c.symm (b 0) = x0
-      rw [OpenPartialHomeomorph.univBall_apply_zero]
-      exact c.left_inv (mem_chart_source _ x0)
-    let B : Set (Fin n → ℝ) := Metric.closedBall 0 1
-    have hgB : IsClosed (g '' B) := ((isCompact_closedBall _ _).image g.continuous).isClosed
-    have hBm : MapsTo g Bᶜ (g '' B)ᶜ := fun v hv ⟨w, hw, hwv⟩ => hv (hg.injective hwv ▸ hw)
-    have hpre : Bᶜ = g ⁻¹' (g '' B)ᶜ := by rw [preimage_compl, hg.injective.preimage_image]
-    have hcov : range g ∪ (g '' B)ᶜ = univ := by
-      refine eq_univ_of_forall fun y => ?_
-      by_cases hy : y ∈ g '' B
-      · exact Or.inl (image_subset_range _ _ hy)
-      · exact Or.inr hy
-    have hex := relativeExcision_of_preimage g hpre hBm hgB.isOpen_compl hg hcov
-    obtain ⟨β, hβ⟩ := (hex n).2
-      ((Chains.supportedComplex ℤ ((g '' B)ᶜ : Set M)).projection.homologyMap n
-        ((singularComplex ℤ M).cycleClass u hu))
-    have hres (v : Fin n → ℝ) (hv : v ∈ B) :
-        pointClass n u hu (g v) = 0 ↔
-          (Relative.inducedMap ℤ Bᶜ ({0}ᶜ : Set (Fin n → ℝ))
-            ⟨fun w => w - 0, continuous_id.sub continuous_const⟩
-            (fun w hw e => hw (by
-              rw [show w = 0 from sub_eq_zero.mp e]
-              exact Metric.mem_closedBall_self zero_le_one))).homologyMap n β = 0 := by
-      have hBv : Bᶜ ⊆ ({v}ᶜ : Set (Fin n → ℝ)) := fun w hw e => hw (by
-        rw [show w = v from e]
-        exact hv)
-      have hsub : MapsTo (ContinuousMap.id (Fin n → ℝ)) Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) :=
-        fun w hw => hBv hw
-      have hgv : MapsTo g ({v}ᶜ : Set (Fin n → ℝ)) ({g v}ᶜ : Set M) := mapsTo_compl_point g hg.injective v
-      have hMv : MapsTo (ContinuousMap.id M) (g '' B)ᶜ ({g v}ᶜ : Set M) :=
-        fun y hy (e : y = g v) => hy ⟨v, hv, e.symm⟩
-      have e1 : pointClass n u hu (g v) =
-          (Relative.inducedMap ℤ (g '' B)ᶜ ({g v}ᶜ : Set M) (ContinuousMap.id M) hMv).homologyMap n
-            ((Chains.supportedComplex ℤ ((g '' B)ᶜ : Set M)).projection.homologyMap n
-              ((singularComplex ℤ M).cycleClass u hu)) := by
-        unfold pointClass
-        erw [ChainMap.homologyMap_cycleClass, ChainMap.homologyMap_cycleClass]
-        refine congrArg ((Relative.complex ℤ ({g v}ᶜ : Set M)).quotientMap n) (Subtype.ext ?_)
-        change (Chains.supportedComplex ℤ ({g v}ᶜ : Set M)).projection.f n u =
-          (Chains.supportedComplex ℤ ({g v}ᶜ : Set M)).projection.f n
-            (Chains.push ℤ (ContinuousMap.id M) n u)
-        rw [push_id]
-      have e2 : pointClass n u hu (g v) =
-          (Relative.inducedMap ℤ ({v}ᶜ : Set (Fin n → ℝ)) ({g v}ᶜ : Set M) g hgv).homologyMap n
-            ((Relative.inducedMap ℤ Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) (ContinuousMap.id _)
-              hsub).homologyMap n β) := by
-        rw [e1, ← hβ]
-        rw [relativeInducedMap_comp, relativeInducedMap_comp]
-        rfl
-      have hinj : Function.Injective
-          ((Relative.inducedMap ℤ ({v}ᶜ : Set (Fin n → ℝ)) ({g v}ᶜ : Set M) g hgv).homologyMap n) := by
-        have hpv : ({v}ᶜ : Set (Fin n → ℝ)) = g ⁻¹' ({g v}ᶜ : Set M) := by
-          ext w
-          exact ⟨fun hw => hgv hw, fun hw e => hw (congrArg g e)⟩
-        have hcv : range g ∪ ({g v}ᶜ : Set M) = univ := by
-          refine eq_univ_of_forall fun y => ?_
-          by_cases hy : y = g v
-          · exact Or.inl ⟨v, hy.symm⟩
-          · exact Or.inr hy
-        exact (relativeExcision_of_preimage g hpv hgv isOpen_compl_singleton hg hcv n).1
-      let τ : C(Fin n → ℝ, Fin n → ℝ) := ⟨fun w => w + v, continuous_id.add continuous_const⟩
-      have hτ : MapsTo τ ({0}ᶜ : Set (Fin n → ℝ)) ({v}ᶜ : Set (Fin n → ℝ)) :=
-        fun w hw e => hw (show w = 0 from add_right_cancel (b := v)
-          ((show w + v = v from e).trans (zero_add v).symm))
-      let ρ : C(Fin n → ℝ, Fin n → ℝ) := ⟨fun w => w - v, continuous_id.sub continuous_const⟩
-      have hρ : MapsTo ρ ({v}ᶜ : Set (Fin n → ℝ)) ({0}ᶜ : Set (Fin n → ℝ)) :=
-        fun w hw e => hw (show w = v from sub_eq_zero.mp e)
-      have hBρ : MapsTo ρ Bᶜ ({0}ᶜ : Set (Fin n → ℝ)) := fun w hw => hρ (hBv hw)
-      have hfac (γ : Relative.Homology ℤ Bᶜ n) :
-          (Relative.inducedMap ℤ Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) (ContinuousMap.id _)
-            hsub).homologyMap n γ =
-          (Relative.inducedMap ℤ ({0}ᶜ : Set (Fin n → ℝ)) ({v}ᶜ : Set (Fin n → ℝ)) τ
-            hτ).homologyMap n
-              ((Relative.inducedMap ℤ Bᶜ ({0}ᶜ : Set (Fin n → ℝ)) ρ hBρ).homologyMap n γ) := by
-        have aux (q : C(Fin n → ℝ, Fin n → ℝ)) (hq : MapsTo q Bᶜ ({v}ᶜ : Set (Fin n → ℝ)))
-            (e : q = ContinuousMap.id _) :
-            (Relative.inducedMap ℤ Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) (ContinuousMap.id _)
-              hsub).homologyMap n γ =
-              (Relative.inducedMap ℤ Bᶜ ({v}ᶜ : Set (Fin n → ℝ)) q hq).homologyMap n γ := by
-          subst e
-          rfl
-        rw [relativeInducedMap_comp]
-        exact aux _ _ (ContinuousMap.ext fun w => sub_add_cancel w v)
-      have hτi : Function.Injective
-          ((Relative.inducedMap ℤ ({0}ᶜ : Set (Fin n → ℝ)) ({v}ᶜ : Set (Fin n → ℝ)) τ
-            hτ).homologyMap n) := by
-        have hpτ : ({0}ᶜ : Set (Fin n → ℝ)) = τ ⁻¹' ({v}ᶜ : Set (Fin n → ℝ)) := by
-          ext w
-          exact ⟨fun hw => hτ hw, fun hw e => hw (show w + v = v by
-            rw [show w = 0 from e, zero_add])⟩
-        have hτe : Topology.IsOpenEmbedding τ := (Homeomorph.addRight v).isOpenEmbedding
-        have hcτ : range τ ∪ ({v}ᶜ : Set (Fin n → ℝ)) = univ := by
-          refine eq_univ_of_forall fun y => Or.inl ⟨y - v, ?_⟩
-          exact sub_add_cancel y v
-        exact (relativeExcision_of_preimage τ hpτ hτ isOpen_compl_singleton hτe hcτ n).1
-      have hhom : (Relative.inducedMap ℤ Bᶜ ({0}ᶜ : Set (Fin n → ℝ)) ρ hBρ).homologyMap n β =
-          (Relative.inducedMap ℤ Bᶜ ({0}ᶜ : Set (Fin n → ℝ))
-            ⟨fun w => w - 0, continuous_id.sub continuous_const⟩
-            (fun w hw e => hw (by
-              rw [show w = 0 from sub_eq_zero.mp e]
-              exact Metric.mem_closedBall_self zero_le_one))).homologyMap n β := by
-        refine relative_homologyMap_eq_of_homotopy
-          { toFun := fun q => q.2 - (1 - (q.1 : ℝ)) • v
-            continuous_toFun := continuous_snd.sub ((continuous_const.sub
-              (continuous_subtype_val.comp continuous_fst)).smul continuous_const)
-            map_zero_left := fun w => by
-              change w - (1 - 0 : ℝ) • v = w - v
-              rw [sub_zero, one_smul]
-            map_one_left := fun w => by
-              change w - (1 - 1 : ℝ) • v = w - 0
-              rw [sub_self, zero_smul] } Bᶜ ({0}ᶜ : Set (Fin n → ℝ)) _ _ (fun t w hw e => hw ?_) n β
-        have e' : w = (1 - (t : ℝ)) • v := sub_eq_zero.mp e
-        rw [e']
-        refine mem_closedBall_zero_iff.mpr ?_
-        have ht : 0 ≤ 1 - (t : ℝ) := by linarith [t.2.2]
-        have hv1 : ‖v‖ ≤ 1 := mem_closedBall_zero_iff.mp hv
-        rw [norm_smul, Real.norm_of_nonneg ht]
-        exact (mul_le_mul (show 1 - (t : ℝ) ≤ 1 by linarith [t.2.1]) hv1 (norm_nonneg _)
-          zero_le_one).trans_eq (one_mul 1)
-      rw [e2, map_eq_zero_iff _ hinj, hfac, map_eq_zero_iff _ hτi, hhom]
-    refine ⟨g '' Metric.ball 0 1, ?_, ?_⟩
-    · rw [← hg0]
-      exact hg.isOpenMap.image_mem_nhds (Metric.ball_mem_nhds _ one_pos)
-    · rintro y ⟨v, hv, rfl⟩
-      have h1 := hres v (Metric.ball_subset_closedBall hv)
-      have h2 := hres 0 (Metric.mem_closedBall_self zero_le_one)
-      rw [hg0] at h2
-      exact h1.trans h2.symm
+  have local_const := exists_nhds_pointClass_eq_zero_iff n u hu
   let Z : Set M := {y | pointClass n u hu y = 0}
   have hZo : IsOpen Z := isOpen_iff_mem_nhds.mpr fun x0 hx0 => by
     obtain ⟨N, hN, hc⟩ := local_const x0
@@ -1139,9 +1143,13 @@ theorem pointClass_eq_zero_of_dense {M : Type} [TopologicalSpace M] [T2Space M] 
     exact (hS.mono h).closure_eq
   exact (show x ∈ Z from this ▸ mem_univ x)
 
-theorem ManifoldCollar.exists_collaredFundamentalCycle_of_halfSpaces {W : TopCat.{0}} {A : Set W}
+theorem ManifoldCollar.exists_collaredFundamentalCycle_of_halfSpaces_of_compatible {W : TopCat.{0}} {A : Set W}
     (K : ManifoldCollar W A) [T2Space W] [CompactSpace W] (hA : IsClosed A) (n : ℕ)
-    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (hpos : PositivelyOriented (n+1) (↥(Aᶜ)))
+    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))]
+    (o : ∀ x : ↥(Aᶜ), Relative.Homology ℤ ({x}ᶜ : Set (↥(Aᶜ))) (n+1))
+    (ho : CompatibleLocalClasses (n+1) o)
+    (hgen : ∀ x : ↥(Aᶜ), ∃ e : Relative.Homology ℤ ({x}ᶜ : Set (↥(Aᶜ))) (n+1) ≃ₗ[ℤ] ℤ,
+      e (o x) = 1)
     [ChartedSpace (Fin n → ℝ) A] (m : Chains ℤ A n) (hm : m ∈ (singularComplex ℤ A).cycles n)
     (S : Set A) (hS : Dense S)
     (h : ∀ a ∈ S, ∃ f : C(NNReal × (Fin n → ℝ), W), ∃ hf : Topology.IsOpenEmbedding f,
@@ -1150,7 +1158,8 @@ theorem ManifoldCollar.exists_collaredFundamentalCycle_of_halfSpaces {W : TopCat
         pointClass n m hm (σ 0) =
           k • (Relative.inducedMap ℤ ({0}ᶜ : Set (Fin n → ℝ)) ({σ 0}ᶜ : Set A) σ
             (mapsTo_compl_point σ hσi 0)).homologyMap n (localStandardClass n) ∧
-        ManifoldCollar.interiorClass n (f (1/4, 0)) (notMem_of_halfSpace f hfA) =
+        ManifoldCollar.pushedClass n (f (1/4, 0)) (notMem_of_halfSpace f hfA)
+          (o ⟨f (1/4, 0), notMem_of_halfSpace f hfA⟩) =
           (k * collarSign n) •
             (Relative.inducedMap ℤ ({0}ᶜ : Set (Fin (n+1) → ℝ)) ({f (1/4, 0)}ᶜ : Set W)
               (halfCoordinates f) (halfCoordinates_mapsTo f hf.injective)).homologyMap (n+1)
@@ -1159,9 +1168,9 @@ theorem ManifoldCollar.exists_collaredFundamentalCycle_of_halfSpaces {W : TopCat
       ∀ (x : W) (hx : x ∉ A),
         ManifoldCollar.integralRelativeChainClass D.chain ({x}ᶜ : Set W)
           (ManifoldCollar.integralRelativeChainClass_cycle D.chain D.edge D.edge_eq x hx) =
-            ManifoldCollar.interiorClass n x hx := by
+            ManifoldCollar.pushedClass n x hx (o ⟨x, hx⟩) := by
   have : CompactSpace A := isCompact_iff_compactSpace.mp hA.isCompact
-  obtain ⟨D, hD⟩ := K.exists_collaredFundamentalCycle hA n hpos
+  obtain ⟨D, hD⟩ := K.exists_collaredFundamentalCycle_of_compatible hA n o ho hgen
   have hu : D.edge ∈ (singularComplex ℤ A).cycles n := by
     cases n with
     | zero => exact Complex.mem_cycles_zero _ _
@@ -1205,7 +1214,7 @@ theorem ManifoldCollar.exists_collaredFundamentalCycle_of_halfSpaces {W : TopCat
       D.edge_eq k' hpoint
         (ManifoldCollar.integralRelativeChainClass_cycle D.chain D.edge D.edge_eq _ hx)
     have h4 := h2.symm.trans ((hD _ hx).symm.trans h3)
-    obtain ⟨e, he⟩ := ManifoldCollar.interiorClass_generator hA n (f (1/4, 0)) hx
+    obtain ⟨e, he⟩ := ManifoldCollar.pushedClass_generator hA n (f (1/4, 0)) hx _ (hgen _)
     have h5 := congrArg e h4
     have h6 := congrArg e h2
     rw [he, map_zsmul, smul_eq_mul] at h6
@@ -1244,6 +1253,32 @@ theorem ManifoldCollar.exists_collaredFundamentalCycle_of_halfSpaces {W : TopCat
   refine ⟨⟨hA, _, m, hedge, fun x hx => ?_⟩, rfl, fun x hx => (hclass x hx).trans (hD x hx)⟩
   obtain ⟨e, he⟩ := D.localOrientation x hx
   exact ⟨e, (congrArg e (hclass x hx)).trans he⟩
+
+theorem ManifoldCollar.exists_collaredFundamentalCycle_of_halfSpaces {W : TopCat.{0}} {A : Set W}
+    (K : ManifoldCollar W A) [T2Space W] [CompactSpace W] (hA : IsClosed A) (n : ℕ)
+    [ChartedSpace (Fin (n+1) → ℝ) (↥(Aᶜ))] (hpos : PositivelyOriented (n+1) (↥(Aᶜ)))
+    [ChartedSpace (Fin n → ℝ) A] (m : Chains ℤ A n) (hm : m ∈ (singularComplex ℤ A).cycles n)
+    (S : Set A) (hS : Dense S)
+    (h : ∀ a ∈ S, ∃ f : C(NNReal × (Fin n → ℝ), W), ∃ hf : Topology.IsOpenEmbedding f,
+      ∃ σ : C(Fin n → ℝ, A), ∃ hσi : Function.Injective σ, (∀ u, (σ u).1 = f (0, u)) ∧
+      ∃ hfA : ∀ t u, f (t, u) ∈ A → t = 0, σ 0 = a ∧ ∃ k : ℤ,
+        pointClass n m hm (σ 0) =
+          k • (Relative.inducedMap ℤ ({0}ᶜ : Set (Fin n → ℝ)) ({σ 0}ᶜ : Set A) σ
+            (mapsTo_compl_point σ hσi 0)).homologyMap n (localStandardClass n) ∧
+        ManifoldCollar.interiorClass n (f (1/4, 0)) (notMem_of_halfSpace f hfA) =
+          (k * collarSign n) •
+            (Relative.inducedMap ℤ ({0}ᶜ : Set (Fin (n+1) → ℝ)) ({f (1/4, 0)}ᶜ : Set W)
+              (halfCoordinates f) (halfCoordinates_mapsTo f hf.injective)).homologyMap (n+1)
+                (localStandardClass (n+1))) :
+    ∃ D : ManifoldCollar.CollaredFundamentalCycle (W := W) (A := A) n, D.edge = m ∧
+      ∀ (x : W) (hx : x ∉ A),
+        ManifoldCollar.integralRelativeChainClass D.chain ({x}ᶜ : Set W)
+          (ManifoldCollar.integralRelativeChainClass_cycle D.chain D.edge D.edge_eq x hx) =
+            ManifoldCollar.interiorClass n x hx :=
+  K.exists_collaredFundamentalCycle_of_halfSpaces_of_compatible hA n _
+    (compatibleLocalClasses_oriented (n+1) hpos)
+    (fun x => ⟨orientedChainCoordinate (n+1) x, orientedChainCoordinate_class (n+1) x⟩)
+    m hm S hS h
 
 end
 

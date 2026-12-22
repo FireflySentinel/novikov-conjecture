@@ -83,8 +83,8 @@ variable {D : Type*} [NormedRing D] [NormedAlgebra ℝ D] [CompleteSpace D] [Sta
 def clutchPair (P J : D) (hP : P*P=P) (hPJ : star P*J=J*P)
     (U V : C(I × LoopCircle,D))
     (hUV : ∀ w,U w*V w=1 ∧ V w*U w=1)
-    (hUP : ∀ z,Commute (U (1,z)) P) (hUJ : ∀ w,star (U w)*J*U w=J)
-    (hJ : star J=J) (hJJ : J*J=1) : RelativePair (ContinuousMap.const LoopCircle J) := by
+    (hUP : ∀ z,Commute (U (1,z)) P) (hUJ : ∀ w,star (U w)*J*U w=J) :
+    RelativePair (ContinuousMap.const LoopCircle J) := by
   let u : C(LoopCircle,D) := ⟨fun z => projectedUnitary (U (1,z)) P,
     ((((U.continuous.comp (continuous_const.prodMk continuous_id)).mul continuous_const).add
       continuous_const).sub continuous_const)⟩
@@ -99,7 +99,7 @@ def clutchPair (P J : D) (hP : P*P=P) (hPJ : star P*J=J*P)
     exact (h z).2
   · ext z
     change star (projectedUnitary (U (1,z)) P)*J*projectedUnitary (U (1,z)) P=J
-    rw [projectedUnitary_orthogonal _ _ _ _ hP hJ hJJ hPJ (hUV (1,z)).1 (hUV (1,z)).2
+    rw [projectedUnitary_orthogonal _ _ _ _ hPJ (hUV (1,z)).1 (hUV (1,z)).2
       (hUP z) (hUJ (1,z)),mul_assoc,(h z).2,mul_one]
 
 end TransportPair

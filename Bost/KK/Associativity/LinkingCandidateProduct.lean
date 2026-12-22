@@ -60,6 +60,7 @@ local instance candidateProductHRealStar : StarModule ℝ (H).adjointable where
 local instance candidateProductMRealStar : StarModule ℝ (MF).adjointable where
   star_smul r a := by change star ((r:𝕜) • a)=(r:𝕜) • star a; rw [star_smul,RCLike.star_def,RCLike.conj_ofReal]
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [SeparableSpace B] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [Fact (IsCStar 𝕜 B)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem candidate_connection (F : (MF).adjointable) (Sq : (J).Quotient)
     (hFq : (q) (diag F 0 0)=(q) I.e₀*Sq)
     (hSqT : ∀ x, Sq*(q) (I.T₁ x)=(q) I.Z*(q) (I.T₁ x))
@@ -82,6 +83,7 @@ theorem candidate_connection (F : (MF).adjointable) (Sq : (J).Quotient)
   rw [← neg_sub]
   exact ((P).mixedCompactOperators (MF)).neg_mem hk
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [SeparableSpace B] [IsScalarTower 𝕜 C C] [SMulCommClass 𝕜 C C] [CompleteSpace C] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [Fact (IsCStar 𝕜 B)] [Fact (IsCStar 𝕜 C)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem candidate_positiveV (F : (MF).adjointable) (Sq : (J).Quotient)
     (hFq : (q) (diag F 0 0)=(q) I.e₀*Sq)
     (hPos : ∀ x, 0 ≤ (q) (I.π x)*((q) I.Y*Sq+Sq*(q) I.Y)*star ((q) (I.π x)))
@@ -102,6 +104,7 @@ theorem candidate_positiveV (F : (MF).adjointable) (Sq : (J).Quotient)
   rw [corner_anticommutator_local (I.e₀_Y_commute.map (q)) (hPqE x).1]
   exact hPos x
 
+omit [IsTopologicalGroup G] [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [CStarRing A] [StarModule 𝕜 A] [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [CompleteSpace A] [SeparableSpace A] [IsScalarTower 𝕜 B B] [SMulCommClass 𝕜 B B] [CompleteSpace B] [SeparableSpace B] [IsScalarTower 𝕜 C C] [SMulCommClass 𝕜 C C] [CompleteSpace C] [SeparableSpace C] [SeparableSpace D] [Fact (IsCStar 𝕜 A)] [Fact (IsCStar 𝕜 B)] [Fact (IsCStar 𝕜 C)] [α.PreservesStar] [β.PreservesStar] [γ.PreservesStar] [δ.PreservesStar] [α.StronglyContinuous] [β.StronglyContinuous] [γ.StronglyContinuous] [δ.StronglyContinuous] in
 theorem candidate_positiveF (F : (MF).adjointable) (Sq : (J).Quotient)
     (hFq : (q) (diag F 0 0)=(q) I.e₀*Sq)
     (hPos : ∀ x, 0 ≤ (q) (I.π x)*((q) I.Z*Sq+Sq*(q) I.Z)*star ((q) (I.π x))) :

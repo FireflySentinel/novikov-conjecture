@@ -1,6 +1,6 @@
 module
 
-public import Novikov.TopologicalHirzebruchClass
+public import NovikovDefinitions.TopologicalHirzebruchClass
 public import Novikov.UniversalPrincipalBar
 
 @[expose] public section
