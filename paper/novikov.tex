@@ -137,7 +137,7 @@ Our proof uses the intermediate completion
  \C G\ \longrightarrow\ \ell^1G\ \longrightarrow\ C^*_rG,
  \qquad a^*(g)=\overline{a(g^{-1})}.
 \]
-In the $\ell^1$-norm we can estimate a convolution by summing over the individual sequences of group increments. Two sequences with the same product may trace different paths in $G$, and our transfer uses the intermediate points of each path. The Bost assembly isomorphism~\cite[Theorem~1.1]{Gu} computes the topological $K$-theory of $\ell^1G$. For complex $C^*$-algebras, Land and Nikolaus~\cite[Theorem~C]{LN} identify topological $K$-theory with projective $L$-theory after inverting two. For Banach algebras with involution, the comparison of Land, Nikolaus and Schlichting~\cite[Theorem~C]{LNS} with the Tate construction on connective topological $K$-theory is a $2$-adic equivalence. It does not determine rational $L$-theory. We compute the latter directly for $\ell^1G$.
+In the $\ell^1$-norm we can estimate a convolution by summing over the individual sequences of group increments. Two sequences with the same product may trace different paths in $G$, and our transfer uses the intermediate points of each path. The Bost assembly isomorphism~\cite[Theorem~1.2 and Corollary~8.8]{Gu} computes the topological $K$-theory of $\ell^1G$ for every discrete group $G$. For complex $C^*$-algebras, Land and Nikolaus~\cite[Theorem~C]{LN} identify topological $K$-theory with projective $L$-theory after inverting two. For Banach algebras with involution, the comparison of Land, Nikolaus and Schlichting~\cite[Theorem~C]{LNS} with the Tate construction on connective topological $K$-theory is a $2$-adic equivalence. It does not determine rational $L$-theory. We compute the latter directly for $\ell^1G$.
 
 Let $\underline EG$ be the classifying space for proper $G$-actions. In the equivariant homology theory of Davis and L\"uck~\cite{DL} we use the coefficient spectrum $\LL_{\C}$ whose value on $G/H$ is the $L$-theory of $\C H$ with conjugation and inversion.
 
@@ -173,7 +173,7 @@ Let $G$ be a countable discrete group and $A$ a separable complex $G$-$C^*$-alge
 
 Label the rows and columns of a matrix $a$ over $\crz{G}{A}$ by nonempty finite sets $S_i\subset G$. Suppose $a_{ik}(g)=0$ unless $gS_k=S_i$. For each orbit of labels choose a representative $S$ and write $S_i=s_iS$. Then $s_i^{-1}gs_k$ belongs to the finite stabilizer of $S$ whenever $a_{ik}(g)\ne0$. The entries $[s_i]^{-1}a_{ik}[s_k]$ of the conjugated block thus lie in the crossed product by that stabilizer.
 
-The transfer for the Bost conjecture~\cite[Theorem~4.1]{Gu} gives a weaker condition in which the labels are probabilities $z_i$ on $G$ and $z_i$ is close to $gz_k$. A gap between consecutive masses singles out a finite set, but the rank at which a gap occurs may vary from row to row. For each $j$ we use a Bott factor associated to the gap between the masses of ranks $j$ and $j+1$ in decreasing order. The resulting family of matrices satisfies exact matching conditions on each cell of a product of spheres. For Hermitian forms the projection onto the transferred module must also be orthogonal for a pairing preserved by the cutoffs.
+For a finitely generated group $G$ acting on its Cayley graph, the transfer theorem for the Bost conjecture~\cite[Theorem~1.9]{Gu} gives matrices with finitely supported probability measures $z_i$ on $G$ as labels. On the support of the $ik$-entry, $\|z_i-gz_k\|_1$ is small. A gap between consecutive masses singles out a finite set, but the rank at which a gap occurs may vary from row to row. For each $j$ we use a Bott factor associated to the gap between the masses of ranks $j$ and $j+1$ in decreasing order. The resulting family of matrices satisfies exact matching conditions on each cell of a product of spheres. For Hermitian forms the projection onto the transferred module must also be orthogonal for a pairing preserved by the cutoffs.
 
 We use the same word in the group algebra on two paths, reading the word forwards on one path and backwards on the other. The pairing exchanges the paths, as in the construction with a module and its dual in the multiplicative hyperbolic transfer~\cite[Section~10]{BL}. On each path we append intervals and keep the last unit of time. If the total time is sufficiently large, at least one terminal path is independent of its initial path. \Cref{prop:projection} constructs a projection $E$ such that in each term of the expansion of $E-E_0$ both terminal paths are independent of the initial paths. For fixed increments and interval lengths, each row of either scalar kernel is then supported on the monomials of a single terminal path. After truncation to finitely many path simplices, sampling a product replaces an intermediate row by its value at a point of the same cell. The resulting error is controlled by the oscillation of that row on the cell~(\cref{lem:sampling}). The polynomial isometric embedding used to construct $E$ also gives the orthogonal projections in the Bott products.
 
@@ -221,6 +221,10 @@ Here $e^{-\omega(n)}$ means $o(e^{-cn})$ for every fixed $c>0$.
 In particular one can take the same matrix $2w_n-1$ for a transferred form relative to $J$ and for its approximate inverse. The form $J(2w_n-1)$ differs in Witt class from $J(2E_0-1)$ by $4[b]$.
 
 \Cref{sec:assembly} uses the standard functorial properties of rational $L$-theory in \cref{lem:Banach,lem:KK} to reduce \cref{thm:main} to \cref{thm:vanishing}. The Bott construction of \cref{lem:cut} reduces vanishing to \cref{thm:transfer} in \cref{sec:cut}. We construct the operators on pairs of paths in \cref{sec:operators} and the path of orthogonal projections in \cref{sec:algebra}. In \cref{sec:finite} we discretize this path and prove the transfer theorem, computing the Witt class at the flat endpoint in \cref{prop:class}. \Cref{sec:connection,sec:estimates} construct the connection and prove the kernel estimates.
+
+\begingroup\small
+The public repository \url{https://github.com/FireflySentinel/novikov-conjecture} contains a Lean formalization of the proof.
+\par\endgroup
 
 \Needspace{14\baselineskip}
 \section{Reduction to finite subgroups}\label{sec:assembly}
@@ -1040,7 +1044,7 @@ Since $(2w_n-1)^2-1=4(w_n^2-w_n)$, the matrix $2w_n-1$ is its own approximate in
 
 \section{Construction of the connection}\label{sec:connection}
 
-Following~\cite{OAIbass,Gu}, we average the path labels over successive time scales. The connection must suppress transport when an endpoint has low concentration or the displacement of the position is large, as in \eqref{eq:bad}. To measure concentration we count the mass near each possible centre in $G$.
+As in~\cite{OAIbass} and~\cite[Section~5]{Gu}, we average the path labels over successive time scales. The connection must suppress transport when an endpoint has low concentration or the displacement of the position is large, as in \eqref{eq:bad}. To measure concentration we count the mass near each possible centre in $G$.
 
 For $r\ge1$ let $\mathsf M$ be the symmetric matrix with entries
 \[
@@ -1338,7 +1342,7 @@ In \emph{Novikov conjectures, index theorems, and rigidity}, Vol.~1, London Math
 \bibitem[Gu26]{Gu}
 Q.~Gu.
 A proof of the Bost conjecture.
-\href{https://hexagonmath.org/2612.02514v3}{Hexagon 2612.02514v3}, 2026.
+\href{https://hexagonmath.org/2612.02514v4}{Hexagon 2612.02514v4}, 2026.
 
 \bibitem[GHW05]{GHW}
 E.~Guentner, N.~Higson and S.~Weinberger.
